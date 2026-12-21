@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asociación ByLinedu · València, Fil d'Històries — Caso 0 v4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #eef3f8;
+      --bg-panel: #ffffff;
+      --bg-card: #f4f7fb;
+      --bg-soft: #e6eef7;
+      --brand-blue: #2f6592;
+      --brand-blue-soft: #7db4dc;
+      --brand-lilac: #afafc8;
+      --brand-cream: #fad791;
+      --brand-peach: #ffc887;
+      --text-main: #16263a;
+      --text-muted: #52657a;
+      --border-soft: #d5e0ec;
+      --ok: #2e7d5b;
+      --warn-bg: #fff7e6;
+      --warn-border: #ebb364;
+      --warn-text: #8c520d;
+      --lock-bg: #f1f4f9;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(125, 180, 220, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(250, 215, 145, 0.26), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(175, 175, 200, 0.16), transparent 45%),
+        var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .app {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f8fc 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(22, 38, 58, 0.05);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 260px;
+      flex: 1 1 520px;
+    }
+
+    .logo-slot {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-fallback { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; color: var(--brand-blue); }
+
+    h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(22px, 3.2vw, 30px); margin: 0; color: var(--text-main); line-height: 1.15; }
+    .subtitle { font-size: 16px; font-weight: 700; color: var(--brand-blue); margin: 4px 0 4px; }
+    .desc { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .lang-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--brand-blue);
+      background: var(--bg-panel);
+      color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: var(--brand-blue); color: #ffffff; font-weight: 700; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(22, 38, 58, 0.04);
+    }
+
+    .panel-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      color: var(--brand-blue);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: 'Roboto', sans-serif;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--brand-blue);
+      border: 1px solid var(--brand-blue-soft);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .badge.ok {
+      background: rgba(46, 125, 91, 0.14);
+      color: var(--ok);
+      border-color: rgba(46, 125, 91, 0.45);
+    }
+
+    .muted { color: var(--text-muted); font-size: 14px; margin: 0 0 12px; }
+
+    .map-box { border: 1px solid var(--border-soft); background: var(--bg-card); border-radius: 12px; padding: 12px; margin: 12px 0; }
+    .map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .map-title { font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--text-main); letter-spacing: 0.04em; }
+    .map-link { font-size: 12px; color: var(--brand-blue); text-decoration: none; font-weight: 700; }
+    .map-frame { width: 100%; height: 280px; border: 0; border-radius: 10px; background: var(--bg-soft); display: block; }
+
+    .expediente-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--brand-blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .expediente-name { font-size: 17px; font-weight: 700; color: var(--text-main); }
+    .expediente-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .xp-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .pill { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 12px; font-size: 13px; flex: 1 1 165px; color: var(--text-muted); }
+    .pill strong { color: var(--brand-blue); display: block; font-size: 16px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--bg-soft); color: var(--brand-blue); border-color: var(--brand-blue); font-weight: 700; }
+    .tab-btn.locked { opacity: 0.55; border-style: dashed; }
+
+    .controls-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    input[type="text"], input[type="url"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+    }
+    .search-input { flex: 1 1 240px; }
+
+    .btn {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--brand-blue);
+      background: var(--bg-soft);
+      color: var(--brand-blue);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--brand-blue); border-color: var(--brand-blue); color: #ffffff; }
+    .btn-subtle { border-color: var(--border-soft); background: var(--bg-card); color: var(--text-main); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; max-height: 230px; overflow-y: auto; padding: 4px 2px; }
+    .person-chip { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--text-main); font-size: 13px; cursor: pointer; text-align: left; }
+    .person-chip.excluded { opacity: 0.85; border-style: dashed; cursor: default; color: var(--text-muted); }
+    .person-chip .hint { display: block; font-size: 11px; color: var(--brand-blue); margin-top: 2px; }
+
+    .locked-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .narrative-bridge {
+      background: linear-gradient(90deg, rgba(125, 180, 220, 0.16), rgba(250, 215, 145, 0.2));
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--brand-lilac);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .video-card {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; background: #16263a; }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .video-caption {
+      padding: 12px 14px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .video-hook {
+      font-size: 13px;
+      color: var(--brand-blue);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .task-list { display: grid; gap: 12px; }
+
+    .task-card {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .task-card.locked {
+      background: var(--lock-bg);
+      opacity: 0.72;
+    }
+
+    .task-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .task-title { font-weight: 700; font-size: 15px; color: var(--text-main); }
+    .task-transition { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+    .task-body {
+      display: none;
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 12px;
+      gap: 12px;
+    }
+    .task-body.open { display: grid; }
+
+    .evidence-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .evidence-label { font-size: 13px; font-weight: 700; color: var(--brand-blue); }
+
+    .mission-close-bar {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--brand-blue-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: rgba(46, 125, 91, 0.12);
+      border: 1px solid rgba(46, 125, 91, 0.45);
+      color: var(--ok);
+      font-weight: 500;
+    }
+    .status-msg.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+
+    .steps-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    .step-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    .step-num { font-family: 'Orbitron', sans-serif; font-size: 11px; color: var(--brand-blue); display: block; margin-bottom: 2px; }
+
+    details { margin-top: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 14px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--brand-blue); font-size: 13px; }
+    .key-box { margin-top: 10px; display: none; }
+    .key-box.open { display: block; }
+
+    .prompt-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--brand-blue-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 6px;
+    }
+    .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--brand-blue); }
+    .prompt-pre { margin: 0; white-space: pre-wrap; font-family: 'Roboto', sans-serif; font-size: 12.5px; color: var(--text-main); background: var(--bg-card); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-soft); }
+    .checklist-mini { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-main); }
+    .checklist-mini li { margin-bottom: 3px; }
+    .save-guide { background: var(--bg-card); border: 1px solid var(--border-soft); border-left: 4px solid var(--brand-cream); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--text-main); margin-bottom: 10px; }
+
+    .footer {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--brand-blue);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-slot">
+          <img
+            src="https://bylinedu.github.io/formaciones/logo.svg"
+            alt="Asociación ByLinedu — València, Fil d'Històries"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'logo-fallback', textContent: 'ByLinedu' }));"
+          />
+        </div>
+        <div>
+          <h1 id="headerTitle">Asociación ByLinedu</h1>
+          <div class="subtitle">València, Fil d'Històries</div>
+          <p class="desc" id="headerDesc"></p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="lang-btn active" id="btnES" type="button">ES</button>
+        <button class="lang-btn" id="btnVA" type="button">VA</button>
+      </div>
+    </header>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-title">
+          <span id="dossierEyebrow"></span>
+          <span class="badge">CASO 0 V9</span>
+        </div>
+        <h2 id="dossierTitle" style="margin:0 0 8px; font-family:'Orbitron',sans-serif; font-size:18px; color:var(--brand-blue);"></h2>
+        <p class="muted" id="dossierText"></p>
+
+        <div class="map-box">
+          <div class="map-header">
+            <span class="map-title" id="mapSlotTitle"></span>
+            <a class="map-link" id="mapSlotLink" href="https://sites.google.com/bylinedu.es/valenciafilhistories/mapa-urbano" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Mapa urbano de València — Fil d'Històries"
+            src="https://www.google.com/maps/d/embed?mid=1L30d3SOEiZg60n4OIE-pPb9AtWua53Q"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <div class="panel-title">
+          <span id="activeTitle"></span>
+          <span class="badge" id="activeStatus"></span>
+        </div>
+        <div class="expediente-box">
+          <div class="expediente-name" id="activePersonName"></div>
+          <div class="expediente-meta" id="activePersonMeta"></div>
+        </div>
+        <div class="panel-title" style="margin-top:14px;"><span id="badgesTitle"></span></div>
+        <div class="xp-row">
+          <div class="pill"><strong id="xpValue">0 XP</strong><span id="xpLabel"></span></div>
+          <div class="pill"><strong id="badgeCount">0 / 3</strong><span id="badgeLabel"></span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span id="selectorTitle"></span></div>
+      <p class="muted" id="selectorHint"></p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tabSuggested" type="button"></button>
+        <button class="tab-btn" id="tabCustom" type="button"></button>
+        <button class="tab-btn" id="tabExcluded" type="button"></button>
+      </div>
+
+      <div id="viewSuggested">
+        <div class="controls-row">
+          <input type="text" class="search-input" id="searchInput" />
+          <button class="btn btn-subtle" id="btnRandom" type="button"></button>
+        </div>
+        <div class="chip-list" id="suggestedList"></div>
+      </div>
+
+      <div id="viewCustom" style="display:none;">
+        <div class="controls-row">
+          <input type="text" id="customName" />
+          <input type="text" id="customClue" />
+          <button class="btn btn-primary" id="btnSaveCustom" type="button"></button>
+        </div>
+      </div>
+
+      <div id="viewExcluded" style="display:none;">
+        <p class="muted" id="excludedNote"></p>
+        <div class="chip-list" id="excludedList"></div>
+      </div>
+
+      <div class="status-msg" id="validationMsg" style="display:none;"></div>
+    </section>
+
+    <!-- MISIONES CON DESBLOQUEO PROGRESIVO (SIN VIDEOTECA GLOBAL) -->
+    <section class="panel" id="missionsPanel">
+      <div class="panel-title">
+        <span id="missionsTitle"></span>
+        <span class="badge" id="missionsBadge">0 / 4</span>
+      </div>
+
+      <div class="locked-banner" id="lockedBanner"></div>
+
+      <div id="missionsContent" style="display:none;">
+        <div class="tabs" id="missionTabs"></div>
+
+        <div class="narrative-bridge" id="missionNarrative"></div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe
+              id="missionVideoFrame"
+              src=""
+              title="Encuadre de la misión"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-caption">
+            <div>
+              <strong id="missionVideoTitle">—</strong>
+              <div class="video-hook" id="missionVideoHook"></div>
+            </div>
+            <select id="missionIntroSelect" style="max-width:260px;"></select>
+          </div>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+
+        <div class="mission-close-bar">
+          <div>
+            <strong id="closeMissionTitle"></strong>
+            <div class="muted" style="margin:2px 0 0;" id="closeMissionHint"></div>
+          </div>
+          <button class="btn btn-primary" id="btnCloseMission" type="button"></button>
+        </div>
+        <div class="status-msg" id="missionMsg" style="display:none;"></div>
+
+        <div class="mission-close-bar" id="finalSubmitBar" style="margin-top:14px; background:var(--bg-card);">
+          <div style="flex:1 1 320px;">
+            <strong>Entrega final al buzón (al cerrar las 4 Misiones)</strong>
+            <div class="muted" style="margin:2px 0 0;">Envía tu ficha a <code>Entradas</code> vinculada con tu <code>codigo_partida</code> (columna AJ).</div>
+          </div>
+          <button class="btn btn-primary" id="btnSubmitBuzon" type="button" disabled>Enviar al buzón</button>
+        </div>
+        <div class="status-msg" id="submitMsg" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span id="saveTitle"></span>
+        <span class="badge" id="cloudSaveBadge">Autoguardado listo</span>
+      </div>
+      <p class="muted" id="saveDesc"></p>
+
+      <div id="sessionSetupBox" class="expediente-box" style="border-left-color:var(--brand-blue-soft);">
+        <div class="controls-row" style="margin-bottom:8px;">
+          <input type="text" id="aliasInput" placeholder="Tu alias o nombre de pila (sin apellidos)" style="flex:1 1 200px;" />
+          <input type="text" id="centerInput" placeholder="Centro o aula (opcional)" style="flex:1 1 180px;" />
+          <button class="btn btn-primary" id="btnCreateSession" type="button">Crear partida</button>
+        </div>
+        <div class="controls-row" style="margin-bottom:0;">
+          <input type="text" id="joinCodeInput" placeholder="Código FIL-XXXX" style="max-width:190px;" />
+          <button class="btn btn-subtle" id="btnJoinCode" type="button">Continuar con código</button>
+        </div>
+      </div>
+
+      <div id="sessionActiveBox" class="expediente-box" style="display:none;">
+        <div class="expediente-name">
+          <span id="activeCodeLabel">FIL-XXXX</span>
+          <span class="badge ok" id="activeAliasBadge" style="margin-left:8px;"></span>
+        </div>
+        <div class="expediente-meta" id="magicLinkPreview" style="word-break:break-all; margin-top:6px;"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnCopyMagicLink" type="button">Copiar enlace mágico</button>
+          <button class="btn" id="btnSaveNowCloud" type="button">Guardar ahora</button>
+          <button class="btn btn-subtle" id="btnExportJson" type="button">Descargar JSON</button>
+          <button class="btn btn-subtle" id="btnImportJson" type="button">Subir JSON</button>
+          <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
+          <button class="btn btn-subtle" id="btnClearPc" type="button">Limpiar este ordenador</button>
+        </div>
+      </div>
+
+      <div class="status-msg" id="saveMsg" style="display:none;"></div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>València, Fil d'Històries · REA DUA</strong></div>
+      <div>filhistories.bylinedu.org · info@bylinedu.es</div>
+      <div><strong>AI Act (UE) 2024/1689</strong></div>
+    </footer>
+  </main>
+
+  <script>
+    const PLAYLIST_ID = "PLL5hC14QatZg";
+
+    const PLAYLIST_VIDEOS = {
+      "0 Presentación del curso": "https://youtu.be/Tz5WZaGa7WY",
+      "1.1 Entrevista Histórica con Gemini y Filtro Valenciano": "https://youtu.be/FBtF8Yng3Ws",
+      "1.2 Curaduría DUA, Isotipo Háptico y Finalización de Ficha A": "https://youtu.be/LHgwAQUXpCQ",
+      "2.1: Generación de la Ilustración Háptica": "https://youtu.be/u8mv0thBFS0",
+      "2.2: Vectorización de la Imagen": "https://youtu.be/P7ANRP5Ey_I",
+      "2.3: Modelado 3D de la Placa Háptica": "https://youtu.be/yaaWhjWZRLw",
+      "2.4 Verificación en Slicer y Exportación": "https://youtu.be/ZCdt_8PT07E",
+      "3.1: Guion de radio y Audiodescripción": "https://youtu.be/f3vOwR8lOd8",
+      "3.2: Grabación MP3 y Permisos": "https://youtu.be/_wdklK1CbnY",
+      "3.3: Maquetación y Publicación web": "https://youtu.be/ThWAerTqxqU",
+      "3.4: Código QR": "https://youtu.be/raLaogWMNEo",
+      "4.1: Ilustración Novelada para Web AR": "https://youtu.be/XopyE8wOuO8",
+      "4.2 Botón Web AR e Integración en la web": "https://youtu.be/qBGZIIZuXyQ",
+      "4.3: Geolocalización e Hito Urbano": "https://youtu.be/eGMv5EfdxlQ",
+      "4.4: Cuaderno de Bitácora y Podcast en NotebookLM": "https://youtu.be/2qhsb1BDJwM",
+      "Misión 1.1": "https://youtu.be/H-KEEs88vUM",
+      "Misión 1.2": "https://youtu.be/wfQxdrrq2Ts",
+      "Misión 2.1": "https://youtu.be/_NJOOaiFoKw",
+      "Misión 2.2": "https://youtu.be/iklcVxucBDg",
+      "Misión 2.3": "https://youtu.be/t9ZFWRuXBm4",
+      "Misión 2.4": "https://youtu.be/qshXSbk2CT0",
+      "Misión 3.1": "https://youtu.be/2Vo0GejQWlo",
+      "Misión 3.2": "https://youtu.be/aCEvBpliEGc",
+      "Misión 3.3": "https://youtu.be/M7xIyI0KVY0",
+      "Misión 3.4": "https://youtu.be/F2X5rt1wa-w",
+      "Misión 4.1": "https://youtu.be/wo8OU6yuScE",
+      "Misión 4.2": "https://youtu.be/dw5Co1JYZ6k",
+      "Misión 4.3": "https://youtu.be/8MgYZ2bS9Zc",
+      "Misión 4.4": "https://youtu.be/NQOMxar3V1U"
+    };
+
+    const PROMPTS_BY_TASK = {
+      "1.1": {
+        title: "Prompt Maestro 1 · Entrevista Histórica y Filtro Valenciano",
+        template: `[IDENTIDAD OBLIGATORIA BYLINEDU]:
+Actúas como el Historiador Oficial del proyecto "València, Fil d’Històries" de ByLinedu y CoderDojo València.
+Tu primera respuesta DEBE comenzar estrictamente con este saludo:
+"¡Hola! 🥷 Te doy la bienvenida a València, Fil d’Històries. Soy tu copiloto de investigación de ByLinedu..."
+Mi personaje asignado es: {{PERSONA}}
+Por favor, realiza las siguientes comprobaciones e investigación:
+1. FILTRO VALENCIANO: Confirma si nació en València o si desarrolló allí una parte fundamental de su vida y obra. Explica brevemente su vinculación directa (nacimiento/vinculación).
+2. RESUMEN BIOGRÁFICO: ¿Quién fue? (máximo 150 palabras, claro y accesible) y cuál fue su huella en València.
+3. ¿SABÍAS QUE...?: Incluye una anécdota o hecho sorprendente que humanice la figura.`
+      },
+      "1.2": {
+        title: "Prompt Maestro 1.2 · Estructura DUA e Isotipo Háptico 3D",
+        template: `[IDENTIDAD OBLIGATORIA BYLINEDU]:
+Actúas como el Historiador y Diseñador DUA Oficial del proyecto "València, Fil d’Històries" de ByLinedu.
+Tu primera respuesta DEBE comenzar estrictamente con este saludo:
+"¡Hola! 🥷 Te doy la bienvenida a València, Fil d’Històries. Soy tu copiloto de curaduría DUA de ByLinedu..."
+Basándote en {{PERSONA}}, estructura la Ficha A y el isotipo 3D:
+1. ESTRUCTURA DUA:
+   - ¿Quién fue?: (máx. 3 frases).
+   - Su huella en València: (lugares, monumentos o impacto directo).
+   - ¿Sabías qué...?: (anécdota curiosa).
+2. ISOTIPO HÁPTICO 3D: Propón 3 objetos o símbolos geométricos sin rostros ni anatomía (ej. tintero, telescopio, corchea) y justifica su lectura táctil DUA.`
+      },
+      "2.1": {
+        title: "Plantilla IA 2.1 · Ilustración Háptica Geométrica",
+        template: `[IDENTIDAD OBLIGATORIA BYLINEDU]:
+Actúas como el Diseñador Técnico Oficial especializado en Fabricación Digital e Inclusión DUA del proyecto "València, Fil d’Històries" de ByLinedu.
+Tu primera respuesta DEBE comenzar estrictamente con este saludo:
+"¡Hola! 🥷 Te doy la bienvenida a València, Fil d’Històries. Soy tu copiloto de diseño 3D y accesibilidad de ByLinedu..."
+Objeto seleccionado para {{PERSONA}}: {{OBJETO}}
+1. Traduce el objeto al inglés y simplifícalo a formas geométricas básicas (PROHIBIDO rostros o anatomía).
+2. Genera icono técnico: 'Flat design vector icon of [OBJETO EN INGLÉS], minimalist geometric shapes, bold solid black outlines, pure white background, high contrast, professional isotype style, no shading, no gradients, heavy line weight.'
+3. Recuerda: líneas mín. 1.5 mm y fondo blanco puro (#FFFFFF).`
+      },
+      "2.2": {
+        title: "Guía 2.2 · Vectorización Limpia para Relieve",
+        template: `Revisa mi vectorización del isotipo de {{PERSONA}} ({{OBJETO}}):
+- ¿Tiene trazos cerrados y sin nodos sueltos?
+- ¿Mantiene un grosor mínimo equivalente a 1.5 mm en impresión?
+- ¿Se ha eliminado cualquier sombra, degradado o rostro?`
+      },
+      "2.3": {
+        title: "Guía 2.3 · Modelado 3D de la Placa Háptica (Cotas DUA)",
+        template: `Configura la placa háptica DUA de {{PERSONA}} con estas cotas oficiales:
+- Placa base: 150.0 mm (ancho) x 100.0 mm (largo) x 2.0 mm (grosor).
+- Relieve háptico: extrusión de 1.2 mm a 1.5 mm (altura total 3.2–3.5 mm).
+- Reserva QR: recuadro liso de 30.0 mm x 30.0 mm en la esquina inferior derecha.
+- Símbolo: {{OBJETO}} (sin rostros ni anatomía).`
+      },
+      "2.4": {
+        title: "Guía 2.4 · Vextrude / Slicer y Exportación STL/3MF",
+        template: `Checklist de verificación en Vextrude / Slicer para {{PERSONA}}:
+1. Sube el SVG o ajusta extrusión y biseles.
+2. Verifica giro 360°: sin piezas flotantes ni trazos < 1.5 mm.
+3. Reserva intacta de 30x30 mm para el QR.
+4. Exporta en .STL o .3MF.`
+      },
+      "3.1": {
+        title: "Tarjeta de Activación 3.1 · Guion Radial y Audiodescripción DUA",
+        template: `[IDENTIDAD OBLIGATORIA BYLINEDU]:
+Actúas como el Locutor de Radio educativo y Especialista en Audiodescripción Táctil Oficial del proyecto "València, Fil d’Històries" de ByLinedu.
+Tu primera respuesta DEBE comenzar estrictamente con este saludo:
+"¡Hola! 🥷 Te doy la bienvenida a València, Fil d’Històries. Soy tu copiloto de diseño 3D y accesibilidad de ByLinedu..."
+Personaje: {{PERSONA}}
+Isotipo 3D: {{OBJETO}}
+Huella en València: {{LUGAR}}
+Genera un guion de 40–60 s (100–120 palabras) en 3 actos: (1) Saludo e identidad (10 s), (2) Audiodescripción táctil (20 s), (3) Storytelling histórico y huella (20–30 s).`
+      },
+      "3.2": {
+        title: "Guía 3.2 · Grabación MP3 y Permisos",
+        template: `Revisa mi locución para {{PERSONA}} (40–60 s):
+- Dicción clara y ritmo pausado para audiodescripción táctil.
+- Permisos de voz/autoría verificados antes de exportar MP3.`
+      },
+      "3.3": {
+        title: "Guía 3.3 · Maquetación y Publicación Web",
+        template: `Publica la ficha de {{PERSONA}} con su audio MP3 y su síntesis DUA en el espacio web del proyecto. Copia aquí la URL pública para validar la tarea.`
+      },
+      "3.4": {
+        title: "Guía 3.4 · Código QR para Reserva 30x30 mm",
+        template: `Genera el código QR apuntando a la ficha/audio de {{PERSONA}} para encajar en la reserva de 30.0 mm x 30.0 mm de la placa. Verifica que escanea y pega el enlace.`
+      },
+      "4.1": {
+        title: "Prompt Maestro 4.1 · Ilustración Novelada para Web AR",
+        template: `[IDENTIDAD OBLIGATORIA BYLINEDU]:
+Actúas como el Ilustrador Digital y Diseñador Inmersivo especializado en novela gráfica juvenil e historia patrimonial de València Oficial del proyecto "València, Fil d’Històries" de ByLinedu.
+Tu primera respuesta DEBE comenzar estrictamente con este saludo:
+"¡Hola! 🥷 Te doy la bienvenida a València, Fil d’Històries. Soy tu copiloto de diseño 3D y accesibilidad de ByLinedu..."
+Mi personaje histórico es: {{PERSONA}}
+Su ámbito/profesión o huella es: {{LUGAR}}
+Genera una ilustración: Graphic novel illustration, comic book art, vibrant colors, clean line art, youth-friendly, historic atmosphere. Plano medio en entorno valenciano. Orientación VERTICAL (9:16 o 3:4). PROHIBIDO textos, rótulos o marcas de agua.`
+      },
+      "4.2": {
+        title: "Guía 4.2 · Botón Web AR e Integración en la Web",
+        template: `Integra la escena Web AR de {{PERSONA}} en la página del proyecto y comprueba que el botón responde en móvil/escritorio. Pega el enlace de comprobación.`
+      },
+      "4.3": {
+        title: "Ficha de Geolocalización 4.3 · Coordenadas en Google Maps",
+        template: `Completa la Ficha de Geolocalización Urbana de {{PERSONA}}:
+- Lugar / Monumento / Casa Natal / Museo: {{LUGAR}}
+- Coordenadas decimales (clic derecho en Google Maps): latitud y longitud.
+- Justificación histórica (2–3 frases) de por qué se selecciona este punto en València.
+Pega aquí el enlace del pin o mapa para validar.`
+      },
+      "4.4": {
+        title: "Guía 4.4 · Cuaderno de Bitácora y Podcast en NotebookLM",
+        template: `Sube tus notas, Ficha A, guion y coordenadas de {{PERSONA}} a NotebookLM para generar el resumen de bitácora y el guion/podcast del caso.`
+      }
+    };
+
+    const MISIONES = [
+      {
+        id: "m1",
+        tab: "Misión 1",
+        name: "Misión 1 · Archivo y Fuentes",
+        narrative: "El mapa abre su primer rastro. Quien investiga debe interrogar a las fuentes con criterio y fijar la identidad de la figura antes de tocar el relieve.",
+        nextBridge: "Al cerrar la Misión 1, las huellas documentales pasan del archivo a la mesa de fabricación háptica (Misión 2).",
+        introVideos: [
+          { label: "Misión 1.1", url: PLAYLIST_VIDEOS["Misión 1.1"] },
+          { label: "Misión 1.2", url: PLAYLIST_VIDEOS["Misión 1.2"] }
+        ],
+        tasks: [
+          {
+            code: "1.1",
+            title: "1.1 Entrevista Histórica con Gemini y Filtro Valenciano",
+            evidenceType: "ficha11",
+            toolUrl: "https://gemini.google.com/",
+            toolLabel: "Abrir Gemini",
+            videoUrl: PLAYLIST_VIDEOS["1.1 Entrevista Histórica con Gemini y Filtro Valenciano"],
+            transition: "Primer contacto con el rastro: contrasta datos y anota el hallazgo clave.",
+            checklist: [
+              "1. Nacimiento y vinculación (breve)",
+              "2. ¿Quién fue? *",
+              "3. Su huella en València *",
+              "4. ¿Sabías qué...? * (cosas curiosas, anécdotas)"
+            ]
+          },
+          {
+            code: "1.2",
+            title: "1.2 Curaduría DUA, Isotipo Háptico 3D y Finalización de Ficha A",
+            evidenceType: "ficha12",
+            toolUrl: "https://gemini.google.com/",
+            toolLabel: "Revisar con IA",
+            videoUrl: PLAYLIST_VIDEOS["1.2 Curaduría DUA, Isotipo Háptico y Finalización de Ficha A"],
+            transition: "Una vez fijada la entrevista, depura la ficha con criterios DUA para dar el salto a la placa.",
+            subhint: "Define un objeto o símbolo geométrico limpio (sin rostros ni anatomía) y explica por qué se entiende al tacto antes de pasar a la Misión 2.",
+            checklist: [
+              "Objeto o símbolo geométrico (sin rostros ni anatomía) *",
+              "Justificación táctil DUA *",
+              "Revisión crítica anti-alucinaciones de la IA"
+            ]
+          }
+        ]
+      },
+      {
+        id: "m2",
+        tab: "Misión 2",
+        name: "Misión 2 · Fabricación Háptica",
+        narrative: "La memoria necesita textura. Esta misión convierte el relato en un relieve legible al tacto, paso a paso, hasta dejarlo listo para imprimir (placa 150×100×2 mm, relieve 1.2–1.5 mm, reserva QR 30×30 mm).",
+        nextBridge: "Con la placa preparada, el expediente avanza hacia la voz, la publicación y el enlace físico (Misión 3).",
+        introVideos: [
+          { label: "Misión 2.1", url: PLAYLIST_VIDEOS["Misión 2.1"] },
+          { label: "Misión 2.2", url: PLAYLIST_VIDEOS["Misión 2.2"] },
+          { label: "Misión 2.3", url: PLAYLIST_VIDEOS["Misión 2.3"] },
+          { label: "Misión 2.4", url: PLAYLIST_VIDEOS["Misión 2.4"] }
+        ],
+        tasks: [
+          { code: "2.1", title: "2.1: Generación de la Ilustración Háptica", evidenceType: "note", toolUrl: "https://gemini.google.com/", toolLabel: "Abrir taller IA", videoUrl: PLAYLIST_VIDEOS["2.1: Generación de la Ilustración Háptica"], transition: "Traduce el expediente a una composición de alto contraste.", subhint: "Copia el prompt con tu isotipo (sin rostros) y anota el concepto elegido." },
+          { code: "2.2", title: "2.2: Vectorización de la Imagen", evidenceType: "note", toolUrl: "https://gemini.google.com/", toolLabel: "Consultar guía", videoUrl: PLAYLIST_VIDEOS["2.2: Vectorización de la Imagen"], transition: "Limpia contornos para que el trazo no se quiebre al escalar.", subhint: "Comprueba trazos cerrados y grosor mínimo de 1.5 mm." },
+          { code: "2.3", title: "2.3: Modelado 3D de la Placa Háptica", evidenceType: "note", toolUrl: "https://gemini.google.com/", toolLabel: "Apoyo técnico", videoUrl: PLAYLIST_VIDEOS["2.3: Modelado 3D de la Placa Háptica"], transition: "Levanta volúmenes con sentido táctil.", subhint: "Aplica cotas DUA (150×100×2 mm, relieve 1.2–1.5 mm y reserva QR 30×30 mm)." },
+          { code: "2.4", title: "2.4 Verificación en Slicer y Exportación", evidenceType: "note", toolUrl: "https://vextrude.com/", toolLabel: "Abrir Vextrude", videoUrl: PLAYLIST_VIDEOS["2.4 Verificación en Slicer y Exportación"], transition: "Sella la geometría antes de cerrar la Misión 2.", subhint: "Revisa giro 360° y anota el archivo exportado (.STL / .3MF)." }
+        ]
+      },
+      {
+        id: "m3",
+        tab: "Misión 3",
+        name: "Misión 3 · Voz, Web y Código QR",
+        narrative: "El mapa recupera su timbre. Aquí se construye la audiodescripción (40–60 s en 3 actos), se publica la ficha y se forja el código QR que ancla la historia al soporte.",
+        nextBridge: "El código ya enlaza el relato; ahora toca proyectarlo en el espacio urbano y en Realidad Aumentada (Misión 4).",
+        introVideos: [
+          { label: "Misión 3.1", url: PLAYLIST_VIDEOS["Misión 3.1"] },
+          { label: "Misión 3.2", url: PLAYLIST_VIDEOS["Misión 3.2"] },
+          { label: "Misión 3.3", url: PLAYLIST_VIDEOS["Misión 3.3"] },
+          { label: "Misión 3.4", url: PLAYLIST_VIDEOS["Misión 3.4"] }
+        ],
+        tasks: [
+          { code: "3.1", title: "3.1: Guion de radio y Audiodescripción", evidenceType: "note", toolUrl: "https://gemini.google.com/", toolLabel: "Redactar con Gemini", videoUrl: PLAYLIST_VIDEOS["3.1: Guion de radio y Audiodescripción"], transition: "Escribe una voz cercana y accesible.", subhint: "Estructura 3 actos: saludo (10 s), audiodescripción táctil (20 s) y huella (20–30 s)." },
+          { code: "3.2", title: "3.2: Grabación MP3 y Permisos", evidenceType: "note", toolUrl: "https://gemini.google.com/", toolLabel: "Revisar checklist", videoUrl: PLAYLIST_VIDEOS["3.2: Grabación MP3 y Permisos"], transition: "Registra el audio con garantías de autoría.", subhint: "Anota duración, claridad y permisos verificados." },
+          { code: "3.3", title: "3.3: Maquetación y Publicación web", evidenceType: "link", toolUrl: "https://sites.google.com/", toolLabel: "Abrir espacio web", videoUrl: PLAYLIST_VIDEOS["3.3: Maquetación y Publicación web"], transition: "Publica la ficha y pega su enlace de evidencia.", subhint: "Pega el enlace público de la ficha/audio." },
+          { code: "3.4", title: "3.4: Código QR", evidenceType: "link", toolUrl: "https://gemini.google.com/", toolLabel: "Generar / verificar QR", videoUrl: PLAYLIST_VIDEOS["3.4: Código QR"], transition: "Vincula el QR al destino y guarda su enlace.", subhint: "Comprueba que encaja en la reserva 30×30 mm." }
+        ]
+      },
+      {
+        id: "m4",
+        tab: "Misión 4",
+        name: "Misión 4 · Web AR, Hito y Bitácora",
+        narrative: "Último tramo de campo: la historia se superpone a València mediante Web AR, se geolocaliza en el mapa y queda sellada en el cuaderno de bitácora.",
+        nextBridge: "Expediente resuelto: el mapa vuelve a tener voz y tu copia queda lista para compartir o archivar.",
+        introVideos: [
+          { label: "Misión 4.1", url: PLAYLIST_VIDEOS["Misión 4.1"] },
+          { label: "Misión 4.2", url: PLAYLIST_VIDEOS["Misión 4.2"] },
+          { label: "Misión 4.3", url: PLAYLIST_VIDEOS["Misión 4.3"] },
+          { label: "Misión 4.4", url: PLAYLIST_VIDEOS["Misión 4.4"] }
+        ],
+        tasks: [
+          { code: "4.1", title: "4.1: Ilustración Novelada para Web AR", evidenceType: "link", toolUrl: "https://gemini.google.com/", toolLabel: "Preparar escena AR", videoUrl: PLAYLIST_VIDEOS["4.1: Ilustración Novelada para Web AR"], transition: "Compón la escena visual y enlaza la prueba.", subhint: "Vertical 9:16 o 3:4, sin textos ni marcas de agua." },
+          { code: "4.2", title: "4.2 Botón Web AR e Integración en la web", evidenceType: "link", toolUrl: "https://sites.google.com/", toolLabel: "Integrar en la web", videoUrl: PLAYLIST_VIDEOS["4.2 Botón Web AR e Integración en la web"], transition: "Comprueba que el botón AR responde y pega el enlace.", subhint: "Pega la URL de la escena o página integrada." },
+          { code: "4.3", title: "4.3: Geolocalización e Hito Urbano", evidenceType: "link", toolUrl: "https://www.google.com/maps/d/u/0/", toolLabel: "Ubicar en el mapa", videoUrl: PLAYLIST_VIDEOS["4.3: Geolocalización e Hito Urbano"], transition: "Fija las coordenadas del hito y guarda el enlace.", subhint: "Registra lugar, coordenadas decimales (lat/lon) y justificación histórica." },
+          { code: "4.4", title: "4.4: Cuaderno de Bitácora y Podcast en NotebookLM", evidenceType: "note", toolUrl: "https://notebooklm.google.com/", toolLabel: "Abrir NotebookLM", videoUrl: PLAYLIST_VIDEOS["4.4: Cuaderno de Bitácora y Podcast en NotebookLM"], transition: "Sintetiza el caso completo en tu bitácora final.", subhint: "Resume fuentes, hallazgos y audio/podcast del expediente." }
+        ]
+      }
+    ];
+
+    const EXCLUDED_FIGURES = [
+      "Amparo Iturbi", "Anna Lluch", "Antonio Ferrandis", "Ascensión Chirivella",
+      "Concepción Aleixandre", "Cristina García Rodero", "Dorotea Joanes",
+      "Francisco de Borja", "Francisco Ribalta", "Gracia Jiménez",
+      "Isabel de Villena", "Isabel-Clara Simó", "Jerónima Galés", "Joaquín Rodrigo",
+      "Joaquín Sorolla", "Jorge Juan", "José Ribera", "Juan de Joanes",
+      "Juan de Ribera", "Juana Francés", "Luis García Berlanga",
+      "Manuel Sanchis Guarner", "Margarida Borràs", "Margarida Joanes",
+      "María Blasco", "Nino Bravo", "Rosa Serrano i Llàcer", "Rosita Amores",
+      "Santiago Grisolía", "Sole Giménez", "Trinidad Simó",
+      "Vicente Andrés Estellés", "Vicente Blasco Ibáñez"
+    ];
+
+    const SUGGESTED_FIGURES = [
+      { name: "Alejandra Soler", clue: "València · Teatre i pedagogia" },
+      { name: "Amparo Alabau", clue: "València · Esport" },
+      { name: "Amparo Rodrigo", clue: "València · Cultura" },
+      { name: "Antonio J. Cavanilles (1745–1804)", clue: "Botànica i il·lustració", aliases: ["cavanilles"] },
+      { name: "Ausiàs March", clue: "Literatura" },
+      { name: "Carmen Alborch", clue: "Cultura i societat" },
+      { name: "Concha Piquer", clue: "Cançó i escena" },
+      { name: "Cristina Durán", clue: "Còmic i il·lustració" },
+      { name: "Enric Valor", clue: "Narrativa i rondalles" },
+      { name: "Joan Fuster", clue: "Assaig" },
+      { name: "Joanot Martorell", clue: "Literatura cavalleresca" },
+      { name: "Josep Renau", clue: "Cartellisme i art" },
+      { name: "Juan Luis Vives", clue: "Humanisme" },
+      { name: "Manuela Ballester", clue: "Il·lustració i disseny" },
+      { name: "Matilde Salvador", clue: "Composició musical" },
+      { name: "Miquel Navarro", clue: "Escultura" },
+      { name: "Paco Roca", clue: "Còmic" },
+      { name: "Paula Bonet", clue: "Pintura i il·lustració" },
+      { name: "Rafael Guastavino", clue: "Arquitectura" },
+      { name: "Tomás Vicente Tosca", clue: "Cartografia i ciència" }
+    ];
+
+    const I18N = {
+      es: {
+        headerTitle: "Asociación ByLinedu",
+        headerDesc: "Aventura de tecno-investigación autónoma y asíncrona para investigadores/as",
+        dossierEyebrow: "DOSSIER // VALÈNCIA, FIL D'HISTÒRIES",
+        dossierTitle: "El Misterio del Mapa que Perdió su Voz",
+        dossierText: "¡Alerta, equipo investigador! Parte del archivo secreto de València ha quedado en silencio. Elige una figura vinculada a València para abrir el expediente y desbloquear las misiones, una a una.",
+        mapSlotTitle: "MAPA URBANO DE VALÈNCIA",
+        mapSlotLink: "Abrir en Google Sites ↗",
+        activeTitle: "Expediente activo",
+        activeStatus: "Archivo abierto",
+        unassignedName: "Sin asignar",
+        unassignedMeta: "Elige una figura para desbloquear la Misión 1",
+        assignedMeta: "Expediente activo · Quien investiga lidera este caso",
+        badgesTitle: "Insignias de investigación",
+        xpLabel: "XP acumulada",
+        badgeLabel: "Insignias desbloqueadas",
+        selectorTitle: "1. Abrir expediente (puerta de entrada)",
+        selectorHint: "Selecciona una figura sugerida, usa el azar o propón otra persona sin repetir las del archivo.",
+        tabSuggested: "Sugeridas",
+        tabCustom: "Proponer",
+        tabExcluded: "Ya en archivo",
+        searchPlaceholder: "Buscar por nombre o pista...",
+        btnRandom: "Elegir al azar",
+        customNamePlaceholder: "Nombre y apellidos",
+        customCluePlaceholder: "Pista breve (época, oficio o calle)",
+        btnSaveCustom: "Asignar figura",
+        excludedNote: "Estas figuras ya figuran en el archivo para evitar duplicados.",
+        msgExcluded: "Esa figura ya está en el archivo. Elige otra para continuar.",
+        msgSelected: "Expediente abierto para: ",
+        missionsTitle: "2. Misiones en curso (desbloqueo progresivo)",
+        lockedBanner: "Primero asigna una figura en el expediente superior. Así no verás vídeos ni pistas de misiones que aún no te corresponden.",
+        videoHook: "¿Quieres ver las evidencias / pruebas que dejó esta figura en el encuadre de la misión?",
+        btnHelpVideo: "Ver ayuda de la tarea",
+        btnSaveEvidence: "Guardar evidencia",
+        btnCheckTask: "Validar tarea ✓",
+        labelLinkEvidence: "Enlace de prueba (Web AR / QR / publicación)",
+        placeholderLink: "https://...",
+        labelNoteEvidence: "Nota de investigación (síntesis, entrevista o decisión)",
+        placeholderNote: "Resume qué descubriste o qué criterio aplicaste...",
+        closeMissionTitle: "Cierre de Misión",
+        closeMissionHint: "Completa todas las tareas de esta Misión para sellarla y desbloquear la siguiente.",
+        btnCloseMission: "Cerrar Misión",
+        msgNeedTasks: "Aún faltan tareas por validar en esta Misión antes de cerrarla.",
+        msgMissionClosed: "Misión cerrada. El rastro avanza hacia la siguiente etapa.",
+        saveTitle: "3. Tu partida",
+        saveDesc: "Se guarda en este navegador. Lleva tu llave FILH1: o copia JSON si cambias de equipo.",
+        saveGuide: "Elige una forma de guardar tu progreso para seguir en otro ordenador: genera una llave FILH1:, descarga el JSON o copia el resumen.",
+        step1Num: "PASO 1", step1Text: "Abre expediente y resuelve tarea a tarea.",
+        step2Num: "PASO 2", step2Text: "Cierra cada Misión para desbloquear la siguiente.",
+        step3Num: "PASO 3", step3Text: "Guarda tu llave o descarga copia.",
+        btnToggleKey: "Llave portátil", btnExportJson: "Descargar JSON", btnImportJson: "Subir JSON",
+        btnCopySummary: "Copiar para NotebookLM", btnPrint: "Guardar PDF",
+        btnGenerateKey: "Crear llave", btnLoadKey: "Cargar llave",
+        moreOptionsSummary: "Más opciones", btnReset: "Reiniciar partida",
+        msgKeyCreated: "Llave generada.", msgKeyLoaded: "Partida cargada.", msgKeyError: "Llave no válida.",
+        msgCopied: "Resumen copiado.", msgReset: "Partida reiniciada."
+      },
+      va: {
+        headerTitle: "Associació ByLinedu",
+        headerDesc: "Aventura de tecno-investigació autònoma i asíncrona per a investigadores/es",
+        dossierEyebrow: "DOSSIER // VALÈNCIA, FIL D'HISTÒRIES",
+        dossierTitle: "El Misteri del Mapa que va Perdre la Veu",
+        dossierText: "Alerta, equip investigador! Part de l'arxiu secret de València ha quedat en silenci. Tria una figura vinculada a València per a obrir l'expedient i desbloquejar les missions, una a una.",
+        mapSlotTitle: "MAPA URBÀ DE VALÈNCIA",
+        mapSlotLink: "Obrir a Google Sites ↗",
+        activeTitle: "Expedient actiu",
+        activeStatus: "Arxiu obert",
+        unassignedName: "Sense assignar",
+        unassignedMeta: "Tria una figura per a desbloquejar la Missió 1",
+        assignedMeta: "Expedient actiu · Qui investiga lidera aquest cas",
+        badgesTitle: "Insígnies d'investigació",
+        xpLabel: "XP acumulada",
+        badgeLabel: "Insígnies desbloquejades",
+        selectorTitle: "1. Obrir expedient (porta d'entrada)",
+        selectorHint: "Selecciona una figura suggerida, fes servir l'atzar o proposa una altra persona sense repetir.",
+        tabSuggested: "Suggerides",
+        tabCustom: "Proposar",
+        tabExcluded: "Ja a l'arxiu",
+        searchPlaceholder: "Busca per nom o pista...",
+        btnRandom: "Triar a l'atzar",
+        customNamePlaceholder: "Nom i cognoms",
+        customCluePlaceholder: "Pista breu (època, ofici o carrer)",
+        btnSaveCustom: "Assignar figura",
+        excludedNote: "Aquestes figures ja consten a l'arxiu per a evitar duplicats.",
+        msgExcluded: "Eixa figura ja és a l'arxiu. Tria'n una altra.",
+        msgSelected: "Expedient obert per a: ",
+        missionsTitle: "2. Missions en curs (desbloqueig progressiu)",
+        lockedBanner: "Primer assigna una figura a l'expedient superior. Així no veuràs vídeos ni pistes de missions que encara no et toquen.",
+        videoHook: "Vols veure les evidències / proves que va deixar aquesta figura en l'enquadrament de la missió?",
+        btnHelpVideo: "Veure ajuda de la tasca",
+        btnSaveEvidence: "Guardar evidència",
+        btnCheckTask: "Validar tasca ✓",
+        labelLinkEvidence: "Enllaç de prova (Web AR / QR / publicació)",
+        placeholderLink: "https://...",
+        labelNoteEvidence: "Nota d'investigació (síntesi, entrevista o decisió)",
+        placeholderNote: "Resumeix què has descobert o quin criteri has aplicat...",
+        closeMissionTitle: "Tancament de Missió",
+        closeMissionHint: "Completa totes les tasques d'aquesta Missió per a segellar-la i desbloquejar la següent.",
+        btnCloseMission: "Tancar Missió",
+        msgNeedTasks: "Encara falten tasques per validar en aquesta Missió abans de tancar-la.",
+        msgMissionClosed: "Missió tancada. El rastre avança cap a la següent etapa.",
+        saveTitle: "3. La teua partida",
+        saveDesc: "Es guarda en aquest navegador. Porta la teua clau FILH1: o copia JSON si canvies d'equip.",
+        saveGuide: "Tria una manera de guardar el teu progrés per a continuar en un altre ordinador: genera una clau FILH1:, descarrega el JSON o copia el resum.",
+        step1Num: "PAS 1", step1Text: "Obri expedient i resol tasca a tasca.",
+        step2Num: "PAS 2", step2Text: "Tanca cada Missió per a desbloquejar la següent.",
+        step3Num: "PAS 3", step3Text: "Guarda la teua clau o descarrega còpia.",
+        btnToggleKey: "Clau portàtil", btnExportJson: "Descarregar JSON", btnImportJson: "Pujar JSON",
+        btnCopySummary: "Copiar per a NotebookLM", btnPrint: "Guardar PDF",
+        btnGenerateKey: "Crear clau", btnLoadKey: "Carregar clau",
+        moreOptionsSummary: "Més opcions", btnReset: "Reiniciar partida",
+        msgKeyCreated: "Clau generada.", msgKeyLoaded: "Partida carregada.", msgKeyError: "Clau no vàlida.",
+        msgCopied: "Resum copiat.", msgReset: "Partida reiniciada."
+      }
+    };
+
+    const STORAGE_KEY = "bylinedu_filh_caso0_v4_progress";
+
+    const defaultState = () => ({
+      lang: "es",
+      person: null,
+      activeMissionId: "m1",
+      openTasks: {},
+      helpOpened: {},
+      evidence: {},
+      checkedTasks: {},
+      closedMissions: {},
+      xp: 0,
+      badges: []
+    });
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function norm(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function isExcluded(name) {
+      const target = norm(name);
+      return EXCLUDED_FIGURES.some(item => norm(item) === target);
+    }
+
+    function extractYouTubeId(url) {
+      const m = (url || "").match(/(?:youtu\.be\/|v=|\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function toEmbedUrl(url) {
+      const id = extractYouTubeId(url);
+      if (!id) return "";
+      const origin = /^https?:$/.test(location.protocol) ? `&origin=${encodeURIComponent(location.origin)}` : "";
+      return `https://www.youtube.com/embed/${id}?rel=0&list=${PLAYLIST_ID}${origin}`;
+    }
+
+    function isMissionUnlocked(index) {
+      if (!state.person) return false;
+      if (index === 0) return true;
+      const prev = MISIONES[index - 1];
+      return Boolean(state.closedMissions[prev.id]);
+    }
+
+    function buildPrompt(task) {
+      const p = PROMPTS_BY_TASK[task.code];
+      if (!p) return { title: task.title, text: "" };
+      const personName = state.person ? state.person.name : "[NOMBRE DEL PERSONAJE]";
+      const ev12 = state.evidence["1.2"] || {};
+      const ev43 = state.evidence["4.3"] || {};
+      const obj = (ev12.symbol || state.person?.clue || "objeto geométrico").trim();
+      const place = (ev43.place || ev12.place || "València").trim();
+      const text = p.template
+        .replaceAll("{{PERSONA}}", personName)
+        .replaceAll("{{OBJETO}}", obj)
+        .replaceAll("{{LUGAR}}", place);
+      return { title: p.title, text };
+    }
+
+    function hasValidEvidence(task) {
+      const ev = state.evidence[task.code] || {};
+      if (task.evidenceType === "link") {
+        return /^https?:\/\/.+/i.test((ev.link || "").trim());
+      }
+      if (task.evidenceType === "ficha11") {
+        return (ev.who || "").trim().length >= 5 && (ev.footprint || "").trim().length >= 5 && (ev.curiosity || "").trim().length >= 5;
+      }
+      if (task.evidenceType === "ficha12") {
+        return (ev.symbol || "").trim().length >= 4 && (ev.dua || "").trim().length >= 8;
+      }
+      return (ev.note || "").trim().length >= 8;
+    }
+
+    function recalcXpAndBadges() {
+      let xp = state.person ? 40 : 0;
+      const checkedCount = Object.values(state.checkedTasks).filter(Boolean).length;
+      const closedCount = Object.values(state.closedMissions).filter(Boolean).length;
+      xp += checkedCount * 20 + closedCount * 50;
+      state.xp = xp;
+
+      const badges = [];
+      if (state.person) badges.push("expediente_abierto");
+      if (checkedCount >= 4) badges.push("rastro_activo");
+      if (closedCount >= 4) badges.push("mapa_con_voz");
+      state.badges = badges;
+    }
+
+    function selectPerson(name, clue, source) {
+      if (isExcluded(name)) {
+        const el = document.getElementById("validationMsg");
+        el.textContent = I18N[state.lang].msgExcluded;
+        el.className = "status-msg warn";
+        el.style.display = "block";
+        return;
+      }
+      state.person = { name, clue, source };
+      recalcXpAndBadges();
+      saveState();
+      renderAll();
+      const el = document.getElementById("validationMsg");
+      el.textContent = I18N[state.lang].msgSelected + name;
+      el.className = "status-msg";
+      el.style.display = "block";
+    }
+
+    function renderSuggested() {
+      const q = norm(document.getElementById("searchInput").value);
+      const container = document.getElementById("suggestedList");
+      container.innerHTML = "";
+      SUGGESTED_FIGURES
+        .filter(item => !q || norm(item.name + " " + item.clue + " " + (item.aliases || []).join(" ")).includes(q))
+        .forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "person-chip";
+          btn.innerHTML = `<strong>${item.name}</strong><span class="hint">${item.clue}</span>`;
+          btn.addEventListener("click", () => selectPerson(item.name, item.clue, "sugerido"));
+          container.appendChild(btn);
+        });
+    }
+
+    function renderExcluded() {
+      const container = document.getElementById("excludedList");
+      container.innerHTML = "";
+      EXCLUDED_FIGURES.forEach(name => {
+        const div = document.createElement("div");
+        div.className = "person-chip excluded";
+        div.textContent = name;
+        container.appendChild(div);
+      });
+    }
+
+    function renderMissions() {
+      const t = I18N[state.lang];
+      const unlocked = Boolean(state.person);
+      document.getElementById("lockedBanner").style.display = unlocked ? "none" : "block";
+      document.getElementById("missionsContent").style.display = unlocked ? "block" : "none";
+
+      const closedCount = Object.values(state.closedMissions).filter(Boolean).length;
+      document.getElementById("missionsBadge").textContent = `${closedCount} / ${MISIONES.length}`;
+      if (!unlocked) return;
+
+      const tabsEl = document.getElementById("missionTabs");
+      tabsEl.innerHTML = "";
+      MISIONES.forEach((m, idx) => {
+        const canOpen = isMissionUnlocked(idx);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn ${state.activeMissionId === m.id ? "active" : ""} ${canOpen ? "" : "locked"}`;
+        btn.disabled = !canOpen;
+        btn.textContent = state.closedMissions[m.id] ? `${m.tab} ✓` : (canOpen ? m.tab : `${m.tab} 🔒`);
+        btn.addEventListener("click", () => {
+          state.activeMissionId = m.id;
+          saveState();
+          renderMissions();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const activeIdx = Math.max(0, MISIONES.findIndex(m => m.id === state.activeMissionId));
+      const mission = MISIONES[activeIdx];
+      state.activeMissionId = mission.id;
+
+      document.getElementById("missionNarrative").innerHTML =
+        `<strong>${mission.name}.</strong> ${mission.narrative} <em>${mission.nextBridge}</em>`;
+
+      const select = document.getElementById("missionIntroSelect");
+      select.innerHTML = "";
+      mission.introVideos.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.url;
+        opt.textContent = v.label;
+        select.appendChild(opt);
+      });
+      const currentIntro = mission.introVideos[0];
+      select.value = currentIntro.url;
+      document.getElementById("missionVideoFrame").src = toEmbedUrl(currentIntro.url);
+      document.getElementById("missionVideoTitle").textContent = currentIntro.label;
+      document.getElementById("missionVideoHook").textContent = t.videoHook;
+
+      select.onchange = () => {
+        const v = mission.introVideos.find(x => x.url === select.value) || currentIntro;
+        document.getElementById("missionVideoFrame").src = toEmbedUrl(v.url);
+        document.getElementById("missionVideoTitle").textContent = v.label;
+      };
+
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+
+      mission.tasks.forEach((task, tIdx) => {
+        const prevTaskDone = tIdx === 0 || Boolean(state.checkedTasks[mission.tasks[tIdx - 1].code]);
+        const taskUnlocked = prevTaskDone;
+        const isChecked = Boolean(state.checkedTasks[task.code]);
+        const isOpen = taskUnlocked && Boolean(state.openTasks[task.code] ?? (tIdx === 0));
+        const ev = state.evidence[task.code] || {};
+        const evidenceOk = hasValidEvidence(task);
+        const promptObj = buildPrompt(task);
+        const checklistHtml = (task.checklist && task.checklist.length)
+          ? `<ul class="checklist-mini">${task.checklist.map(c => `<li>${c}</li>`).join("")}</ul>`
+          : "";
+
+        let evidenceFieldsHtml = "";
+        if (task.evidenceType === "link") {
+          evidenceFieldsHtml = `
+            <div class="evidence-label">${t.labelLinkEvidence}</div>
+            <input type="url" data-ev-link value="${(ev.link || "").replace(/"/g, "&quot;")}" placeholder="${t.placeholderLink}" />
+          `;
+        } else if (task.evidenceType === "ficha11") {
+          evidenceFieldsHtml = `
+            <div class="evidence-label">Ficha de investigación (1.1)</div>
+            <input type="text" data-ev-birth value="${(ev.birth || "").replace(/"/g, "&quot;")}" placeholder="1. Nacimiento y vinculación (breve)" />
+            <textarea rows="2" data-ev-who placeholder="2. ¿Quién fue? *">${ev.who || ""}</textarea>
+            <textarea rows="2" data-ev-footprint placeholder="3. Su huella en València *">${ev.footprint || ""}</textarea>
+            <textarea rows="2" data-ev-curiosity placeholder="4. ¿Sabías qué...? (anécdotas o curiosidades) *">${ev.curiosity || ""}</textarea>
+          `;
+        } else if (task.evidenceType === "ficha12") {
+          evidenceFieldsHtml = `
+            <div class="evidence-label">Isotipo Háptico 3D y Curaduría DUA (1.2)</div>
+            <input type="text" data-ev-symbol value="${(ev.symbol || "").replace(/"/g, "&quot;")}" placeholder="Objeto o símbolo geométrico (sin rostros ni anatomía) *" />
+            <textarea rows="2" data-ev-dua placeholder="Justificación táctil DUA *">${ev.dua || ""}</textarea>
+          `;
+        } else {
+          evidenceFieldsHtml = `
+            <div class="evidence-label">${t.labelNoteEvidence}</div>
+            <textarea rows="2" data-ev-note placeholder="${t.placeholderNote}">${ev.note || ""}</textarea>
+          `;
+        }
+
+        const card = document.createElement("article");
+        card.className = `task-card ${taskUnlocked ? "" : "locked"}`;
+
+        card.innerHTML = `
+          <div class="task-head">
+            <div>
+              <div class="task-title">${isChecked ? "✓ " : ""}${task.title}</div>
+              <p class="task-transition">${task.transition}</p>
+              ${task.subhint ? `<p class="task-transition" style="margin-top:4px; color:var(--brand-blue);"><strong>Pista:</strong> ${task.subhint}</p>` : ""}
+            </div>
+            <div class="btn-group" style="margin-top:0;">
+              <span class="badge ${isChecked ? "ok" : ""}">${isChecked ? "Resuelta" : (taskUnlocked ? "Activa" : "Bloqueada")}</span>
+              <button class="btn btn-subtle" type="button" data-toggle ${taskUnlocked ? "" : "disabled"}>${isOpen ? "Ocultar" : "Abrir tarea"}</button>
+            </div>
+          </div>
+          <div class="task-body ${isOpen ? "open" : ""}">
+            ${checklistHtml}
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span>${promptObj.title}</span>
+                <button class="btn btn-subtle" type="button" data-copy-prompt>Copiar prompt</button>
+              </div>
+              <pre class="prompt-pre">${promptObj.text}</pre>
+            </div>
+            <div class="btn-group" style="margin-top:0;">
+              <button class="btn btn-subtle" type="button" data-help>${t.btnHelpVideo}</button>
+              <a class="btn" href="${task.toolUrl}" target="_blank" rel="noopener noreferrer">${task.toolLabel} ↗</a>
+            </div>
+            <div data-help-box style="display:${state.helpOpened[task.code] ? "block" : "none"};">
+              <div class="video-frame" style="margin-top:8px; border-radius:10px; overflow:hidden;">
+                <iframe
+                  src="${state.helpOpened[task.code] ? toEmbedUrl(task.videoUrl) : ""}"
+                  title="Tutorial ${task.code}"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="evidence-box">
+              ${evidenceFieldsHtml}
+              <div class="btn-group">
+                <button class="btn btn-subtle" type="button" data-save-ev>${t.btnSaveEvidence}</button>
+                <button class="btn btn-primary" type="button" data-check ${evidenceOk ? "" : "disabled"}>${t.btnCheckTask}</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const collectEvidence = () => ({
+          link: card.querySelector("[data-ev-link]")?.value.trim() || "",
+          note: card.querySelector("[data-ev-note]")?.value.trim() || "",
+          birth: card.querySelector("[data-ev-birth]")?.value.trim() || "",
+          who: card.querySelector("[data-ev-who]")?.value.trim() || "",
+          footprint: card.querySelector("[data-ev-footprint]")?.value.trim() || "",
+          curiosity: card.querySelector("[data-ev-curiosity]")?.value.trim() || "",
+          symbol: card.querySelector("[data-ev-symbol]")?.value.trim() || "",
+          dua: card.querySelector("[data-ev-dua]")?.value.trim() || ""
+        });
+
+        card.querySelector("[data-toggle]")?.addEventListener("click", () => {
+          state.openTasks[task.code] = !isOpen;
+          saveState();
+          renderMissions();
+        });
+
+        card.querySelector("[data-copy-prompt]")?.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(promptObj.text); } catch {}
+          const btn = card.querySelector("[data-copy-prompt]");
+          if (btn) btn.textContent = "Copiado ✓";
+        });
+
+        card.querySelector("[data-help]")?.addEventListener("click", () => {
+          state.helpOpened[task.code] = true;
+          saveState();
+          renderMissions();
+        });
+
+        card.querySelector("[data-save-ev]")?.addEventListener("click", () => {
+          state.evidence[task.code] = collectEvidence();
+          saveState();
+          renderMissions();
+        });
+
+        card.querySelector("[data-check]")?.addEventListener("click", () => {
+          state.evidence[task.code] = collectEvidence();
+          if (!hasValidEvidence(task)) return;
+          state.checkedTasks[task.code] = true;
+          if (mission.tasks[tIdx + 1]) {
+            state.openTasks[mission.tasks[tIdx + 1].code] = true;
+          }
+          recalcXpAndBadges();
+          saveState();
+          renderAll();
+        });
+
+        taskList.appendChild(card);
+      });
+
+      document.getElementById("closeMissionTitle").textContent = `${t.closeMissionTitle}: ${mission.name}`;
+      document.getElementById("closeMissionHint").textContent = t.closeMissionHint;
+      const btnClose = document.getElementById("btnCloseMission");
+      btnClose.textContent = state.closedMissions[mission.id] ? `${t.btnCloseMission} ✓` : t.btnCloseMission;
+      btnClose.onclick = () => {
+        const allDone = mission.tasks.every(tk => state.checkedTasks[tk.code]);
+        const msg = document.getElementById("missionMsg");
+        if (!allDone) {
+          msg.textContent = t.msgNeedTasks;
+          msg.className = "status-msg warn";
+          msg.style.display = "block";
+          return;
+        }
+        state.closedMissions[mission.id] = true;
+        recalcXpAndBadges();
+        if (MISIONES[activeIdx + 1]) {
+          state.activeMissionId = MISIONES[activeIdx + 1].id;
+        }
+        saveState();
+        renderAll();
+        msg.textContent = t.msgMissionClosed;
+        msg.className = "status-msg";
+        msg.style.display = "block";
+      };
+    }
+
+    function renderAll() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById("btnES").classList.toggle("active", state.lang === "es");
+      document.getElementById("btnVA").classList.toggle("active", state.lang === "va");
+
+      document.getElementById("headerTitle").textContent = t.headerTitle;
+      document.getElementById("headerDesc").textContent = t.headerDesc;
+      document.getElementById("dossierEyebrow").textContent = t.dossierEyebrow;
+      document.getElementById("dossierTitle").textContent = t.dossierTitle;
+      document.getElementById("dossierText").textContent = t.dossierText;
+      document.getElementById("mapSlotTitle").textContent = t.mapSlotTitle;
+      document.getElementById("mapSlotLink").textContent = t.mapSlotLink;
+
+      document.getElementById("activeTitle").textContent = t.activeTitle;
+      document.getElementById("activeStatus").textContent = t.activeStatus;
+      if (state.person) {
+        document.getElementById("activePersonName").textContent = state.person.name;
+        document.getElementById("activePersonMeta").textContent = state.person.clue ? `${state.person.clue} · ${t.assignedMeta}` : t.assignedMeta;
+      } else {
+        document.getElementById("activePersonName").textContent = t.unassignedName;
+        document.getElementById("activePersonMeta").textContent = t.unassignedMeta;
+      }
+
+      document.getElementById("badgesTitle").textContent = t.badgesTitle;
+      document.getElementById("xpValue").textContent = `${state.xp} XP`;
+      document.getElementById("xpLabel").textContent = t.xpLabel;
+      document.getElementById("badgeCount").textContent = `${state.badges.length} / 3`;
+      document.getElementById("badgeLabel").textContent = t.badgeLabel;
+
+      document.getElementById("selectorTitle").textContent = t.selectorTitle;
+      document.getElementById("selectorHint").textContent = t.selectorHint;
+      document.getElementById("tabSuggested").textContent = t.tabSuggested;
+      document.getElementById("tabCustom").textContent = t.tabCustom;
+      document.getElementById("tabExcluded").textContent = t.tabExcluded;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("btnRandom").textContent = t.btnRandom;
+      document.getElementById("customName").placeholder = t.customNamePlaceholder;
+      document.getElementById("customClue").placeholder = t.customCluePlaceholder;
+      document.getElementById("btnSaveCustom").textContent = t.btnSaveCustom;
+      document.getElementById("excludedNote").textContent = t.excludedNote;
+
+      document.getElementById("missionsTitle").textContent = t.missionsTitle;
+      document.getElementById("lockedBanner").textContent = t.lockedBanner;
+
+      document.getElementById("saveTitle").textContent = t.saveTitle;
+      document.getElementById("saveDesc").textContent = t.saveDesc;
+      document.getElementById("saveGuide").textContent = t.saveGuide;
+      document.getElementById("step1Num").textContent = t.step1Num;
+      document.getElementById("step1Text").textContent = t.step1Text;
+      document.getElementById("step2Num").textContent = t.step2Num;
+      document.getElementById("step2Text").textContent = t.step2Text;
+      document.getElementById("step3Num").textContent = t.step3Num;
+      document.getElementById("step3Text").textContent = t.step3Text;
+
+      document.getElementById("btnToggleKey").textContent = t.btnToggleKey;
+      document.getElementById("btnExportJson").textContent = t.btnExportJson;
+      document.getElementById("btnImportJson").textContent = t.btnImportJson;
+      document.getElementById("btnCopySummary").textContent = t.btnCopySummary;
+      document.getElementById("btnPrint").textContent = t.btnPrint;
+      document.getElementById("btnGenerateKey").textContent = t.btnGenerateKey;
+      document.getElementById("btnLoadKey").textContent = t.btnLoadKey;
+      document.getElementById("moreOptionsSummary").textContent = t.moreOptionsSummary;
+      document.getElementById("btnReset").textContent = t.btnReset;
+
+      renderSuggested();
+      renderExcluded();
+      renderMissions();
+    }
+
+    document.getElementById("btnES").addEventListener("click", () => { state.lang = "es"; saveState(); renderAll(); });
+    document.getElementById("btnVA").addEventListener("click", () => { state.lang = "va"; saveState(); renderAll(); });
+
+    const views = { tabSuggested: "viewSuggested", tabCustom: "viewCustom", tabExcluded: "viewExcluded" };
+    Object.keys(views).forEach(tabId => {
+      document.getElementById(tabId).addEventListener("click", () => {
+        Object.keys(views).forEach(id => {
+          document.getElementById(id).classList.toggle("active", id === tabId);
+          document.getElementById(views[id]).style.display = id === tabId ? "block" : "none";
+        });
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderSuggested);
+    document.getElementById("btnRandom").addEventListener("click", () => {
+      const pick = SUGGESTED_FIGURES[Math.floor(Math.random() * SUGGESTED_FIGURES.length)];
+      selectPerson(pick.name, pick.clue, "azar");
+    });
+
+    document.getElementById("btnSaveCustom").addEventListener("click", () => {
+      const name = document.getElementById("customName").value.trim();
+      const clue = document.getElementById("customClue").value.trim();
+      if (!name) return;
+      selectPerson(name, clue, "propuesta");
+    });
+
+    document.getElementById("btnToggleKey").addEventListener("click", () => document.getElementById("keyBox").classList.toggle("open"));
+
+    document.getElementById("btnGenerateKey").addEventListener("click", () => {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      document.getElementById("keyArea").value = "FILH1:" + payload;
+      const el = document.getElementById("saveMsg");
+      el.textContent = I18N[state.lang].msgKeyCreated;
+      el.className = "status-msg";
+      el.style.display = "block";
+    });
+
+    document.getElementById("btnLoadKey").addEventListener("click", () => {
+      const el = document.getElementById("saveMsg");
+      try {
+        const raw = document.getElementById("keyArea").value.trim();
+        const encoded = raw.startsWith("FILH1:") ? raw.slice(6) : raw;
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+        state = { ...defaultState(), ...parsed };
+        recalcXpAndBadges();
+        saveState();
+        renderAll();
+        el.textContent = I18N[state.lang].msgKeyLoaded;
+        el.className = "status-msg";
+        el.style.display = "block";
+      } catch {
+        el.textContent = I18N[state.lang].msgKeyError;
+        el.className = "status-msg warn";
+        el.style.display = "block";
+      }
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "expediente_fil_histories_caso0v4.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("fileInput").click());
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const el = document.getElementById("saveMsg");
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...defaultState(), ...parsed };
+        recalcXpAndBadges();
+        saveState();
+        renderAll();
+        el.textContent = I18N[state.lang].msgKeyLoaded;
+        el.className = "status-msg";
+        el.style.display = "block";
+      } catch {
+        el.textContent = I18N[state.lang].msgKeyError;
+        el.className = "status-msg warn";
+        el.style.display = "block";
+      }
+    });
+
+    document.getElementById("btnCopySummary").addEventListener("click", async () => {
+      const summary = [
+        "Asociación ByLinedu · València, Fil d'Històries (Caso 0 v4)",
+        `Figura: ${state.person ? state.person.name : "Sin asignar"}`,
+        `Tareas validadas: ${Object.values(state.checkedTasks).filter(Boolean).length}`,
+        `Misiones cerradas: ${Object.values(state.closedMissions).filter(Boolean).length}`,
+        `XP: ${state.xp} | Insignias: ${state.badges.length}`
+      ].join("\n");
+      try { await navigator.clipboard.writeText(summary); } catch {}
+      const el = document.getElementById("saveMsg");
+      el.textContent = I18N[state.lang].msgCopied;
+      el.className = "status-msg";
+      el.style.display = "block";
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state = defaultState();
+      saveState();
+      renderAll();
+      const el = document.getElementById("saveMsg");
+      el.textContent = I18N[state.lang].msgReset;
+      el.className = "status-msg";
+      el.style.display = "block";
+    });
+
+    const API_URL = "https://script.google.com/macros/s/AKfycby49yVRZ-mZDHXkjllwnmAFNQVISkM6TWRh_jfG4yoKOa9aczD5-w-jVHg-SQ9LtXP5qA/exec";
+    const FIGURES_JSON_URL = "https://bylinedu.github.io/formaciones/figures.json";
+    const SUGGESTED_BATCH_SIZE = 12;
+
+    let catalogExcluded = [...EXCLUDED_FIGURES];
+    let catalogSuggested = [...SUGGESTED_FIGURES];
+    let sessionSuggestedOrder = [];
+    let autosaveTimer = null;
+
+    state = {
+      ...defaultState(),
+      ...state,
+      codigo_partida: state.codigo_partida || "",
+      alias_jugador: state.alias_jugador || "",
+      centro_contexto: state.centro_contexto || "",
+      id_propuesta: state.id_propuesta || "",
+      enviado: Boolean(state.enviado)
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function refreshSuggestedOrder() {
+      sessionSuggestedOrder = shuffleArray(catalogSuggested).map(item => item.name);
+    }
+
+    function getPartidaFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("partida") || "").trim().toUpperCase();
+    }
+
+    function setUrlPartida(code) {
+      const url = new URL(window.location.href);
+      if (code) url.searchParams.set("partida", code);
+      else url.searchParams.delete("partida");
+      window.history.replaceState({}, "", url.toString());
+    }
+
+    function buildMagicLink(code) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("partida", code);
+      return url.toString();
+    }
+
+    function generateClientCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "FIL-";
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function computeProgressPct() {
+      const totalTasks = MISIONES.reduce((acc, m) => acc + m.tasks.length, 0);
+      const doneTasks = Object.values(state.checkedTasks || {}).filter(Boolean).length;
+      return totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+    }
+
+    async function postApiNoCors(payload) {
+      await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function setCloudBadge(text, isOk = false) {
+      const badge = document.getElementById("cloudSaveBadge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = isOk ? "badge ok" : "badge";
+    }
+
+    async function sendAutosaveNow(logEvent = "", origen = "autosave") {
+      saveState();
+      renderSessionBox();
+      if (!state.codigo_partida) return;
+
+      setCloudBadge("Guardando…", false);
+      try {
+        await postApiNoCors({
+          action: "autosave",
+          codigo_partida: state.codigo_partida,
+          alias_jugador: state.alias_jugador || "Jugador/a",
+          centro_contexto: state.centro_contexto || "",
+          idioma: state.idioma || "es",
+          figura: state.person ? state.person.name : "",
+          mision_actual: state.activeMissionId || "m1",
+          xp: state.xp || 0,
+          progreso_pct: computeProgressPct(),
+          estado_envio: state.enviado ? "listo_para_revision" : "en_curso",
+          state,
+          log_event: logEvent,
+          origen
+        });
+        setCloudBadge("Guardado en nube", true);
+      } catch (_) {
+        setCloudBadge("Solo local (sin red)", false);
+      }
+    }
+
+    function scheduleAutosave(logEvent = "", origen = "autosave") {
+      saveState();
+      renderSessionBox();
+      if (!state.codigo_partida) return;
+      setCloudBadge("Pendiente…", false);
+      clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(() => {
+        sendAutosaveNow(logEvent, origen);
+      }, logEvent ? 350 : 12000);
+    }
+
+    function renderSessionBox() {
+      const hasCode = Boolean(state.codigo_partida);
+      document.getElementById("sessionSetupBox").style.display = hasCode ? "none" : "block";
+      document.getElementById("sessionActiveBox").style.display = hasCode ? "block" : "none";
+
+      if (hasCode) {
+        document.getElementById("activeCodeLabel").textContent = state.codigo_partida;
+        document.getElementById("activeAliasBadge").textContent = state.alias_jugador || "Jugador/a";
+        document.getElementById("magicLinkPreview").textContent = buildMagicLink(state.codigo_partida);
+      }
+
+      const allClosed = MISIONES.every(m => Boolean(state.closedMissions[m.id]));
+      const btnSubmit = document.getElementById("btnSubmitBuzon");
+      if (btnSubmit) {
+        btnSubmit.disabled = !allClosed || !state.person;
+        btnSubmit.textContent = state.enviado ? "Enviado al buzón ✓" : "Enviar al buzón";
+      }
+    }
+
+    async function hydrateSessionByCode(code, origen = "enlace") {
+      const clean = String(code || "").trim().toUpperCase();
+      if (!clean) return false;
+      try {
+        const res = await fetch(`${API_URL}?action=session&code=${encodeURIComponent(clean)}&origen=${encodeURIComponent(origen)}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          const remoteState = (data.state && typeof data.state === "object") ? data.state : {};
+          state = {
+            ...defaultState(),
+            ...remoteState,
+            codigo_partida: data.session.codigo_partida || clean,
+            alias_jugador: data.session.alias_jugador || state.alias_jugador,
+            centro_contexto: data.session.centro_contexto || state.centro_contexto,
+            idioma: data.session.idioma || state.idioma || "es"
+          };
+          recalcXpAndBadges();
+          saveState();
+          setUrlPartida(state.codigo_partida);
+          renderAll();
+          setCloudBadge("Sincronizado", true);
+          const msg = document.getElementById("saveMsg");
+          msg.textContent = `Partida ${state.codigo_partida} restaurada desde la nube.`;
+          msg.className = "status-msg";
+          msg.style.display = "block";
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function applyCatalogData(data) {
+      const ex = Array.isArray(data && data.excluded) ? data.excluded.map(x => String(x || "").trim()).filter(Boolean) : [];
+      const sug = Array.isArray(data && data.suggested)
+        ? data.suggested
+            .map(item => {
+              if (typeof item === "string") return { name: item.trim(), clue: "" };
+              const name = String((item && item.name) || "").trim();
+              const clue = [String((item && item.clue) || "").trim(), String((item && item.location) || "").trim()].filter(Boolean).join(" · ");
+              return { name, clue };
+            })
+            .filter(item => item.name)
+        : [];
+      if (!ex.length && !sug.length) return false;
+      if (ex.length) catalogExcluded = ex;
+      if (sug.length) catalogSuggested = sug;
+      refreshSuggestedOrder();
+      return true;
+    }
+
+    async function loadCatalogCloud() {
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok !== false && applyCatalogData(data)) {
+            renderSuggested();
+            renderExcluded();
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch(FIGURES_JSON_URL, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok !== false && applyCatalogData(data)) {
+            renderSuggested();
+            renderExcluded();
+            return;
+          }
+        }
+      } catch (_) {}
+
+      refreshSuggestedOrder();
+      renderSuggested();
+      renderExcluded();
+    }
+
+    // Sobrescribir renderSuggested para lote de 12 barajado en cada carga
+    renderSuggested = function() {
+      const q = norm(document.getElementById("searchInput").value);
+      const container = document.getElementById("suggestedList");
+      container.innerHTML = "";
+
+      const orderMap = new Map(sessionSuggestedOrder.map((name, idx) => [name, idx]));
+      const ordered = [...catalogSuggested].sort((a, b) => {
+        const ia = orderMap.has(a.name) ? orderMap.get(a.name) : Number.MAX_SAFE_INTEGER;
+        const ib = orderMap.has(b.name) ? orderMap.get(b.name) : Number.MAX_SAFE_INTEGER;
+        return ia - ib;
+      });
+
+      const filtered = ordered
+        .filter(item => !isExcluded(item.name))
+        .filter(item => !q || norm(item.name + " " + (item.clue || "") + " " + (item.aliases || []).join(" ")).includes(q));
+
+      const visible = q ? filtered : filtered.slice(0, SUGGESTED_BATCH_SIZE);
+      visible.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-chip";
+        btn.innerHTML = `<strong>${item.name}</strong>${item.clue ? `<span class="hint">${item.clue}</span>` : ""}`;
+        btn.addEventListener("click", () => {
+          selectPerson(item.name, item.clue || "", "sugerido");
+          scheduleAutosave("elegir_figura", "catalogo");
+        });
+        container.appendChild(btn);
+      });
+    };
+
+    renderExcluded = function() {
+      const container = document.getElementById("excludedList");
+      container.innerHTML = "";
+      catalogExcluded.forEach(name => {
+        const div = document.createElement("div");
+        div.className = "person-chip excluded";
+        div.textContent = name;
+        container.appendChild(div);
+      });
+    };
+
+    const origRenderAll = renderAll;
+    renderAll = function() {
+      origRenderAll();
+      renderSessionBox();
+    };
+
+    document.getElementById("btnCreateSession").addEventListener("click", async () => {
+      const alias = (document.getElementById("aliasInput").value || "Jugador/a").trim();
+      const centro = (document.getElementById("centerInput").value || "").trim();
+      const code = generateClientCode();
+      state.alias_jugador = alias;
+      state.centro_contexto = centro;
+      state.codigo_partida = code;
+      saveState();
+      setUrlPartida(code);
+      renderSessionBox();
+
+      try {
+        await postApiNoCors({
+          action: "create_session",
+          alias_jugador: alias,
+          centro_contexto: centro,
+          idioma: state.idioma || "es",
+          origen: "codigo",
+          state
+        });
+      } catch (_) {}
+      await sendAutosaveNow("crear", "codigo");
+      const msg = document.getElementById("saveMsg");
+      msg.textContent = `Partida ${code} creada. Guarda o copia tu enlace mágico.`;
+      msg.className = "status-msg";
+      msg.style.display = "block";
+    });
+
+    document.getElementById("btnJoinCode").addEventListener("click", async () => {
+      const code = (document.getElementById("joinCodeInput").value || "").trim().toUpperCase();
+      if (!code) return;
+      const ok = await hydrateSessionByCode(code, "codigo");
+      if (!ok) {
+        const msg = document.getElementById("saveMsg");
+        msg.textContent = `No se encontró la partida ${code} en la nube.`;
+        msg.className = "status-msg warn";
+        msg.style.display = "block";
+      }
+    });
+
+    document.getElementById("btnCopyMagicLink").addEventListener("click", async () => {
+      const link = buildMagicLink(state.codigo_partida);
+      try { await navigator.clipboard.writeText(link); } catch (_) {}
+      const msg = document.getElementById("saveMsg");
+      msg.textContent = "Enlace mágico copiado al portapapeles.";
+      msg.className = "status-msg";
+      msg.style.display = "block";
+    });
+
+    document.getElementById("btnSaveNowCloud").addEventListener("click", () => {
+      sendAutosaveNow("guardar_manual", "ui");
+    });
+
+    document.getElementById("btnClearPc").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      setUrlPartida("");
+      renderAll();
+      setCloudBadge("Autoguardado listo", false);
+      const msg = document.getElementById("saveMsg");
+      msg.textContent = "Datos locales borrados de este ordenador.";
+      msg.className = "status-msg";
+      msg.style.display = "block";
+    });
+
+    // Guardado inmediato tras cada tarea (save / check) y al cerrar sesión/pestaña
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      if (target.matches("[data-save-ev]")) {
+        scheduleAutosave("guardar_evidencia", "tarea");
+      } else if (target.matches("[data-check]")) {
+        scheduleAutosave("validar_tarea", "tarea");
+      } else if (target.id === "btnCloseMission") {
+        sendAutosaveNow("cerrar_mision", "mision");
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (state.codigo_partida) {
+        saveState();
+      }
+    });
+
+    document.getElementById("btnSubmitBuzon").addEventListener("click", async () => {
+      const allClosed = MISIONES.every(m => Boolean(state.closedMissions[m.id]));
+      const msg = document.getElementById("submitMsg");
+      if (!allClosed || !state.person) {
+        msg.textContent = "Cierra las 4 Misiones antes de enviar al buzón.";
+        msg.className = "status-msg warn";
+        msg.style.display = "block";
+        return;
+      }
+
+      const ev11 = state.evidence["1.1"] || {};
+      const ev12 = state.evidence["1.2"] || {};
+      const ev31 = state.evidence["3.1"] || {};
+      const ev33 = state.evidence["3.3"] || {};
+      const ev34 = state.evidence["3.4"] || {};
+      const ev41 = state.evidence["4.1"] || {};
+      const ev42 = state.evidence["4.2"] || {};
+      const ev43 = state.evidence["4.3"] || {};
+      const ev44 = state.evidence["4.4"] || {};
+
+      const idPropuesta = state.id_propuesta || `FILH-${Date.now().toString(36).toUpperCase()}`;
+      const payload = {
+        id_propuesta: idPropuesta,
+        codigo_partida: state.codigo_partida || "",
+        tipo_envio: state.person.source === "propuesta" ? "personaje_nuevo" : "ficha_completada",
+        idioma_ficha: state.idioma || "es",
+        nombre_ninja: state.alias_jugador || "Jugador/a",
+        centro_contexto: state.centro_contexto || "",
+        url_copia_site: "",
+        nombre_personaje: state.person.name,
+        nacimiento_vinculacion: ev11.birth || state.person.clue || "",
+        quien_fue: ev11.who || "",
+        huella_valencia: ev11.footprint || "",
+        sabias_que: ev11.curiosity || "",
+        fuentes_gemini: (ev11.note || "Gemini · Caso 0 v9").trim(),
+        check_revision_ia: Boolean(state.checkedTasks["1.1"]),
+        isotipo_objeto: ev12.symbol || "",
+        isotipo_justificacion_dua: ev12.dua || "",
+        check_anti_rostros: Boolean(state.checkedTasks["1.2"]),
+        checklist_m1_ok: Boolean(state.closedMissions.m1),
+        img_comic_original: ev41.link || "",
+        img_comic_norm: "",
+        img_comic_alt: "",
+        estado_drive: "pendiente",
+        url_visor_webar: ev42.link || "",
+        img_haptica_url: ev34.link || "",
+        guion_audio_texto: ev31.note || "",
+        audio_url: ev33.link || "",
+        lugar_referencia: ev43.link || state.person.clue || "",
+        latitud: "",
+        longitud: "",
+        tinkercad_url: (state.evidence["2.4"]?.note || "").trim(),
+        tinkercad_captura_url: "",
+        base_plantilla_ok: Boolean(state.closedMissions.m2),
+        licencia_ok: Boolean(state.closedMissions.m3),
+        acepta_archivo_estable: Boolean(state.closedMissions.m4),
+        notas_moderacion: `Bitácora 4.4: ${(ev44.note || "").trim()} | XP: ${state.xp}`
+      };
+
+      try {
+        await postApiNoCors(payload);
+        state.id_propuesta = idPropuesta;
+        state.enviado = true;
+        await sendAutosaveNow("enviar_buzon", "cierre");
+        msg.textContent = `Enviado a Entradas (${idPropuesta}) con código ${state.codigo_partida || "sin código"}.`;
+        msg.className = "status-msg";
+        msg.style.display = "block";
+      } catch (_) {
+        msg.textContent = "No se pudo contactar con el buzón. Descarga tu JSON como respaldo.";
+        msg.className = "status-msg warn";
+        msg.style.display = "block";
+      }
+    });
+
+    (async function bootV9() {
+      refreshSuggestedOrder();
+      renderAll();
+      await loadCatalogCloud();
+
+      const codeFromUrl = getPartidaFromUrl();
+      if (codeFromUrl) {
+        await hydrateSessionByCode(codeFromUrl, "enlace");
+      }
+    })();
+  </script>
+</body>
+</html>
