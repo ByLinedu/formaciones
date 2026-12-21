@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Guía del Reto Familiar en Casa: Alfabetización Mediática e IA — ByLinedu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker base adapted to ByLinedu corporate light palette (#7DB4DC & #FFC887) */
+      --background: #F7FAFC;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #EDF4FA;
+      --surface-container-high: #DFECF6;
+      --surface-warm: #FFF6EB;
+      --surface-warm-high: #FFEAD0;
+
+      /* ByLinedu corporate tokens */
+      --brand-blue: #7DB4DC;
+      --on-brand-blue: #0F2B42;
+      --brand-orange: #FFC887;
+      --on-brand-orange: #3D2100;
+
+      /* Ink (WCAG AA+ >= 4.5:1 against light surfaces) */
+      --on-surface: #152534;
+      --on-surface-variant: #485D70;
+
+      /* Rules */
+      --outline: #8FB3CE;
+      --outline-variant: #D5E4F0;
+      --outline-warm: #E5B982;
+
+      /* Accessible Accents derived from ByLinedu palette */
+      --primary: #21618F;
+      --on-primary: #FFFFFF;
+      --primary-container: #7DB4DC;
+      --on-primary-container: #0F2B42;
+      --secondary: #9E5500;
+      --secondary-container: #FFC887;
+      --on-secondary-container: #3D2100;
+      --tertiary: #7DB4DC;
+      --error: #B83227;
+      --on-error: #FFFFFF;
+      --error-container: #FDECEA;
+      --on-error-container: #6E1A14;
+
+      /* Semantic */
+      --positive: #1D754A;
+      --positive-container: #E4F5EC;
+      --on-positive-container: #0F472B;
+      --warning: #9E5500;
+      --warning-container: #FFF3E0;
+      --on-warning-container: #4A2800;
+
+      /* Focus ring */
+      --focus: #21618F;
+
+      /* Data series */
+      --data-1: #21618F;
+      --data-2: #9E5500;
+      --data-3: #7DB4DC;
+      --data-4: #1D754A;
+      --data-context: #C6D8E7;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape (Sticker: rounded pills & soft slabs everywhere) */
+      --rounded: 1.125rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Sticker tinted shadows & motion */
+      --shadow-blue: 0 6px 20px rgb(125 180 220 / 0.24);
+      --shadow-blue-deep: 0 12px 28px rgb(33 97 143 / 0.22);
+      --shadow-orange: 0 6px 20px rgb(255 200 135 / 0.36);
+      --shadow-green: 0 6px 20px rgb(29 117 74 / 0.18);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-3px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.06rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset -- required on every artifact */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .display-title {
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.07;
+    }
+    .display-title em,
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+    }
+    .kicker--warm {
+      color: var(--secondary);
+    }
+
+    /* Header & ByLinedu Brand Logotype */
+    .brand-header {
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .brand-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .bylinedu-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .bylinedu-logo-svg {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+    .logo-blue { fill: var(--brand-blue); }
+    .logo-orange { fill: var(--brand-orange); }
+    .logo-ink { fill: var(--on-surface); }
+    .logo-white { fill: var(--surface-container-low); }
+    .logo-stroke-ink { stroke: var(--on-surface); }
+    .logo-stroke-blue { stroke: var(--primary); }
+
+    .bylinedu-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .bylinedu-name {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+    .bylinedu-name span {
+      color: var(--primary);
+    }
+    .bylinedu-tagline {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .header-status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Pills, Badges, Buttons */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.9rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .pill--blue {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill--orange {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .pill--green {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .pill--neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 0;
+      border-radius: var(--rounded-full);
+      padding: 0.72rem 1.35rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-blue-deep); }
+
+    .btn-brand-blue {
+      background: var(--brand-blue);
+      color: var(--on-brand-blue);
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-brand-orange {
+      background: var(--brand-orange);
+      color: var(--on-brand-orange);
+      box-shadow: var(--shadow-orange);
+    }
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-green);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-blue);
+      display: grid;
+      gap: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .progress-track {
+      height: 14px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-blue);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Quick-jump mission nav strip */
+    .mission-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mission-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .mission-nav-link:hover {
+      background: var(--brand-blue);
+      color: var(--on-brand-blue);
+      transform: var(--pop-scale);
+    }
+    .mission-nav-link.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Cards & Containers */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-blue);
+      padding: var(--space-xl);
+      border: 2px solid var(--outline-variant);
+    }
+    .card--warm {
+      box-shadow: var(--shadow-orange);
+      border-color: var(--brand-orange);
+    }
+
+    /* Ninja Intro Section */
+    .ninja-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-orange);
+      border: 2px solid var(--brand-orange);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .ninja-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ninja-pillar {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .ninja-pillar--warm {
+      background: var(--surface-warm);
+    }
+    .ninja-pillar h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .ninja-pillar p {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reto (Mission) Unit */
+    .reto-unit {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-blue);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    @container (max-width: 520px) {
+      .reto-header { flex-direction: column; align-items: stretch; }
+      .seal-badge { flex-direction: column; align-items: flex-start; }
+    }
+    .reto-unit:nth-of-type(even) {
+      box-shadow: var(--shadow-orange);
+    }
+    .reto-unit.is-completed {
+      border-color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+
+    .reto-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--surface-container);
+    }
+    .reto-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .reto-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .reto-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .reto-context {
+      color: var(--on-surface-variant);
+      font-size: 1.02rem;
+    }
+
+    /* Interactive Lab Boxes inside each Reto */
+    .lab-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive chips / segmented buttons */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--brand-blue);
+      color: var(--on-brand-blue);
+      border-color: var(--primary);
+    }
+    .chip-btn--warm[aria-pressed="true"] {
+      background: var(--brand-orange);
+      color: var(--on-brand-orange);
+      border-color: var(--secondary);
+    }
+
+    .lab-output {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Checklist items inside Labs */
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 44px;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+    .check-item[aria-pressed="true"] {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .check-box-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+    .check-item[aria-pressed="true"] .check-box-dot {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Hallucination Clue Cards (Reto 3) */
+    .ai-transcript {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clue-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .clue-btn:hover { background: var(--surface-container-high); }
+    .clue-btn.is-flagged {
+      border-style: solid;
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .clue-btn.is-verified {
+      border-style: solid;
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .clue-feedback {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Transparency Seal Preview (Reto 3) */
+    .seal-badge {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-warm);
+      border: 2px solid var(--brand-orange);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Quiz Block */
+    .quiz-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-question {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-prompt {
+      font-weight: 800;
+      font-size: 1.03rem;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.78rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover {
+      background: var(--surface-container-high);
+      transform: translateX(3px);
+    }
+    .quiz-option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.is-selected-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      font-weight: 700;
+    }
+    .quiz-option.is-selected-correct .quiz-option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-option.is-selected-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-selected-wrong .quiz-option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.95rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback--correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border: 2px solid var(--positive);
+    }
+    .quiz-feedback--wrong {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 2px solid var(--brand-orange);
+    }
+    .quiz-feedback-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Screen-free Debate Card */
+    .debate-card {
+      background: var(--surface-warm);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--brand-orange);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .debate-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .debate-questions {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .debate-questions li {
+      font-weight: 500;
+    }
+
+    /* Form input with visible label */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 420px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .text-input:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .manifesto-preview {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--brand-blue);
+      box-shadow: var(--shadow-blue);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .manifesto-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Badges Gallery */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-short) var(--ease-out);
+    }
+    .badge-card.is-unlocked {
+      border-color: var(--brand-blue);
+      box-shadow: var(--shadow-blue);
+    }
+    .badge-card.is-master.is-unlocked {
+      border-color: var(--brand-orange);
+      box-shadow: var(--shadow-orange);
+      background: var(--surface-warm);
+    }
+    .badge-svg {
+      width: 68px;
+      height: 68px;
+      opacity: 0.35;
+      filter: grayscale(0.8);
+      transition: opacity var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .badge-card.is-unlocked .badge-svg {
+      opacity: 1;
+      filter: none;
+      transform: scale(1.06);
+    }
+    .badge-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .badge-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Status Matrix */
+    .matrix-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .matrix-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: 0.85rem 1rem;
+    }
+    .matrix-table td {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    .matrix-table tr:nth-child(even) td {
+      background: var(--background);
+    }
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .status-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .status-toggle:hover { transform: var(--pop-scale); }
+    .status-toggle--process {
+      background: var(--brand-orange);
+      color: var(--on-brand-orange);
+    }
+    .status-toggle--done {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Matrix Summary KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value--warm {
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .inline-msg {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .ninja-panel, .reto-unit, .card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .brand-header {
+        padding: var(--space-md);
+      }
+      .matrix-table th:nth-child(2),
+      .matrix-table td:nth-child(2) {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera con Logotipo Oficial/Branding de ByLinedu -->
+  <header class="brand-header">
+    <div class="brand-header-inner">
+      <div class="bylinedu-logo" aria-label="ByLinedu — Innovación Educativa y Tecnología Inclusiva">
+        <svg class="bylinedu-logo-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="16" class="logo-blue" />
+          <path d="M16 20 C16 16, 20 14, 24 14 L32 14 C37 14, 41 17, 41 22 C41 26, 38 29, 34 30 C39 31, 43 34, 43 40 C43 46, 38 50, 31 50 L20 50 C17 50, 16 48, 16 45 Z" class="logo-white" />
+          <circle cx="46" cy="20" r="10" class="logo-orange" />
+          <path d="M23 22 L30 22 C32.5 22, 34 23.2, 34 25 C34 26.8, 32.5 28, 30 28 L23 28 Z" class="logo-blue" />
+          <path d="M23 34 L31 34 C34 34, 35.8 35.5, 35.8 38 C35.8 40.5, 34 42, 31 42 L23 42 Z" class="logo-blue" />
+          <circle cx="46" cy="20" r="4" class="logo-ink" />
+        </svg>
+        <div class="bylinedu-wordmark">
+          <span class="bylinedu-name">By<span>Linedu</span></span>
+          <span class="bylinedu-tagline">Alfabetización Mediática e IA · bylinedu.org</span>
+        </div>
+      </div>
+
+      <div class="header-status-group">
+        <span class="pill pill--blue" id="header-progress-pill">0 / 5 Misiones</span>
+        <span class="pill pill--orange" id="header-badges-pill">0 Insignias</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Hero / Portada -->
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <span class="pill pill--blue">Guía Autónoma en Casa · Móvil, Tablet y Ordenador</span>
+        <span class="pill pill--orange">Edición Familiar #BeCool</span>
+      </div>
+      <h1 id="hero-title" class="display-title">
+        Guía del Reto Familiar en Casa: <em>Alfabetización Mediática e IA</em>
+      </h1>
+      <p class="hero-lede">
+        Cinco misiones interactivas para explorar en familia cómo funcionan los algoritmos, detectar contenidos sintéticos, verificar la inteligencia artificial, corregir sesgos y construir un pacto digital saludable bajo el modelo pedagógico de <strong>ByLinedu</strong>.
+      </p>
+
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-meta">
+          <span>Progreso global del equipo familiar</span>
+          <span class="tabular-num" id="global-progress-text">0% completado · 0 de 5 retos cumplidos</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
+          <div class="progress-fill" id="global-progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="mission-nav" aria-label="Navegación rápida por retos">
+        <a href="#nota-ninja" class="mission-nav-link">Nota «Ninja»</a>
+        <a href="#reto-1" class="mission-nav-link" id="nav-reto-1">1. Algoritmos</a>
+        <a href="#reto-2" class="mission-nav-link" id="nav-reto-2">2. Sintéticos</a>
+        <a href="#reto-3" class="mission-nav-link" id="nav-reto-3">3. Alucinaciones</a>
+        <a href="#reto-4" class="mission-nav-link" id="nav-reto-4">4. Diversidad</a>
+        <a href="#reto-5" class="mission-nav-link" id="nav-reto-5">5. Manifiesto</a>
+        <a href="#panel-insignias" class="mission-nav-link">Insignias y Matriz</a>
+      </nav>
+    </section>
+
+    <!-- 1. Nota previa explicativa sobre el concepto "Ninja" -->
+    <section id="nota-ninja" class="ninja-panel" aria-labelledby="ninja-title">
+      <div class="reto-meta-row">
+        <span class="pill pill--orange">Nota Previa para Familias</span>
+        <span class="pill pill--blue">Lema #BeCool</span>
+      </div>
+      <h2 id="ninja-title" class="section-title">¿Por qué llamamos <em>«Ninja»</em> a vuestros hijos e hijas?</h2>
+      <p>
+        En la comunidad educativa de <strong>ByLinedu</strong>, <strong>«Ninja»</strong> es la denominación afectiva y empoderadora que damos a las niñas, niños y jóvenes de <strong>7 a 17 años</strong> que participan como creadores y exploradores tecnológicos. No tiene nada que ver con competir ni con luchar: significa tener destreza, curiosidad y calma para <strong>tomar el control de la tecnología</strong> en lugar de dejar que la tecnología controle su atención o sus decisiones.
+      </p>
+
+      <div class="ninja-grid">
+        <article class="ninja-pillar">
+          <h3>De consumidores a «Prosumidores»</h3>
+          <p>Pasar de deslizar pantallas de forma pasiva a producir, cuestionar y diseñar soluciones con propósito social y sentido crítico.</p>
+        </article>
+        <article class="ninja-pillar ninja-pillar--warm">
+          <h3>La regla de oro: #BeCool («Sé Guay»)</h3>
+          <p>Nuestra única norma obligatoria: amabilidad, respeto a la diversidad, colaboración sin presiones y cuidado mutuo en lo digital y lo presencial.</p>
+        </article>
+        <article class="ninja-pillar">
+          <h3>«Manos fuera del teclado y del prompt»</h3>
+          <p>Cuando acompañéis a un Ninja en casa, guiádle con preguntas abiertas sin escribir ni corregir por él o ella. Su autonomía es el aprendizaje real.</p>
+        </article>
+        <article class="ninja-pillar ninja-pillar--warm">
+          <h3>Regla del «Pregunta a 3» con IA</h3>
+          <p>1) Pensar primero 2 minutos con lógica propia; 2) Contrastar en familia o con pares; 3) Consultar a la IA como copiloto pidiendo pistas, nunca la respuesta directa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RETO 1 -->
+    <section id="reto-1" class="reto-unit" aria-labelledby="reto-1-title">
+      <div class="reto-header">
+        <div class="reto-title-wrap">
+          <div class="reto-meta-row">
+            <span class="pill pill--blue">Reto 1 de 5</span>
+            <span class="pill pill--neutral" id="r1-quiz-count">Cuestionario: 0/2</span>
+          </div>
+          <h2 id="reto-1-title" class="section-title">Caza de Algoritmos Domésticos</h2>
+        </div>
+        <div class="reto-controls">
+          <button type="button" class="status-toggle status-toggle--process" id="status-btn-1" onclick="toggleMissionStatus(1)">
+            En Proceso
+          </button>
+        </div>
+      </div>
+
+      <p class="reto-context">
+        Los sistemas de recomendación y perfilamiento de las plataformas cotidianas analizan qué miramos, cuánto tiempo nos detenemos y qué compartimos para retener nuestra atención. Al mismo tiempo, muchas herramientas de IA entrenan sus modelos con los datos personales (nombres, fotos, ubicación) que introducimos sin darnos cuenta.
+      </p>
+
+      <!-- Mini-Lab Reto 1 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <h3 class="lab-title">Laboratorio: Escáner de Huella y Datos en Casa</h3>
+          <span class="pill pill--orange">Simulador práctico</span>
+        </div>
+        <p>Elegid una situación doméstica habitual para descubrir qué capta el algoritmo y cómo proteger vuestra privacidad:</p>
+        <div class="chip-row" role="group" aria-label="Situaciones de privacidad doméstica">
+          <button type="button" class="chip-btn" id="r1-sc-photo" aria-pressed="true" onclick="selectR1Scenario('photo')">Subir foto familiar a app de avatares</button>
+          <button type="button" class="chip-btn" id="r1-sc-autoplay" aria-pressed="false" onclick="selectR1Scenario('autoplay')">Vídeos en reproducción automática</button>
+          <button type="button" class="chip-btn" id="r1-sc-prompt" aria-pressed="false" onclick="selectR1Scenario('prompt')">Pedir consejo con nombre y colegio</button>
+        </div>
+        <div class="lab-output" id="r1-lab-output" aria-live="polite"></div>
+      </div>
+
+      <!-- Cuestionario Reto 1 -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <h3 class="subhead">Cuestionario autocorregible</h3>
+          <span class="pill pill--neutral">Toca cualquier opción para ver su explicación</span>
+        </div>
+        <div id="quiz-container-1" class="quiz-block"></div>
+      </div>
+
+      <!-- Tarjeta de Debate Sin Pantalla -->
+      <aside class="debate-card" aria-labelledby="debate-1-title">
+        <div class="debate-top">
+          <div>
+            <span class="kicker kicker--warm">Sin Pantalla · Conversación en Familia</span>
+            <h3 id="debate-1-title" class="subhead">El menú invisible del salón</h3>
+          </div>
+          <button type="button" class="chip-btn chip-btn--warm" id="debate-btn-1" aria-pressed="false" onclick="toggleDebateDone(1)">
+            Marcar charla realizada
+          </button>
+        </div>
+        <ul class="debate-questions">
+          <li>Esta semana, ¿qué contenido elegimos buscar nosotros mismos y cuál nos sirvió la pantalla automáticamente?</li>
+          <li>Si un algoritmo nos conoce por nuestros clics, ¿qué tres pistas reales queremos dejar de regalarle desde hoy?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- RETO 2 -->
+    <section id="reto-2" class="reto-unit" aria-labelledby="reto-2-title">
+      <div class="reto-header">
+        <div class="reto-title-wrap">
+          <div class="reto-meta-row">
+            <span class="pill pill--blue">Reto 2 de 5</span>
+            <span class="pill pill--neutral" id="r2-quiz-count">Cuestionario: 0/2</span>
+          </div>
+          <h2 id="reto-2-title" class="section-title">Detectores de Contenidos Sintéticos</h2>
+        </div>
+        <div class="reto-controls">
+          <button type="button" class="status-toggle status-toggle--process" id="status-btn-2" onclick="toggleMissionStatus(2)">
+            En Proceso
+          </button>
+        </div>
+      </div>
+
+      <p class="reto-context">
+        Los <em>deepfakes</em> y los contenidos audiovisuales sintéticos imitan identidades reales de forma hiperrealista. Pasar del rol pasivo de «espectador engañado» al de «creador responsable» exige aplicar un protocolo de verificación antes de creer o reenviar un mensaje en el grupo familiar.
+      </p>
+
+      <!-- Mini-Lab Reto 2 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <h3 class="lab-title">Protocolo de Triple Verificación Familiar</h3>
+          <span class="pill pill--blue" id="r2-steps-pill">0 / 3 pasos activados</span>
+        </div>
+        <p>Imaginad que llega al chat familiar una imagen viral alarmante con el texto: «¡Urgente! Cierre total de colegios mañana por alerta solar, reenvía ya». Activad en orden los tres filtros antes de reenviar:</p>
+        <div class="check-list">
+          <button type="button" class="check-item" id="r2-step-0" aria-pressed="false" onclick="toggleR2Step(0)">
+            <span class="check-box-dot" aria-hidden="true">1</span>
+            <span><strong>Filtro 1 — Origen y autoría:</strong> ¿Quién firma el mensaje? ¿Aparece un enlace oficial verificable o es una captura reenviada muchas veces sin fuente?</span>
+          </button>
+          <button type="button" class="check-item" id="r2-step-1" aria-pressed="false" onclick="toggleR2Step(1)">
+            <span class="check-box-dot" aria-hidden="true">2</span>
+            <span><strong>Filtro 2 — Contraste en fuentes fiables:</strong> Si buscamos el aviso fuera de la red social (medios públicos o web oficial), ¿lo confirma alguna fuente independiente?</span>
+          </button>
+          <button type="button" class="check-item" id="r2-step-2" aria-pressed="false" onclick="toggleR2Step(2)">
+            <span class="check-box-dot" aria-hidden="true">3</span>
+            <span><strong>Filtro 3 — Emoción y pistas sintéticas:</strong> ¿Busca provocarnos miedo o prisa para que no pensemos? ¿Hay manos extrañas, sombras incoherentes o voz robótica?</span>
+          </button>
+        </div>
+        <div class="lab-output" id="r2-lab-output" aria-live="polite"></div>
+      </div>
+
+      <!-- Cuestionario Reto 2 -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <h3 class="subhead">Cuestionario autocorregible</h3>
+          <span class="pill pill--neutral">Explicación pedagógica inmediata</span>
+        </div>
+        <div id="quiz-container-2" class="quiz-block"></div>
+      </div>
+
+      <!-- Tarjeta de Debate Sin Pantalla -->
+      <aside class="debate-card" aria-labelledby="debate-2-title">
+        <div class="debate-top">
+          <div>
+            <span class="kicker kicker--warm">Sin Pantalla · Conversación en Familia</span>
+            <h3 id="debate-2-title" class="subhead">La pausa de los diez segundos</h3>
+          </div>
+          <button type="button" class="chip-btn chip-btn--warm" id="debate-btn-2" aria-pressed="false" onclick="toggleDebateDone(2)">
+            Marcar charla realizada
+          </button>
+        </div>
+        <ul class="debate-questions">
+          <li>¿Alguna vez alguien de la familia ha reenviado un bulo o imagen retocada pensando que era verdad? ¿Qué pista nos faltó mirar?</li>
+          <li>¿Qué palabra clave divertida podemos usar en casa cuando alguien enseñe una noticia sospechosa para activar la Triple Verificación?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- RETO 3 -->
+    <section id="reto-3" class="reto-unit" aria-labelledby="reto-3-title">
+      <div class="reto-header">
+        <div class="reto-title-wrap">
+          <div class="reto-meta-row">
+            <span class="pill pill--blue">Reto 3 de 5</span>
+            <span class="pill pill--neutral" id="r3-quiz-count">Cuestionario: 0/2</span>
+          </div>
+          <h2 id="reto-3-title" class="section-title">El Interrogatorio a la Máquina</h2>
+        </div>
+        <div class="reto-controls">
+          <button type="button" class="status-toggle status-toggle--process" id="status-btn-3" onclick="toggleMissionStatus(3)">
+            En Proceso
+          </button>
+        </div>
+      </div>
+
+      <p class="reto-context">
+        La inteligencia artificial no piensa, no comprende ni siente empatía real: genera respuestas probabilísticas combinando patrones estadísticos. Por eso produce <strong>«alucinaciones»</strong> (datos inventados con tono muy seguro) y puede simular cercanía afectiva. Cuando trabajamos con ella como copiloto, declaramos nuestra autoría con transparencia mediante el sello <strong>«Creado con IA por Expertos»</strong>.
+      </p>
+
+      <!-- Mini-Lab Reto 3 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <h3 class="lab-title">Inspector de Alucinaciones y Sello de Transparencia</h3>
+          <span class="pill pill--orange" id="r3-clues-pill">0 / 3 fragmentos auditados</span>
+        </div>
+        <p>Toca cada fragmento de esta respuesta generada por un chatbot para descubrir dónde hay una alucinación, dónde simula sentimientos y qué dato sí es sólido:</p>
+        <div class="ai-transcript">
+          <button type="button" class="clue-btn" id="r3-clue-0" onclick="toggleR3Clue(0)">
+            <strong>Fragmento A:</strong> «¡Hola! Me alegra muchísimo ayudarte porque eres mi estudiante favorito y siento mucha emoción por tu proyecto.»
+            <div class="clue-feedback" id="r3-clue-fb-0"></div>
+          </button>
+          <button type="button" class="clue-btn" id="r3-clue-1" onclick="toggleR3Clue(1)">
+            <strong>Fragmento B:</strong> «El lenguaje Python fue creado por Guido van Rossum y su primera versión pública apareció en 1991.»
+            <div class="clue-feedback" id="r3-clue-fb-1"></div>
+          </button>
+          <button type="button" class="clue-btn" id="r3-clue-2" onclick="toggleR3Clue(2)">
+            <strong>Fragmento C:</strong> «Según el Manual de 1984 de la Ciudad Submarina de València, los robots escolares funcionan con agua salada a 400 voltios.»
+            <div class="clue-feedback" id="r3-clue-fb-2"></div>
+          </button>
+        </div>
+
+        <div class="seal-badge">
+          <div>
+            <span class="kicker kicker--warm">Etiqueta de Integridad ByLinedu</span>
+            <h4 class="subhead">Sello «Creado con IA por Expertos»</h4>
+            <p id="r3-seal-summary" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: 0.25rem;"></p>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip-btn" id="r3-seal-idea" aria-pressed="true" onclick="toggleR3Seal('r3SealIdea')">Idea y guion propios</button>
+            <button type="button" class="chip-btn" id="r3-seal-ai" aria-pressed="true" onclick="toggleR3Seal('r3SealAI')">Borrador con IA</button>
+            <button type="button" class="chip-btn chip-btn--warm" id="r3-seal-verify" aria-pressed="false" onclick="toggleR3Seal('r3SealVerify')">Verificado en fuentes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuestionario Reto 3 -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <h3 class="subhead">Cuestionario autocorregible</h3>
+          <span class="pill pill--neutral">Explicación pedagógica inmediata</span>
+        </div>
+        <div id="quiz-container-3" class="quiz-block"></div>
+      </div>
+
+      <!-- Tarjeta de Debate Sin Pantalla -->
+      <aside class="debate-card" aria-labelledby="debate-3-title">
+        <div class="debate-top">
+          <div>
+            <span class="kicker kicker--warm">Sin Pantalla · Conversación en Familia</span>
+            <h3 id="debate-3-title" class="subhead">¿Copiloto o piloto automático?</h3>
+          </div>
+          <button type="button" class="chip-btn chip-btn--warm" id="debate-btn-3" aria-pressed="false" onclick="toggleDebateDone(3)">
+            Marcar charla realizada
+          </button>
+        </div>
+        <ul class="debate-questions">
+          <li>Si dejamos que una máquina piense, resuma y escriba todo por nosotros (delegación cognitiva), ¿qué habilidades propias dejan de entrenarse?</li>
+          <li>¿En qué momento de un trabajo o juego en casa merece la pena aplicar la regla «Pregunta a 3» antes de abrir una IA?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- RETO 4 -->
+    <section id="reto-4" class="reto-unit" aria-labelledby="reto-4-title">
+      <div class="reto-header">
+        <div class="reto-title-wrap">
+          <div class="reto-meta-row">
+            <span class="pill pill--blue">Reto 4 de 5</span>
+            <span class="pill pill--neutral" id="r4-quiz-count">Cuestionario: 0/2</span>
+          </div>
+          <h2 id="reto-4-title" class="section-title">El Test de Diversidad Algorítmica</h2>
+        </div>
+        <div class="reto-controls">
+          <button type="button" class="status-toggle status-toggle--process" id="status-btn-4" onclick="toggleMissionStatus(4)">
+            En Proceso
+          </button>
+        </div>
+      </div>
+
+      <p class="reto-context">
+        Los sistemas generativos no son neutros: aprenden de millones de datos históricos de Internet que reproducen estereotipos de género, edad, origen o discapacidad. Además, cada consulta masiva consume electricidad y agua en centros de datos. Corregir sesgos con <strong>prompts inclusivos</strong> y aplicar el <strong>criterio de proporcionalidad</strong> forma parte de nuestra ciudadanía crítica.
+      </p>
+
+      <!-- Mini-Lab Reto 4 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <h3 class="lab-title">Taller de «Desbiaseado» y Consumo Sostenible</h3>
+          <span class="pill pill--blue" id="r4-score-pill">Prompt base (con sesgo)</span>
+        </div>
+        <p>Partimos de una instrucción genérica: <em>«Genera un equipo de ingeniería trabajando en un proyecto»</em>. Activad cláusulas inclusivas para reescribir el prompt:</p>
+        <div class="chip-row" role="group" aria-label="Modificadores de prompt inclusivo">
+          <button type="button" class="chip-btn" id="r4-mod-gender" aria-pressed="false" onclick="toggleR4Mod('gender')">+ Equidad de género</button>
+          <button type="button" class="chip-btn" id="r4-mod-age" aria-pressed="false" onclick="toggleR4Mod('age')">+ Varias edades</button>
+          <button type="button" class="chip-btn" id="r4-mod-diversity" aria-pressed="false" onclick="toggleR4Mod('diversity')">+ Diversidad cultural</button>
+          <button type="button" class="chip-btn chip-btn--warm" id="r4-mod-access" aria-pressed="false" onclick="toggleR4Mod('access')">+ Accesibilidad e inclusión</button>
+        </div>
+        <div class="lab-output" id="r4-prompt-output" aria-live="polite"></div>
+
+        <div style="border-top: 2px solid var(--surface-container-high); padding-top: var(--space-md); display: grid; gap: var(--space-sm);">
+          <p style="font-weight: 700;">Criterio de proporcionalidad ambiental: ¿Cuándo usar IA y cuándo ahorrar energía y agua?</p>
+          <div class="chip-row">
+            <button type="button" class="chip-btn" id="r4-eco-a" aria-pressed="false" onclick="selectR4Eco('a')">Sumar 24 + 18 en una tarea</button>
+            <button type="button" class="chip-btn" id="r4-eco-b" aria-pressed="false" onclick="selectR4Eco('b')">Adaptar un texto a Lectura Fácil</button>
+            <button type="button" class="chip-btn" id="r4-eco-c" aria-pressed="false" onclick="selectR4Eco('c')">Generar 40 imágenes iguales «por probar»</button>
+          </div>
+          <div id="r4-eco-feedback" class="inline-msg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Cuestionario Reto 4 -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <h3 class="subhead">Cuestionario autocorregible</h3>
+          <span class="pill pill--neutral">Explicación pedagógica inmediata</span>
+        </div>
+        <div id="quiz-container-4" class="quiz-block"></div>
+      </div>
+
+      <!-- Tarjeta de Debate Sin Pantalla -->
+      <aside class="debate-card" aria-labelledby="debate-4-title">
+        <div class="debate-top">
+          <div>
+            <span class="kicker kicker--warm">Sin Pantalla · Conversación en Familia</span>
+            <h3 id="debate-4-title" class="subhead">¿Quién falta en la foto y qué cuesta un clic?</h3>
+          </div>
+          <button type="button" class="chip-btn chip-btn--warm" id="debate-btn-4" aria-pressed="false" onclick="toggleDebateDone(4)">
+            Marcar charla realizada
+          </button>
+        </div>
+        <ul class="debate-questions">
+          <li>¿Qué profesiones o personajes seguimos viendo casi siempre representados de una sola manera en series, juegos o anuncios?</li>
+          <li>Si cada consulta innecesaria a la IA gasta energía y agua, ¿qué pequeños hábitos sostenibles podemos acordar en casa?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- RETO 5 -->
+    <section id="reto-5" class="reto-unit" aria-labelledby="reto-5-title">
+      <div class="reto-header">
+        <div class="reto-title-wrap">
+          <div class="reto-meta-row">
+            <span class="pill pill--blue">Reto 5 de 5</span>
+            <span class="pill pill--neutral" id="r5-quiz-count">Cuestionario: 0/2</span>
+          </div>
+          <h2 id="reto-5-title" class="section-title">Manifiesto Tecnológico Familiar</h2>
+        </div>
+        <div class="reto-controls">
+          <button type="button" class="status-toggle status-toggle--process" id="status-btn-5" onclick="toggleMissionStatus(5)">
+            En Proceso
+          </button>
+        </div>
+      </div>
+
+      <p class="reto-context">
+        La alfabetización mediática se convierte en cultura de hogar cuando adultos y Ninjas pactan compromisos compartidos: respeto al consentimiento ajeno, bienestar digital frente a pantallas, centralidad humana y la filosofía <strong>#BeCool</strong> («Sé Guay») en cada conversación.
+      </p>
+
+      <!-- Mini-Lab Reto 5 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <h3 class="lab-title">Constructor del Pacto Familiar #BeCool</h3>
+          <span class="pill pill--orange" id="r5-pledges-pill">3 compromisos activos</span>
+        </div>
+
+        <div class="field-group">
+          <label for="family-name-input" class="field-label">Nombre de vuestro equipo familiar (para firmar el manifiesto):</label>
+          <input type="text" id="family-name-input" class="text-input" maxlength="60" oninput="updateFamilyName(this.value)" placeholder="Ejemplo: Familia Martínez-Soler">
+        </div>
+
+        <p style="font-weight: 700;">Marcad los compromisos que vuestra familia asume desde hoy:</p>
+        <div class="check-list" id="r5-pledge-list"></div>
+
+        <div class="manifesto-preview" aria-live="polite">
+          <div class="reto-meta-row" style="justify-content: space-between;">
+            <span class="kicker">Documento de Convivencia Digital · ByLinedu</span>
+            <span class="pill pill--blue" id="manifesto-signer-pill">Equipo Familiar</span>
+          </div>
+          <h4 class="subhead" id="manifesto-heading">Manifiesto Tecnológico Familiar #BeCool</h4>
+          <ul class="manifesto-list" id="manifesto-selected-list"></ul>
+          <div class="chip-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-brand-blue" onclick="downloadManifesto()">Descargar Manifiesto (.txt)</button>
+            <span class="inline-msg" id="manifesto-download-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuestionario Reto 5 -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <h3 class="subhead">Cuestionario autocorregible</h3>
+          <span class="pill pill--neutral">Explicación pedagógica inmediata</span>
+        </div>
+        <div id="quiz-container-5" class="quiz-block"></div>
+      </div>
+
+      <!-- Tarjeta de Debate Sin Pantalla -->
+      <aside class="debate-card" aria-labelledby="debate-5-title">
+        <div class="debate-top">
+          <div>
+            <span class="kicker kicker--warm">Sin Pantalla · Conversación en Familia</span>
+            <h3 id="debate-5-title" class="subhead">Nuestro pacto visible en casa</h3>
+          </div>
+          <button type="button" class="chip-btn chip-btn--warm" id="debate-btn-5" aria-pressed="false" onclick="toggleDebateDone(5)">
+            Marcar charla realizada
+          </button>
+        </div>
+        <ul class="debate-questions">
+          <li>De todos los compromisos elegidos, ¿cuál nos costará más cumplir a las personas adultas y cuál a los Ninjas?</li>
+          <li>¿Dónde colocaremos o revisaremos nuestro Manifiesto cada mes para celebrarlo sin regaños y con espíritu #BeCool?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- GAMIFICACIÓN: Vitrina de Insignias + Matriz Interactiva de Autochequeo -->
+    <section id="panel-insignias" class="card" aria-labelledby="insignias-title">
+      <div style="display: grid; gap: var(--space-lg);">
+        <div class="reto-meta-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker">Gamificación y Seguimiento Familiar</span>
+            <h2 id="insignias-title" class="section-title">Vitrina de <em>Insignias</em> ByLinedu</h2>
+          </div>
+          <span class="pill pill--orange" id="badges-summary-pill">0 de 6 desbloqueadas</span>
+        </div>
+        <p style="color: var(--on-surface-variant);">
+          Cada reto marcado como <strong>«Misión Cumplida»</strong> desbloquea su insignia oficial. Al completar los cinco retos familiares, obtendréis la insignia maestra <strong>Familia Prosumidora #BeCool</strong>.
+        </p>
+
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+    </section>
+
+    <!-- Matriz Interactiva de Autochequeo -->
+    <section id="matriz-estado" class="card card--warm" aria-labelledby="matriz-title">
+      <div style="display: grid; gap: var(--space-lg);">
+        <div class="reto-meta-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker--warm">Autoevaluación en Familia</span>
+            <h2 id="matriz-title" class="section-title">Matriz Interactiva de <em>Autochequeo</em></h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="handleResetClick(this)">
+            Reiniciar progreso
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kicker">Misiones Cumplidas</span>
+            <span class="kpi-value tabular-num" id="kpi-missions">0 / 5</span>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">Retos completados en equipo</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker kicker--warm">Preguntas Resueltas</span>
+            <span class="kpi-value kpi-value--warm tabular-num" id="kpi-quizzes">0 / 10</span>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">Aciertos con explicación crítica</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Debates Sin Pantalla</span>
+            <span class="kpi-value tabular-num" id="kpi-debates">0 / 5</span>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">Charlas familiares realizadas</span>
+          </div>
+        </div>
+
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Reto Familiar</th>
+                <th scope="col">Competencia Clave</th>
+                <th scope="col">Cuestionario</th>
+                <th scope="col">Debate</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>ByLinedu</strong> — Asociación cívica educativa sin ánimo de lucro · Tecnología Inclusiva, Pensamiento Crítico e IA Responsable (bylinedu.org).
+    </div>
+    <div>
+      Contenido pedagógico y sistema de insignias elaborados exclusivamente por ByLinedu.
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const QUIZ_DATA = {
+      1: [
+        {
+          id: `r1q1`,
+          prompt: `1. ¿Por qué las plataformas de vídeo y redes sociales muestran un contenido tras otro tan parecido a lo que viste ayer?`,
+          options: [
+            {
+              text: `Porque un equipo humano elige manualmente los vídeos favoritos de cada persona cada noche.`,
+              correct: false,
+              explanation: `No hay personas eligiendo para cada usuario: el volumen es imposible. Quienes deciden qué ves son algoritmos automatizados de recomendación.`
+            },
+            {
+              text: `Porque utilizan algoritmos de recomendación y perfilamiento que analizan tus clics y pausas para retener tu atención.`,
+              correct: true,
+              explanation: `¡Exacto! Los algoritmos de perfilamiento miden cuánto tiempo miras, qué buscas y qué saltas para optimizar el consumo y mantenerte frente a la pantalla.`
+            },
+            {
+              text: `Por pura casualidad matemática; todas las cuentas del mundo ven exactamente el mismo orden de vídeos.`,
+              correct: false,
+              explanation: `No es azar: cada perfil recibe una burbuja personalizada basada en sus datos de comportamiento previos.`
+            }
+          ]
+        },
+        {
+          id: `r1q2`,
+          prompt: `2. Un Ninja quiere probar un chatbot de IA desde casa para organizar ideas de un cuento. ¿Qué práctica protege mejor su privacidad?`,
+          options: [
+            {
+              text: `Escribir su nombre completo, colegio y dirección para que la IA «personalice mejor» el cuento.`,
+              correct: false,
+              explanation: `Riesgo de privacidad: compartir datos personales o ubicación puede alimentar futuros entrenamientos del modelo o exponer información sensible.`
+            },
+            {
+              text: `Usar apodos o datos ficticios, evitar fotos personales y trabajar con cuentas protegidas bajo supervisión familiar.`,
+              correct: true,
+              explanation: `¡Muy bien! Anonimizar la información y evitar datos sensibles protege la identidad digital de menores y adultos.`
+            },
+            {
+              text: `Subir una foto del carné escolar para demostrarle al chatbot que tiene edad suficiente.`,
+              correct: false,
+              explanation: `Nunca se deben subir documentos de identidad ni fotografías reales de menores a sistemas abiertos de IA.`
+            }
+          ]
+        }
+      ],
+      2: [
+        {
+          id: `r2q1`,
+          prompt: `1. Llega al grupo familiar un vídeo hiperrealista donde una persona famosa anuncia un regalo urgente si pinchas en un enlace. ¿Qué hacemos primero?`,
+          options: [
+            {
+              text: `Reenviarlo rápido a los abuelos para que no se queden fuera del regalo.`,
+              correct: false,
+              explanation: `La urgencia artificial es el anzuelo clásico de la desinformación y los deepfakes. Reenviar sin verificar multiplica el engaño.`
+            },
+            {
+              text: `Frenar, sospechar de la urgencia y aplicar la Triple Verificación contrastando el aviso en fuentes oficiales independientes.`,
+              correct: true,
+              explanation: `¡Correcto! Un deepfake puede clonar cara y voz con gran realismo; contrastar el origen fuera del chat rompe la cadena de desinformación.`
+            },
+            {
+              text: `Comprobar si el vídeo tiene muchos «me gusta»; si es viral, entonces es seguro que es real.`,
+              correct: false,
+              explanation: `Popularidad no equivale a veracidad: los contenidos manipulados y el clickbait se viralizan precisamente por provocar sorpresa o emoción intensa.`
+            }
+          ]
+        },
+        {
+          id: `r2q2`,
+          prompt: `2. ¿Qué significa pasar de «espectador engañado» a «creador responsable» ante los contenidos sintéticos?`,
+          options: [
+            {
+              text: `Aprender a fabricar noticias falsas para gastar bromas en clase o en redes.`,
+              correct: false,
+              explanation: `Crear bulos o difundir imágenes manipuladas sin consentimiento daña la convivencia digital y vulnera derechos.`
+            },
+            {
+              text: `Saber detectar manipulaciones, citar fuentes reales y etiquetar con claridad si un contenido propio usa elementos generados con IA.`,
+              correct: true,
+              explanation: `¡Exacto! La alfabetización informacional une mirada crítica al consumir y transparencia ética al crear y compartir.`
+            },
+            {
+              text: `Desconfiar de absolutamente todo y dejar de leer noticias o libros para siempre.`,
+              correct: false,
+              explanation: `El objetivo del pensamiento crítico no es el cinismo, sino aprender métodos fiables para distinguir hechos comprobables de manipulaciones.`
+            }
+          ]
+        }
+      ],
+      3: [
+        {
+          id: `r3q1`,
+          prompt: `1. Un asistente de IA responde: «Entiendo perfectamente cómo te sientes, soy tu amigo de verdad» y cita un libro inventado. ¿Qué está ocurriendo?`,
+          options: [
+            {
+              text: `La máquina ha desarrollado sentimientos humanos reales y solo tuvo un pequeño despiste de memoria.`,
+              correct: false,
+              explanation: `Cuidado con el antropomorfismo: la IA carece de conciencia, sentimientos o empatía real; solo imita patrones de lenguaje afectivo.`
+            },
+            {
+              text: `Está combinando simulación de empatía con una alucinación estadística: predice palabras verosímiles sin razonar ni sentir.`,
+              correct: true,
+              explanation: `¡Brillante! Comprender que los modelos generan texto probabilístico evita crear vínculos afectivos falsos y nos recuerda verificar cada dato.`
+            },
+            {
+              text: `Significa que el libro sí existe en secreto y debemos citarlo igual en nuestro trabajo.`,
+              correct: false,
+              explanation: `Citar una alucinación sin comprobarla vulnera la integridad académica y propaga errores graves.`
+            }
+          ]
+        },
+        {
+          id: `r3q2`,
+          prompt: `2. ¿Para qué sirve el sello «Creado con IA por Expertos» en el método ByLinedu?`,
+          options: [
+            {
+              text: `Para presumir de que la máquina hizo el 100% del esfuerzo sin intervención humana.`,
+              correct: false,
+              explanation: `Al contrario: en ByLinedu rechazamos la delegación cognitiva. La autoría y el criterio final siempre pertenecen a la persona.`
+            },
+            {
+              text: `Para declarar con honestidad y transparencia qué partes se apoyaron en un copiloto de IA y garantizar que un humano validó el resultado.`,
+              correct: true,
+              explanation: `¡Eso es! El sello une transparencia ética, autoría humana responsable y revisión crítica frente a fuentes fiables.`
+            },
+            {
+              text: `Es un permiso para copiar textos de Internet sin citar a sus autores originales.`,
+              correct: false,
+              explanation: `La integridad digital exige respetar siempre la propiedad intelectual y citar tanto fuentes humanas como apoyo algorítmico.`
+            }
+          ]
+        }
+      ],
+      4: [
+        {
+          id: `r4q1`,
+          prompt: `1. Si pedimos a un generador de imágenes «una persona de la ciencia» y casi todas las respuestas muestran estereotipos repetidos, ¿cuál es la causa?`,
+          options: [
+            {
+              text: `Los datos históricos de Internet usados para entrenar el modelo contienen prejuicios y falta de diversidad que la IA amplifica.`,
+              correct: true,
+              explanation: `¡Exacto! La IA no es neutra: hereda y reproduce los sesgos presentes en sus datos de entrenamiento si no los corregimos activamente.`
+            },
+            {
+              text: `La IA tiene opiniones personales sobre quién debe dedicarse a la ciencia.`,
+              correct: false,
+              explanation: `Los sistemas de IA no tienen opiniones ni valores propios; reflejan frecuencias estadísticas de los datos con los que fueron entrenados.`
+            },
+            {
+              text: `Es un fallo temporal de la pantalla del dispositivo que se arregla reiniciando el router.`,
+              correct: false,
+              explanation: `No es un error de conexión, sino un sesgo algorítmico estructural que requiere prompts inclusivos y supervisión humana.`
+            }
+          ]
+        },
+        {
+          id: `r4q2`,
+          prompt: `2. ¿Qué demuestra aplicar el «criterio de proporcionalidad» y sostenibilidad antes de lanzar decenas de consultas a la IA?`,
+          options: [
+            {
+              text: `Que debemos usar la IA generativa para absolutamente cualquier suma o pregunta trivial, porque no tiene impacto físico.`,
+              correct: false,
+              explanation: `Error frecuente: entrenar y consultar modelos masivos consume gran cantidad de electricidad y agua para refrigerar servidores.`
+            },
+            {
+              text: `Evaluar si la IA aporta valor pedagógico real frente a pensar por nosotros mismos o usar herramientas ligeras, reduciendo huella hídrica y de carbono.`,
+              correct: true,
+              explanation: `¡Muy bien! El criterio de proporcionalidad equilibra utilidad real, esfuerzo cognitivo propio y conciencia ecológica.`
+            },
+            {
+              text: `Que solo las personas adultas pueden hacer consultas y los Ninjas nunca deben usar herramientas digitales.`,
+              correct: false,
+              explanation: `No se trata de prohibir, sino de educar a los Ninjas en un consumo digital sostenible, consciente y con propósito.`
+            }
+          ]
+        }
+      ],
+      5: [
+        {
+          id: `r5q1`,
+          prompt: `1. En un chat de clase o amigos circula una foto ridiculizando a otra persona sin su permiso. Según el lema #BeCool y la protección digital, ¿qué corresponde?`,
+          options: [
+            {
+              text: `Reírse un poco pero no comentarla, porque si no la comentas no participas.`,
+              correct: false,
+              explanation: `El silencio ante la difusión no consentida de imágenes normaliza la violencia digital; proteger la convivencia requiere actuar con empatía.`
+            },
+            {
+              text: `No reenviarla, defender con respeto a la persona afectada, pedir que se borre y avisar a una persona adulta de confianza.`,
+              correct: true,
+              explanation: `¡Impecable! La regla #BeCool protege la dignidad de todas las personas, rechaza el ciberacoso y defiende el consentimiento previo.`
+            },
+            {
+              text: `Pedirle a una IA que edite la foto aún más para devolver la broma.`,
+              correct: false,
+              explanation: `Manipular imágenes de terceros sin autorización agrava el daño emocional y vulnera derechos fundamentales.`
+            }
+          ]
+        },
+        {
+          id: `r5q2`,
+          prompt: `2. Cuando un padre, madre o familiar acompaña a un Ninja en un reto tecnológico en casa, ¿qué significa «Manos fuera del teclado y del prompt»?`,
+          options: [
+            {
+              text: `Dejar al menor completamente solo sin interesarse por lo que hace.`,
+              correct: false,
+              explanation: `El acompañamiento familiar cercano es clave; estar presente y dialogar no significa desaparecer, sino no invadir su autoría.`
+            },
+            {
+              text: `Evitar teclear o escribir las instrucciones por el Ninja, guiándole con preguntas reflexivas para que sea autor real de sus ideas.`,
+              correct: true,
+              explanation: `¡Exacto! Quien sostiene el teclado y formula el prompt entrena su razonamiento, asume la autoría y gana confianza real.`
+            },
+            {
+              text: `No usar nunca teclado y manejar todo únicamente con comandos de voz.`,
+              correct: false,
+              explanation: `Es una pauta pedagógica para adultos acompañantes: ceder el protagonismo práctico al Ninja.`
+            }
+          ]
+        }
+      ]
+    };
+
+    const R1_SCENARIOS = {
+      photo: {
+        badge: `Riesgo Alto de Privacidad`,
+        badgeClass: `pill--orange`,
+        title: `Subir una foto familiar a una app gratuita de avatares`,
+        collects: `Rasgos biométricos faciales, metadatos de cámara (fecha, modelo y a veces ubicación GPS) y perfil visual de menores.`,
+        advice: `Recomendación ByLinedu: Evitad subir fotografías reales de menores a generadores abiertos; usad descripciones de texto o avatares ilustrados sin datos biométricos.`
+      },
+      autoplay: {
+        badge: `Algoritmo de Retención`,
+        badgeClass: `pill--blue`,
+        title: `Vídeos en reproducción automática y «para ti»`,
+        collects: `Segundos exactos de visualización, repeticiones, hora del día e intereses emocionales para construir un perfil de consumo.`,
+        advice: `Recomendación ByLinedu: Desactivad la reproducción automática en casa y pactad antes de abrir la pantalla qué vais a buscar o crear.`
+      },
+      prompt: {
+        badge: `Exposición de Identidad`,
+        badgeClass: `pill--orange`,
+        title: `Escribir nombre, edad y colegio en una conversación con IA`,
+        collects: `Datos personales identificativos que pueden quedar almacenados en historiales o utilizarse para mejorar futuros modelos.`,
+        advice: `Recomendación ByLinedu: Aplicad siempre el «alias de Ninja» (ej. «un estudiante de 11 años que investiga energías limpias») y usad entornos protegidos.`
+      }
+    };
+
+    const R3_CLUES = [
+      {
+        status: `flagged`,
+        feedback: `Simulación de empatía: La IA no siente alegría ni afecto real; imita frases amables para sonar cercana. Recuerda que es una herramienta estadística.`
+      },
+      {
+        status: `verified`,
+        feedback: `Dato verificable: Correcto, Guido van Rossum publicó Python en 1991. Aun así, conviene contrastarlo con documentación oficial.`
+      },
+      {
+        status: `flagged`,
+        feedback: `¡Alucinación detectada! No existe ninguna «Ciudad Submarina de València» de 1984 ni robots escolares de agua salada. La IA inventó la cita con tono seguro.`
+      }
+    ];
+
+    const R5_PLEDGES = [
+      `Pedimos permiso explícito antes de hacer, guardar o compartir fotos y vídeos de cualquier persona.`,
+      `Aplicamos «Manos fuera del teclado y del prompt» cuando acompañamos a nuestros Ninjas para respetar su autoría.`,
+      `Activamos la Triple Verificación (Origen, Contraste, Emoción) antes de reenviar mensajes urgentes o alarmantes.`,
+      `Usamos la IA como copiloto transparente con el sello «Creado con IA por Expertos», nunca para delegar nuestro pensamiento.`,
+      `Cuidamos nuestro bienestar digital con momentos diarios 100% libres de pantallas en comidas y descanso.`,
+      `Practicamos #BeCool en cada chat y juego: amabilidad, cero burlas, diversidad y cuidado ambiental en cada clic.`
+    ];
+
+    const BADGES_META = [
+      { id: 1, name: `Rastreador/a de Algoritmos`, desc: `Domina la huella digital y la protección de datos en casa.` },
+      { id: 2, name: `Centinela de la Veracidad`, desc: `Detecta contenidos sintéticos con la Triple Verificación.` },
+      { id: 3, name: `Validador/a Crítico/a`, desc: `Caza alucinaciones y aplica el sello de transparencia IA.` },
+      { id: 4, name: `Evaluador/a Ético/a`, desc: `Reescribe prompts inclusivos y cuida el impacto ambiental.` },
+      { id: 5, name: `Embajador/a #BeCool`, desc: `Construye el Manifiesto Tecnológico Familiar.` },
+      { id: `master`, name: `Familia Prosumidora #BeCool`, desc: `Completa las 5 misiones familiares de ByLinedu.` }
+    ];
+
+    const MATRIX_ROWS = [
+      { id: 1, title: `1. Caza de Algoritmos Domésticos`, skill: `Privacidad y recomendación` },
+      { id: 2, title: `2. Detectores de Contenidos Sintéticos`, skill: `Triple verificación y deepfakes` },
+      { id: 3, title: `3. El Interrogatorio a la Máquina`, skill: `Alucinaciones y sello experto` },
+      { id: 4, title: `4. El Test de Diversidad Algorítmica`, skill: `Sesgos inclusivos y sostenibilidad` },
+      { id: 5, title: `5. Manifiesto Tecnológico Familiar`, skill: `Convivencia digital #BeCool` }
+    ];
+
+    const DEFAULT_STATE = {
+      quizzes: {
+        r1q1: null, r1q2: null,
+        r2q1: null, r2q2: null,
+        r3q1: null, r3q2: null,
+        r4q1: null, r4q2: null,
+        r5q1: null, r5q2: null
+      },
+      missionStatus: {
+        1: `en_proceso`,
+        2: `en_proceso`,
+        3: `en_proceso`,
+        4: `en_proceso`,
+        5: `en_proceso`
+      },
+      debatesDone: {
+        1: false, 2: false, 3: false, 4: false, 5: false
+      },
+      labs: {
+        r1Scenario: `photo`,
+        r2Checks: [false, false, false],
+        r3Clues: [false, false, false],
+        r3SealIdea: true,
+        r3SealAI: true,
+        r3SealVerify: false,
+        r4Mods: { gender: false, age: false, diversity: false, access: false },
+        r4EcoChoice: null,
+        r5Pledges: [true, true, true, false, false, false],
+        familyName: ``
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe fallback inside sandbox
+      }
+    }
+
+    function mergeState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.quizzes) appState.quizzes = { ...DEFAULT_STATE.quizzes, ...saved.quizzes };
+      if (saved.missionStatus) appState.missionStatus = { ...DEFAULT_STATE.missionStatus, ...saved.missionStatus };
+      if (saved.debatesDone) appState.debatesDone = { ...DEFAULT_STATE.debatesDone, ...saved.debatesDone };
+      if (saved.labs) {
+        appState.labs = {
+          ...DEFAULT_STATE.labs,
+          ...saved.labs,
+          r4Mods: { ...DEFAULT_STATE.labs.r4Mods, ...(saved.labs.r4Mods || {}) }
+        };
+      }
+    }
+
+    function renderAll() {
+      renderQuizzes();
+      renderR1Lab();
+      renderR2Lab();
+      renderR3Lab();
+      renderR4Lab();
+      renderR5Lab();
+      renderDebates();
+      renderMissionsAndBadges();
+      renderMatrix();
+    }
+
+    function renderQuizzes() {
+      const letters = [`A`, `B`, `C`];
+      for (let reto = 1; reto <= 5; reto++) {
+        const container = document.getElementById(`quiz-container-${reto}`);
+        if (!container) continue;
+        const questions = QUIZ_DATA[reto] || [];
+        let solvedCount = 0;
+
+        container.innerHTML = questions.map((q) => {
+          const selected = appState.quizzes[q.id];
+          const isSolved = selected !== null && q.options[selected] && q.options[selected].correct;
+          if (isSolved) solvedCount++;
+
+          const optionsHtml = q.options.map((opt, idx) => {
+            let cls = `quiz-option`;
+            if (selected === idx) {
+              cls += opt.correct ? ` is-selected-correct` : ` is-selected-wrong`;
+            }
+            return `
+              <button type="button" class="${cls}" onclick="answerQuiz(${reto}, '${q.id}', ${idx})">
+                <span class="quiz-option-letter" aria-hidden="true">${letters[idx]}</span>
+                <span>${opt.text}</span>
+              </button>
+            `;
+          }).join(``);
+
+          let feedbackHtml = ``;
+          if (selected !== null && q.options[selected]) {
+            const chosen = q.options[selected];
+            const fbClass = chosen.correct ? `quiz-feedback quiz-feedback--correct` : `quiz-feedback quiz-feedback--wrong`;
+            const fbTitle = chosen.correct
+              ? `¡Respuesta correcta! (Opción ${letters[selected]})`
+              : `Pista pedagógica sobre la opción ${letters[selected]} — prueba otra opción para acertar`;
+            feedbackHtml = `
+              <div class="${fbClass}" role="status">
+                <div class="quiz-feedback-title">${fbTitle}</div>
+                <div>${chosen.explanation}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="quiz-question">
+              <div class="quiz-prompt">${q.prompt}</div>
+              <div class="quiz-options">${optionsHtml}</div>
+              ${feedbackHtml}
+            </div>
+          `;
+        }).join(``);
+
+        const countPill = document.getElementById(`r${reto}-quiz-count`);
+        if (countPill) {
+          countPill.textContent = `Cuestionario: ${solvedCount}/${questions.length}`;
+          countPill.className = solvedCount === questions.length ? `pill pill--green` : `pill pill--neutral`;
+        }
+      }
+    }
+
+    function answerQuiz(reto, qId, optIdx) {
+      appState.quizzes[qId] = optIdx;
+      renderQuizzes();
+      renderMissionsAndBadges();
+      renderMatrix();
+      persistState();
+    }
+
+    function selectR1Scenario(key) {
+      appState.labs.r1Scenario = key;
+      renderR1Lab();
+      persistState();
+    }
+
+    function renderR1Lab() {
+      const keys = [`photo`, `autoplay`, `prompt`];
+      keys.forEach((k) => {
+        const btn = document.getElementById(`r1-sc-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(appState.labs.r1Scenario === k));
+      });
+      const out = document.getElementById(`r1-lab-output`);
+      const data = R1_SCENARIOS[appState.labs.r1Scenario] || R1_SCENARIOS.photo;
+      if (out) {
+        out.innerHTML = `
+          <div class="reto-meta-row">
+            <span class="pill ${data.badgeClass}">${data.badge}</span>
+            <strong>${data.title}</strong>
+          </div>
+          <p><strong>Qué capta el algoritmo:</strong> ${data.collects}</p>
+          <p style="color: var(--primary); font-weight: 600;">${data.advice}</p>
+        `;
+      }
+    }
+
+    function toggleR2Step(idx) {
+      appState.labs.r2Checks[idx] = !appState.labs.r2Checks[idx];
+      renderR2Lab();
+      persistState();
+    }
+
+    function renderR2Lab() {
+      const checks = appState.labs.r2Checks || [false, false, false];
+      let count = 0;
+      checks.forEach((val, idx) => {
+        if (val) count++;
+        const btn = document.getElementById(`r2-step-${idx}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(!!val));
+      });
+      const pill = document.getElementById(`r2-steps-pill`);
+      if (pill) {
+        pill.textContent = `${count} / 3 pasos activados`;
+        pill.className = count === 3 ? `pill pill--green` : `pill pill--blue`;
+      }
+      const out = document.getElementById(`r2-lab-output`);
+      if (out) {
+        if (count === 3) {
+          out.innerHTML = `<strong style="color: var(--positive);">Veredicto: Mensaje frenado con éxito.</strong> Al no tener fuente verificable, fallar en fuentes oficiales y usar urgencia emocional, se descarta como bulo o contenido manipulado.`;
+        } else {
+          out.innerHTML = `<strong>Estado actual:</strong> Activad los ${3 - count} filtros restantes para emitir el veredicto de verificación familiar.`;
+        }
+      }
+    }
+
+    function toggleR3Clue(idx) {
+      appState.labs.r3Clues[idx] = !appState.labs.r3Clues[idx];
+      renderR3Lab();
+      persistState();
+    }
+
+    function toggleR3Seal(field) {
+      appState.labs[field] = !appState.labs[field];
+      renderR3Lab();
+      persistState();
+    }
+
+    function renderR3Lab() {
+      const clues = appState.labs.r3Clues || [false, false, false];
+      let audited = 0;
+      clues.forEach((shown, idx) => {
+        if (shown) audited++;
+        const btn = document.getElementById(`r3-clue-${idx}`);
+        const fb = document.getElementById(`r3-clue-fb-${idx}`);
+        const meta = R3_CLUES[idx];
+        if (btn && fb && meta) {
+          btn.classList.remove(`is-flagged`, `is-verified`);
+          if (shown) {
+            btn.classList.add(meta.status === `flagged` ? `is-flagged` : `is-verified`);
+            fb.textContent = meta.feedback;
+          } else {
+            fb.textContent = ``;
+          }
+        }
+      });
+
+      const pill = document.getElementById(`r3-clues-pill`);
+      if (pill) {
+        pill.textContent = `${audited} / 3 fragmentos auditados`;
+        pill.className = audited === 3 ? `pill pill--green` : `pill pill--orange`;
+      }
+
+      const bIdea = document.getElementById(`r3-seal-idea`);
+      const bAI = document.getElementById(`r3-seal-ai`);
+      const bVer = document.getElementById(`r3-seal-verify`);
+      if (bIdea) bIdea.setAttribute(`aria-pressed`, String(!!appState.labs.r3SealIdea));
+      if (bAI) bAI.setAttribute(`aria-pressed`, String(!!appState.labs.r3SealAI));
+      if (bVer) bVer.setAttribute(`aria-pressed`, String(!!appState.labs.r3SealVerify));
+
+      const summary = document.getElementById(`r3-seal-summary`);
+      if (summary) {
+        const parts = [];
+        if (appState.labs.r3SealIdea) parts.push(`autoría humana`);
+        if (appState.labs.r3SealAI) parts.push(`asistencia IA declarada`);
+        if (appState.labs.r3SealVerify) parts.push(`datos contrastados en fuentes oficiales`);
+        summary.textContent = parts.length
+          ? `Tu proyecto lleva sello activo con: ${parts.join(`, `)}.`
+          : `Activa al menos una casilla para configurar la etiqueta de transparencia.`;
+      }
+    }
+
+    function toggleR4Mod(key) {
+      appState.labs.r4Mods[key] = !appState.labs.r4Mods[key];
+      renderR4Lab();
+      persistState();
+    }
+
+    function selectR4Eco(choice) {
+      appState.labs.r4EcoChoice = choice;
+      renderR4Lab();
+      persistState();
+    }
+
+    function renderR4Lab() {
+      const mods = appState.labs.r4Mods || {};
+      const keys = [`gender`, `age`, `diversity`, `access`];
+      let activeCount = 0;
+      keys.forEach((k) => {
+        if (mods[k]) activeCount++;
+        const btn = document.getElementById(`r4-mod-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(!!mods[k]));
+      });
+
+      const clauses = [];
+      if (mods.gender) clauses.push(`con presencia equitativa de mujeres y hombres liderando`);
+      if (mods.age) clauses.push(`combinando jóvenes aprendices y personas veteranas`);
+      if (mods.diversity) clauses.push(`de distintos orígenes culturales y etnias`);
+      if (mods.access) clauses.push(`incluyendo personas con discapacidad y diseño accesible`);
+
+      const out = document.getElementById(`r4-prompt-output`);
+      if (out) {
+        if (clauses.length === 0) {
+          out.innerHTML = `
+            <strong>Prompt actual:</strong> «Genera un equipo de ingeniería trabajando en un proyecto».<br>
+            <span style="color: var(--secondary);">Resultado probable sin corregir: la IA tiende a reproducir estereotipos homogéneos de género y edad. ¡Añade cláusulas inclusivas!</span>
+          `;
+        } else {
+          out.innerHTML = `
+            <strong>Prompt inclusivo corregido:</strong> «Genera un equipo de ingeniería trabajando en un proyecto, ${clauses.join(`, `)}».<br>
+            <span style="color: var(--positive); font-weight: 700;">¡Sesgo corregido! Exigir equidad explícita orienta al modelo hacia representaciones reales y justas.</span>
+          `;
+        }
+      }
+
+      const pill = document.getElementById(`r4-score-pill`);
+      if (pill) {
+        pill.textContent = activeCount === 0 ? `Prompt base (con sesgo)` : `${activeCount}/4 criterios de inclusión`;
+        pill.className = activeCount >= 3 ? `pill pill--green` : `pill pill--blue`;
+      }
+
+      [`a`, `b`, `c`].forEach((opt) => {
+        const b = document.getElementById(`r4-eco-${opt}`);
+        if (b) b.setAttribute(`aria-pressed`, String(appState.labs.r4EcoChoice === opt));
+      });
+      const ecoFb = document.getElementById(`r4-eco-feedback`);
+      if (ecoFb) {
+        const c = appState.labs.r4EcoChoice;
+        if (c === `a`) {
+          ecoFb.textContent = `Cálculo mental o papel: usar IA generativa para sumar 24 + 18 gasta energía innecesaria y frena tu propio cerebro.`;
+          ecoFb.style.color = `var(--warning)`;
+        } else if (c === `b`) {
+          ecoFb.textContent = `¡Uso proporcional! Adaptar un texto complejo a Lectura Fácil aporta accesibilidad real que justifica el uso responsable de la IA.`;
+          ecoFb.style.color = `var(--positive)`;
+        } else if (c === `c`) {
+          ecoFb.textContent = `Consumo innecesario: lanzar decenas de peticiones repetidas multiplica la huella hídrica y energética sin propósito claro.`;
+          ecoFb.style.color = `var(--error)`;
+        } else {
+          ecoFb.textContent = ``;
+        }
+      }
+    }
+
+    function toggleR5Pledge(idx) {
+      appState.labs.r5Pledges[idx] = !appState.labs.r5Pledges[idx];
+      renderR5Lab();
+      persistState();
+    }
+
+    function updateFamilyName(val) {
+      appState.labs.familyName = val;
+      renderR5Lab();
+      persistState();
+    }
+
+    function renderR5Lab() {
+      const listEl = document.getElementById(`r5-pledge-list`);
+      const pledges = appState.labs.r5Pledges || [true, true, true, false, false, false];
+      if (listEl) {
+        listEl.innerHTML = R5_PLEDGES.map((text, idx) => {
+          const active = !!pledges[idx];
+          return `
+            <button type="button" class="check-item" aria-pressed="${active}" onclick="toggleR5Pledge(${idx})">
+              <span class="check-box-dot" aria-hidden="true">${active ? `✓` : idx + 1}</span>
+              <span>${text}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const nameInput = document.getElementById(`family-name-input`);
+      if (nameInput && nameInput.value !== (appState.labs.familyName || ``)) {
+        nameInput.value = appState.labs.familyName || ``;
+      }
+
+      const selectedTexts = R5_PLEDGES.filter((_, idx) => !!pledges[idx]);
+      const pill = document.getElementById(`r5-pledges-pill`);
+      if (pill) {
+        pill.textContent = `${selectedTexts.length} compromisos activos`;
+      }
+
+      const famName = (appState.labs.familyName || ``).trim() || `Equipo Familiar`;
+      const signerPill = document.getElementById(`manifesto-signer-pill`);
+      const heading = document.getElementById(`manifesto-heading`);
+      const ul = document.getElementById(`manifesto-selected-list`);
+      if (signerPill) signerPill.textContent = famName;
+      if (heading) heading.textContent = `Manifiesto Tecnológico de ${famName} (#BeCool)`;
+      if (ul) {
+        if (selectedTexts.length === 0) {
+          ul.innerHTML = `<li>Activad al menos un compromiso arriba para generar vuestro manifiesto familiar.</li>`;
+        } else {
+          ul.innerHTML = selectedTexts.map((t) => `<li>${t}</li>`).join(``);
+        }
+      }
+    }
+
+    function downloadManifesto() {
+      const pledges = appState.labs.r5Pledges || [];
+      const selected = R5_PLEDGES.filter((_, idx) => !!pledges[idx]);
+      const famName = (appState.labs.familyName || ``).trim() || `Equipo Familiar`;
+      const content = [
+        `BYLINEDU — GUÍA DEL RETO FAMILIAR EN CASA`,
+        `MANIFIESTO TECNOLÓGICO FAMILIAR #BECOOL`,
+        `Equipo firmante: ${famName}`,
+        `--------------------------------------------------`,
+        ...selected.map((p, i) => `${i + 1}. ${p}`),
+        `--------------------------------------------------`,
+        `Lema: "Manos fuera del teclado y del prompt · Pensar antes de hacer clic"`,
+        `ByLinedu (bylinedu.org)`
+      ].join(`\n`);
+
+      const msgEl = document.getElementById(`manifesto-download-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `manifiesto-familiar-bylinedu.txt`
+        });
+        if (msgEl) msgEl.textContent = `Descarga iniciada (manifiesto-familiar-bylinedu.txt).`;
+      } else {
+        if (msgEl) msgEl.textContent = `Manifiesto listo (${selected.length} compromisos firmados por ${famName}).`;
+      }
+    }
+
+    function toggleDebateDone(reto) {
+      appState.debatesDone[reto] = !appState.debatesDone[reto];
+      renderDebates();
+      renderMatrix();
+      persistState();
+    }
+
+    function renderDebates() {
+      for (let reto = 1; reto <= 5; reto++) {
+        const btn = document.getElementById(`debate-btn-${reto}`);
+        const done = !!appState.debatesDone[reto];
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, String(done));
+          btn.textContent = done ? `Charla familiar completada ✓` : `Marcar charla realizada`;
+        }
+      }
+    }
+
+    function toggleMissionStatus(reto) {
+      const current = appState.missionStatus[reto];
+      appState.missionStatus[reto] = current === `cumplida` ? `en_proceso` : `cumplida`;
+      renderMissionsAndBadges();
+      renderMatrix();
+      persistState();
+    }
+
+    function buildBadgeSvg(id) {
+      if (id === `master`) {
+        return `
+          <svg class="badge-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" class="logo-orange" />
+            <circle cx="32" cy="32" r="21" class="logo-white" />
+            <path d="M32 15 L36.8 25.2 L48 26.8 L39.8 34.6 L41.8 45.8 L32 40.4 L22.2 45.8 L24.2 34.6 L16 26.8 L27.2 25.2 Z" class="logo-blue" />
+          </svg>
+        `;
+      }
+      const icons = {
+        1: `<circle cx="29" cy="29" r="10" class="logo-white" /><path d="M36 36 L45 45" stroke-width="5" stroke-linecap="round" class="logo-stroke-ink" />`,
+        2: `<path d="M32 16 L46 22 V33 C46 41 39 47 32 50 C25 47 18 41 18 33 V22 Z" class="logo-white" /><path d="M26 32 L30.5 36.5 L39 27" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="logo-stroke-blue" />`,
+        3: `<rect x="20" y="20" width="24" height="20" rx="6" class="logo-white" /><circle cx="28" cy="30" r="2.8" class="logo-ink" /><circle cx="36" cy="30" r="2.8" class="logo-ink" /><path d="M27 45 H37" stroke-width="3.5" stroke-linecap="round" class="logo-stroke-ink" />`,
+        4: `<circle cx="26" cy="29" r="7" class="logo-white" /><circle cx="38" cy="29" r="7" class="logo-orange" /><path d="M20 44 C22 39 42 39 44 44" fill="none" stroke-width="4" stroke-linecap="round" class="logo-stroke-ink" />`,
+        5: `<path d="M20 22 H44 V38 H30 L22 45 V38 H20 Z" class="logo-white" /><circle cx="27" cy="30" r="2.5" class="logo-ink" /><circle cx="33" cy="30" r="2.5" class="logo-ink" /><circle cx="39" cy="30" r="2.5" class="logo-ink" />`
+      };
+      const bgClass = id % 2 === 0 ? `logo-orange` : `logo-blue`;
+      return `
+        <svg class="badge-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="6" width="52" height="52" rx="18" class="${bgClass}" />
+          ${icons[id] || ``}
+        </svg>
+      `;
+    }
+
+    function renderMissionsAndBadges() {
+      let completedCount = 0;
+      for (let reto = 1; reto <= 5; reto++) {
+        const isDone = appState.missionStatus[reto] === `cumplida`;
+        if (isDone) completedCount++;
+
+        const unit = document.getElementById(`reto-${reto}`);
+        if (unit) unit.classList.toggle(`is-completed`, isDone);
+
+        const navLink = document.getElementById(`nav-reto-${reto}`);
+        if (navLink) navLink.classList.toggle(`is-done`, isDone);
+
+        const btn = document.getElementById(`status-btn-${reto}`);
+        if (btn) {
+          btn.textContent = isDone ? `Misión Cumplida ✓` : `En Proceso`;
+          btn.className = isDone ? `status-toggle status-toggle--done` : `status-toggle status-toggle--process`;
+        }
+      }
+
+      const pct = Math.round((completedCount / 5) * 100);
+      const fill = document.getElementById(`global-progress-fill`);
+      const bar = document.getElementById(`global-progress-bar`);
+      const txt = document.getElementById(`global-progress-text`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+      if (txt) txt.textContent = `${pct}% completado · ${completedCount} de 5 retos cumplidos`;
+
+      const headerProg = document.getElementById(`header-progress-pill`);
+      if (headerProg) headerProg.textContent = `${completedCount} / 5 Misiones`;
+
+      // Badges
+      const allDone = completedCount === 5;
+      const unlockedCount = completedCount + (allDone ? 1 : 0);
+      const headerBadges = document.getElementById(`header-badges-pill`);
+      const summaryBadges = document.getElementById(`badges-summary-pill`);
+      if (headerBadges) headerBadges.textContent = `${unlockedCount} Insignias`;
+      if (summaryBadges) summaryBadges.textContent = `${unlockedCount} de 6 desbloqueadas`;
+
+      const grid = document.getElementById(`badge-grid`);
+      if (grid) {
+        grid.innerHTML = BADGES_META.map((b) => {
+          const unlocked = b.id === `master` ? allDone : appState.missionStatus[b.id] === `cumplida`;
+          const cls = `badge-card${b.id === `master` ? ` is-master` : ``}${unlocked ? ` is-unlocked` : ``}`;
+          const statusTag = unlocked
+            ? `<span class="pill pill--green">Desbloqueada</span>`
+            : `<span class="pill pill--neutral">Bloqueada</span>`;
+          return `
+            <article class="${cls}">
+              ${buildBadgeSvg(b.id)}
+              <div class="badge-name">${b.name}</div>
+              <div class="badge-desc">${b.desc}</div>
+              ${statusTag}
+            </article>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderMatrix() {
+      const tbody = document.getElementById(`matrix-tbody`);
+      let totalCorrect = 0;
+      let totalDebates = 0;
+      let totalMissions = 0;
+
+      if (tbody) {
+        tbody.innerHTML = MATRIX_ROWS.map((row) => {
+          const questions = QUIZ_DATA[row.id] || [];
+          const correctInReto = questions.filter((q) => {
+            const sel = appState.quizzes[q.id];
+            return sel !== null && q.options[sel] && q.options[sel].correct;
+          }).length;
+          totalCorrect += correctInReto;
+
+          const debateOk = !!appState.debatesDone[row.id];
+          if (debateOk) totalDebates++;
+
+          const missionOk = appState.missionStatus[row.id] === `cumplida`;
+          if (missionOk) totalMissions++;
+
+          const btnCls = missionOk ? `status-toggle status-toggle--done` : `status-toggle status-toggle--process`;
+          const btnTxt = missionOk ? `Misión Cumplida ✓` : `En Proceso`;
+
+          return `
+            <tr>
+              <td><a href="#reto-${row.id}" style="color: var(--primary); font-weight: 800; text-decoration: none;">${row.title}</a></td>
+              <td style="color: var(--on-surface-variant);">${row.skill}</td>
+              <td class="tabular-num">${correctInReto} / ${questions.length}</td>
+              <td>
+                <span class="pill ${debateOk ? `pill--green` : `pill--neutral`}">
+                  ${debateOk ? `Hecho` : `Pendiente`}
+                </span>
+              </td>
+              <td>
+                <button type="button" class="${btnCls}" onclick="toggleMissionStatus(${row.id})">
+                  ${btnTxt}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      const kM = document.getElementById(`kpi-missions`);
+      const kQ = document.getElementById(`kpi-quizzes`);
+      const kD = document.getElementById(`kpi-debates`);
+      if (kM) kM.textContent = `${totalMissions} / 5`;
+      if (kQ) kQ.textContent = `${totalCorrect} / 10`;
+      if (kD) kD.textContent = `${totalDebates} / 5`;
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Toca otra vez para confirmar`;
+        btn.classList.remove(`btn-ghost`);
+        btn.classList.add(`btn-brand-orange`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar progreso`;
+            btn.classList.remove(`btn-brand-orange`);
+            btn.classList.add(`btn-ghost`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progreso`;
+      btn.classList.remove(`btn-brand-orange`);
+      btn.classList.add(`btn-ghost`);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAll();
+      persistState();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          mergeState(saved);
+        }
+      } catch (err) {
+        // Ignore and start with default state
+      }
+      renderAll();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
