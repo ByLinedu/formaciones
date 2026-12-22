@@ -23,20 +23,17 @@
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
       --shadow-hover: 0 12px 24px rgba(125, 180, 220, 0.2);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       font-family: 'Roboto', sans-serif;
       background-color: var(--bg-light);
       color: var(--text-main);
       line-height: 1.6;
     }
-
     /* HEADER */
     header {
       background-color: #FFFFFF;
@@ -46,7 +43,6 @@
       z-index: 100;
       box-shadow: var(--shadow-sm);
     }
-
     .header-container {
       max-width: 1200px;
       margin: 0 auto;
@@ -55,7 +51,6 @@
       justify-content: space-between;
       align-items: center;
     }
-
     .brand-logo-group {
       display: flex;
       align-items: center;
@@ -63,25 +58,21 @@
       text-decoration: none;
       color: inherit;
     }
-
     .brand-logo-group img {
       height: 48px;
       width: auto;
     }
-
     .brand-title-text h1 {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.25rem;
       color: var(--text-main);
       letter-spacing: 0.5px;
     }
-
     .brand-title-text p {
       font-size: 0.8rem;
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .tag-becool {
       background: linear-gradient(135deg, var(--orange-accent), var(--orange-dark));
       color: #FFFFFF;
@@ -92,7 +83,6 @@
       border-radius: 20px;
       box-shadow: 0 2px 6px rgba(230, 162, 80, 0.3);
     }
-
     /* HERO */
     .hero-section {
       background: linear-gradient(135deg, rgba(125, 180, 220, 0.15) 0%, rgba(255, 200, 135, 0.25) 100%);
@@ -100,12 +90,10 @@
       text-align: center;
       border-bottom: 1px solid var(--border-color);
     }
-
     .hero-content {
       max-width: 800px;
       margin: 0 auto;
     }
-
     .hero-badge {
       display: inline-block;
       background-color: #FFFFFF;
@@ -117,7 +105,6 @@
       margin-bottom: 1rem;
       border: 1px solid var(--blue-primary);
     }
-
     .hero-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 2.2rem;
@@ -125,20 +112,17 @@
       margin-bottom: 1rem;
       line-height: 1.2;
     }
-
     .hero-subtitle {
       font-size: 1.1rem;
       color: var(--text-muted);
       margin-bottom: 2rem;
     }
-
     /* SEARCH & CONTROLS */
     .controls-container {
       max-width: 1200px;
       margin: -1.5rem auto 2rem;
       padding: 0 1.5rem;
     }
-
     .controls-card {
       background: #FFFFFF;
       padding: 1.25rem 1.5rem;
@@ -150,13 +134,11 @@
       justify-content: space-between;
       align-items: center;
     }
-
     .search-box {
       flex: 1;
       min-width: 260px;
       position: relative;
     }
-
     .search-box input {
       width: 100%;
       padding: 0.75rem 1rem 0.75rem 2.5rem;
@@ -166,11 +148,9 @@
       outline: none;
       transition: border-color 0.2s;
     }
-
     .search-box input:focus {
       border-color: var(--blue-primary);
     }
-
     .search-box svg {
       position: absolute;
       left: 0.85rem;
@@ -180,13 +160,11 @@
       height: 18px;
       fill: var(--text-muted);
     }
-
     .filter-pills {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-
     .pill-btn {
       background: var(--bg-light);
       border: 1px solid var(--border-color);
@@ -198,24 +176,20 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .pill-btn:hover, .pill-btn.active {
       background-color: var(--blue-primary);
       color: #FFFFFF;
       border-color: var(--blue-primary);
     }
-
     /* MAIN CATALOG */
     main {
       max-width: 1200px;
       margin: 0 auto 4rem;
       padding: 0 1.5rem;
     }
-
     .section-header {
       margin-bottom: 1.5rem;
     }
-
     .section-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.4rem;
@@ -224,13 +198,11 @@
       align-items: center;
       gap: 0.5rem;
     }
-
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 2rem;
     }
-
     /* CARD STYLING */
     .course-card {
       background-color: var(--card-bg);
@@ -243,17 +215,14 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       position: relative;
     }
-
     .course-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-hover);
     }
-
     .course-card.featured {
       border: 2px solid var(--blue-primary);
       grid-column: span 1;
     }
-
     @media (min-width: 900px) {
       .course-card.featured {
         grid-column: span 2;
@@ -261,7 +230,6 @@
         grid-template-columns: 1fr 1fr;
       }
     }
-
     .card-banner {
       height: 180px;
       background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
@@ -272,17 +240,14 @@
       position: relative;
       padding: 1.5rem;
     }
-
     .course-card.featured .card-banner {
       height: 100%;
       min-height: 220px;
     }
-
     .banner-icon {
       font-size: 4rem;
       opacity: 0.9;
     }
-
     .badge-status {
       position: absolute;
       top: 1rem;
@@ -294,24 +259,20 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-
     .badge-active {
       background-color: #10B981;
       color: #FFFFFF;
     }
-
     .badge-coming {
       background-color: var(--orange-accent);
       color: #78350F;
     }
-
     .card-body {
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
-
     .card-category {
       font-size: 0.75rem;
       font-weight: 700;
@@ -320,7 +281,6 @@
       letter-spacing: 0.5px;
       margin-bottom: 0.4rem;
     }
-
     .card-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.2rem;
@@ -328,14 +288,12 @@
       margin-bottom: 0.75rem;
       line-height: 1.3;
     }
-
     .card-description {
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 1.5rem;
       flex: 1;
     }
-
     .card-meta {
       display: flex;
       gap: 1rem;
@@ -345,13 +303,11 @@
       padding-top: 1rem;
       margin-bottom: 1.25rem;
     }
-
     .meta-item {
       display: flex;
       align-items: center;
       gap: 0.3rem;
     }
-
     .btn-action {
       display: inline-flex;
       align-items: center;
@@ -366,29 +322,24 @@
       transition: background-color 0.2s ease, transform 0.1s ease;
       text-align: center;
     }
-
     .btn-primary {
       background-color: var(--blue-primary);
       color: #FFFFFF;
     }
-
     .btn-primary:hover {
       background-color: var(--blue-dark);
     }
-
     .btn-disabled {
       background-color: #E2E8F0;
       color: #94A3B8;
       cursor: not-allowed;
     }
-
     /* FOOTER */
     footer {
       background-color: #FFFFFF;
       border-top: 1px solid var(--border-color);
       padding: 3rem 1.5rem 1.5rem;
     }
-
     .footer-container {
       max-width: 1200px;
       margin: 0 auto;
@@ -399,29 +350,24 @@
       align-items: center;
       margin-bottom: 2rem;
     }
-
     .footer-info h3 {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.1rem;
       margin-bottom: 0.5rem;
     }
-
     .footer-info p {
       font-size: 0.9rem;
       color: var(--text-muted);
     }
-
     .footer-links a {
       color: var(--blue-dark);
       text-decoration: none;
       font-weight: 500;
       font-size: 0.9rem;
     }
-
     .footer-links a:hover {
       text-decoration: underline;
     }
-
     .footer-bottom {
       max-width: 1200px;
       margin: 0 auto;
@@ -434,7 +380,6 @@
   </style>
 </head>
 <body>
-
   <!-- HEADER CORPORATIVO -->
   <header>
     <div class="header-container">
@@ -475,32 +420,50 @@
     </div>
   </div>
 
-  <!-- CATÁLOGO -->
+  <!-- CATÁLOGO DE ITINERARIOS -->
   <main>
     <div class="section-header">
       <h3 class="section-title">📂 Catálogo de Itinerarios</h3>
     </div>
-
     <div class="cards-grid" id="cardsGrid">
-
-      <!-- TARJETA DESTACADA: GUÍA IA -->
+      
+      <!-- 1ª TARJETA DESTACADA: LABORATORIO IA EN FAMILIA (DISPONIBLE) -->
       <article class="course-card featured" data-category="ia ciudadania inclusión">
-        <div class="card-banner" style="background: linear-gradient(135deg, #7DB4DC, #4A8BB9);">
+        <div class="card-banner" style="background: linear-gradient(135deg, #0284C7, #0369A1);">
           <span class="badge-status badge-active">🟢 Disponible</span>
           <div class="banner-icon">🤖</div>
+        </div>
+        <div class="card-body">
+          <span class="card-category">Inteligencia Artificial & Visión Artificial</span>
+          <h4 class="card-title">Laboratorio Familiar: Tu Primera IA</h4>
+          <p class="card-description">Laboratorio interactivo autónomo en familia. Descubre cómo piensa una máquina, entrena tu primer modelo de visión artificial con Teachable Machine, audita sesgos algorítmicos y comparte tu proyecto en la comunidad.</p>
+          <div class="card-meta">
+            <span class="meta-item">⏱ ~75 min</span>
+            <span class="meta-item">👥 Familias & Jóvenes</span>
+            <span class="meta-item">🎯 Teachable Machine + Padlet</span>
+          </div>
+          <a href="labia.html" class="btn-action btn-primary">
+            Comenzar Laboratorio Interactivo ➔
+          </a>
+        </div>
+      </article>
+
+      <!-- 2ª TARJETA: RETO FAMILIAR GUÍA IA (PRÓXIMAMENTE) -->
+      <article class="course-card" data-category="ia ciudadania inclusión">
+        <div class="card-banner" style="background: linear-gradient(135deg, #7DB4DC, #4A8BB9);">
+          <span class="badge-status badge-coming">⏳ Próximamente</span>
+          <div class="banner-icon">📑</div>
         </div>
         <div class="card-body">
           <span class="card-category">Inteligencia Artificial & UNESCO</span>
           <h4 class="card-title">Reto Familiar: Alfabetización Mediática e IA</h4>
           <p class="card-description">Itinerario interactivo de 5 retos para realizar en casa. Explora la caza de algoritmos domésticos, detección de contenidos sintéticos, test de sesgos y la firma del Manifiesto Tecnológico Familiar.</p>
           <div class="card-meta">
-            <span class="meta-item">⏱️ ~45 min</span>
-            <span class="meta-item">👨‍👩‍👧‍👦 Familias & Ninjas</span>
+            <span class="meta-item">⏱ ~45 min</span>
+            <span class="meta-item">👥 Familias & Ninjas</span>
             <span class="meta-item">🏆 5 Insignias</span>
           </div>
-          <a href="guiaia.html" class="btn-action btn-primary">
-            Comenzar Reto Interactivo ➔
-          </a>
+          <button class="btn-action btn-disabled" disabled>Próximamente</button>
         </div>
       </article>
 
@@ -515,7 +478,7 @@
           <h4 class="card-title">Del Bit al Átomo: Impresión 3D Inclusiva</h4>
           <p class="card-description">Diseño y modelado 3D táctil para la creación de soluciones de accesibilidad y podotáctiles en colaboración con CoderDojo València.</p>
           <div class="card-meta">
-            <span class="meta-item">⏱️ 4 Sesiones</span>
+            <span class="meta-item">⏱ 4 Sesiones</span>
             <span class="meta-item">🎯 Nivel Iniciación</span>
           </div>
           <button class="btn-action btn-disabled" disabled>Próxima edición</button>
@@ -526,14 +489,14 @@
       <article class="course-card" data-category="inclusión ciudadania">
         <div class="card-banner" style="background: linear-gradient(135deg, #5B9BD5, #2C5282);">
           <span class="badge-status badge-coming">⏳ En Desarrollo</span>
-          <div class="banner-icon">🏛️</div>
+          <div class="banner-icon">🏛</div>
         </div>
         <div class="card-body">
           <span class="card-category">Patrimonio & WebAR</span>
           <h4 class="card-title">València, Fil d'Històries</h4>
           <p class="card-description">Exploración del patrimonio urbano mediante realidad aumentada inclusiva, narración con IA ética y síntesis de voz accesible.</p>
           <div class="card-meta">
-            <span class="meta-item">⏱️ Curso 30h</span>
+            <span class="meta-item">⏱ Curso 30h</span>
             <span class="meta-item">📍 Valencia</span>
           </div>
           <button class="btn-action btn-disabled" disabled>Más información</button>
@@ -544,15 +507,15 @@
       <article class="course-card" data-category="ciudadania">
         <div class="card-banner" style="background: linear-gradient(135deg, #34D399, #059669);">
           <span class="badge-status badge-coming">⏳ Próximamente</span>
-          <div class="banner-icon">🛡️</div>
+          <div class="banner-icon">🛡</div>
         </div>
         <div class="card-body">
           <span class="card-category">Ciudadanía Digital</span>
           <h4 class="card-title">Ciberseguridad y Convivencia #BeCool</h4>
           <p class="card-description">Taller práctico sobre privacidad, prevención del acoso digital y protección de la propia huella en redes sociales.</p>
           <div class="card-meta">
-            <span class="meta-item">⏱️ ~30 min</span>
-            <span class="meta-item">🛡️ Entorno Seguro</span>
+            <span class="meta-item">⏱ ~30 min</span>
+            <span class="meta-item">🛡 Entorno Seguro</span>
           </div>
           <button class="btn-action btn-disabled" disabled>Próxima edición</button>
         </div>
@@ -569,7 +532,7 @@
           <h4 class="card-title">Pasarela Senior: Mentores Alumni</h4>
           <p class="card-description">Capacitación y desarrollo de proyectos Pro para jóvenes mayores de 17 años que pasan a formar a los nuevos ninjas.</p>
           <div class="card-meta">
-            <span class="meta-item">⏱️ Continuo</span>
+            <span class="meta-item">⏱ Continuo</span>
             <span class="meta-item">🤝 Banco de Tiempo</span>
           </div>
           <button class="btn-action btn-disabled" disabled>Convocatoria Alumni</button>
@@ -600,7 +563,6 @@
     function filterCategory(category, element) {
       document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
       element.classList.add('active');
-
       const cards = document.querySelectorAll('.course-card');
       cards.forEach(card => {
         const cats = card.getAttribute('data-category');
@@ -615,12 +577,10 @@
     document.getElementById('searchInput').addEventListener('keyup', function(e) {
       const term = e.target.value.toLowerCase();
       const cards = document.querySelectorAll('.course-card');
-
       cards.forEach(card => {
         const title = card.querySelector('.card-title').textContent.toLowerCase();
         const desc = card.querySelector('.card-description').textContent.toLowerCase();
         const cat = card.querySelector('.card-category').textContent.toLowerCase();
-
         if (title.includes(term) || desc.includes(term) || cat.includes(term)) {
           card.style.display = 'flex';
         } else {
