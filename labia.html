@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio Familiar IA — ByLinedu</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-light: #e0f2fe;
+      --secondary: #0d9488;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      
+      --warning-bg: #fffbe6;
+      --warning-border: #fcd34d;
+      --warning-text: #78350f;
+      --active-creator-bg: #ecfdf5;
+      --active-creator-border: #6ee7b7;
+      --active-creator-text: #065f46;
+      --passive-consumer-bg: #fef2f2;
+      --passive-consumer-border: #fca5a5;
+      --passive-consumer-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; padding-bottom: 60px; }
+    
+    /* CABECERA CORPORATIVA Y BADGE PÍLDORA */
+    .brand-header { 
+      background-color: #ffffff; 
+      border-bottom: 3.5px solid var(--primary); 
+      padding: 16px 24px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: flex-start; 
+      gap: 20px; 
+      box-shadow: var(--shadow-sm); 
+    }
+    .brand-header img.logo { height: 44px; width: auto; display: block; }
+    .header-pill { 
+      background-color: #ffc478; 
+      color: #1e293b; 
+      font-weight: 800; 
+      font-size: 1.05rem; 
+      letter-spacing: 0.5px; 
+      padding: 8px 24px; 
+      border-radius: 9999px; 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      text-transform: uppercase; 
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06); 
+    }
+
+    /* HERO SECTION & REGLA DE ORO */
+    .hero-section { background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%); border-bottom: 1px solid var(--border-color); padding: 48px 24px; text-align: center; }
+    .hero-container { max-width: 900px; margin: 0 auto; }
+    .badge-ods { display: inline-flex; align-items: center; gap: 6px; background-color: #dbeafe; color: #1e40af; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; border: 1px solid #bfdbfe; }
+    .hero-section h1 { font-size: 2.25rem; color: var(--primary-dark); margin-bottom: 12px; font-weight: 800; }
+    .hero-section p.subtitle { font-size: 1.15rem; color: var(--text-muted); max-width: 750px; margin: 0 auto 28px; }
+
+    .golden-rule-card { background-color: var(--warning-bg); border: 2px solid var(--warning-border); border-radius: var(--radius-md); padding: 20px 24px; text-align: left; color: var(--warning-text); box-shadow: 0 4px 6px -1px rgba(217, 119, 6, 0.1); max-width: 800px; margin: 0 auto; }
+    .golden-rule-card h3 { font-size: 1.1rem; margin-bottom: 6px; color: #92400e; display: flex; align-items: center; gap: 8px; }
+
+    /* CONTENEDOR PRINCIPAL */
+    .main-container { max-width: 900px; margin: 40px auto 0; padding: 0 20px; }
+    .module-card { background-color: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 32px; margin-bottom: 32px; box-shadow: var(--shadow-sm); }
+    .module-card h2 { color: var(--primary-dark); font-size: 1.5rem; margin-bottom: 16px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; }
+    .module-card h3 { color: var(--primary-dark); font-size: 1.2rem; margin: 20px 0 10px; }
+
+    /* TARJETAS COMPARATIVAS */
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    @media (max-width: 640px) { .comparison-grid { grid-template-columns: 1fr; } .brand-header { flex-direction: column; align-items: flex-start; gap: 10px; } }
+    .card-profile { padding: 20px; border-radius: var(--radius-md); border-width: 1.5px; border-style: solid; }
+    .card-profile.passive { background-color: var(--passive-consumer-bg); border-color: var(--passive-consumer-border); color: var(--passive-consumer-text); }
+    .card-profile.active { background-color: var(--active-creator-bg); border-color: var(--active-creator-border); color: var(--active-creator-text); }
+    .card-profile h4 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
+
+    .mission-box { background-color: #f0f9ff; border-left: 4px solid var(--primary); padding: 20px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-top: 24px; }
+    .mission-box h3 { margin-top: 0; color: var(--primary-dark); }
+
+    /* STEPPER */
+    .stepper { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+    .step-item { display: flex; gap: 16px; align-items: flex-start; }
+    .step-number { background-color: var(--primary); color: #ffffff; font-weight: 800; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+    .step-content { flex-grow: 1; background: #f8fafc; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+    .step-content h4 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.1rem; }
+    .step-content ul { padding-left: 20px; margin-top: 8px; }
+    .step-content li { margin-bottom: 6px; }
+
+    /* INFOGRAFÍAS Y FIGURAS */
+    .infographic-container { margin: 24px 0; text-align: center; background: #f1f5f9; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+    .infographic-container img { max-width: 100%; height: auto; border-radius: var(--radius-sm); display: block; margin: 0 auto; box-shadow: var(--shadow-sm); }
+    .infographic-container figcaption { margin-top: 12px; font-size: 0.95rem; font-weight: 700; color: var(--primary-dark); background: var(--primary-light); padding: 8px 16px; border-radius: var(--radius-sm); display: inline-block; }
+
+    /* QUIZ / SESGOS */
+    .interactive-quiz { background-color: #fff7ed; border: 1px solid #ffedd5; border-radius: var(--radius-md); padding: 16px; margin-top: 16px; color: #9a3412; }
+    .interactive-quiz details { margin-top: 10px; cursor: pointer; }
+    .interactive-quiz summary { font-weight: 700; color: #c2410c; }
+    .interactive-quiz details p { margin-top: 8px; background: #ffffff; padding: 12px; border-radius: var(--radius-sm); border: 1px solid #fed7aa; color: var(--text-main); }
+
+    /* TARJETAS TECH STACK */
+    .tech-stack-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+    .tech-card { background: #f8fafc; border: 1px solid var(--border-color); border-top: 3px solid var(--primary); padding: 18px; border-radius: var(--radius-md); }
+    .tech-card h4 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.05rem; }
+
+    /* FORO PADLET */
+    .padlet-embed-box { border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; width: 100%; height: 600px; margin-top: 16px; box-shadow: var(--shadow-md); }
+    .padlet-embed-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* CALL TO ACTION */
+    .call-to-action-card { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #ffffff; border-radius: var(--radius-lg); padding: 40px 32px; text-align: center; margin-bottom: 40px; box-shadow: var(--shadow-md); }
+    .call-to-action-card h2 { color: #ffffff; font-size: 1.75rem; margin-bottom: 12px; font-weight: 800; }
+    .call-to-action-card p { font-size: 1.1rem; max-width: 750px; margin: 0 auto 24px; color: #e0f2fe; line-height: 1.7; }
+    .btn-primary { display: inline-block; background-color: #0284c7; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 1.1rem; padding: 14px 32px; border-radius: 9999px; transition: all 0.2s ease; border: 2px solid #38bdf8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4); }
+    .btn-primary:hover { background-color: #0369a1; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.5); }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 24px 20px; color: var(--text-muted); font-size: 0.95rem; border-top: 1px solid var(--border-color); background: #ffffff; }
+    footer p { max-width: 800px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA CORPORATIVA CON LOGO Y BADGE -->
+  <header class="brand-header">
+    <div class="logo-container">
+      <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/logo.svg" alt="ByLinedu Logo" class="logo" onerror="this.src='logo.svg'">
+    </div>
+    <div class="header-pill">PÍLDORA FORMATIVA: IA EN FAMILIA</div>
+  </header>
+
+  <!-- HERO SECTION CON REGLA DE ORO -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="badge-ods">🌍 Reto ODS 9: Industria, Innovación e Infraestructura</div>
+      <h1>¿Inteligencia Artificial en Casa?</h1>
+      <p class="subtitle">Descubre cómo piensa una máquina y entrena tu primer modelo de visión artificial sin tocar una sola línea de código.</p>
+      
+      <div class="golden-rule-card">
+        <h3>🚨 La Regla de Oro del Acompañamiento</h3>
+        <p><strong>¡Manos fuera del teclado y del prompt!</strong> Si este laboratorio lo realiza un/a menor acompañado/a en familia, los adultos guían únicamente con preguntas y curiosidad; los jóvenes prueban, se equivocan, solucionan y deciden.<br><span style="font-size: 0.9rem; opacity: 0.95;"><em>(Si estás realizando este laboratorio como adulto de forma autónoma, ¡simplemente disfruta experimentando y explorando a tu propio ritmo!)</em></span></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-container">
+
+    <!-- SECCIÓN 1: EL DESAFÍO -->
+    <section class="module-card">
+      <h2>1. El Desafío: De Consumidores a Creadores</h2>
+      <p>La Inteligencia Artificial no es magia, sino estructuras de datos y código que buscan patrones para tomar decisiones.</p>
+      
+      <div class="comparison-grid">
+        <div class="card-profile passive">
+          <h4>🔴 El Consumidor Pasivo</h4>
+          <p>Utiliza herramientas y algoritmos sin comprender el impacto, los sesgos ni los datos que entrega a la plataforma.</p>
+        </div>
+        <div class="card-profile active">
+          <h4>🟢 El Creador Activo (#BeCool)</h4>
+          <p>Comprende cómo se entrenan los modelos, audita los sesgos y diseña aplicaciones tecnológicas para resolver problemas reales en su comunidad.</p>
+        </div>
+      </div>
+
+      <div class="mission-box">
+        <h3>🎯 Misión Familiar en el Hogar</h3>
+        <p>Los centros de recolección de residuos necesitan automatizar la separación de materiales. Vuestra misión es entrenar a una IA para clasificar <strong>Plástico</strong> y <strong>Papel</strong>.</p>
+      </div>
+
+      <!-- IMAGEN 0: DE CONSUMIDORES PASIVOS A CREADORES ACTIVOS -->
+      <figure class="infographic-container">
+        <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/pildora1_0.png" alt="De Consumidores Pasivos a Creadores Digitales Activos (#BeCool)" onerror="this.src='pildora1_0.png'">
+        <figcaption>🎨 De Consumidores Pasivos a Creadores Digitales Activos (#BeCool)</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 2: LABORATORIO TEACHABLE MACHINE -->
+    <section class="module-card">
+      <h2>2. Laboratorio Práctico: Teachable Machine</h2>
+      
+      <!-- IMAGEN 1: DIAGRAMA CONCEPTUAL -->
+      <figure class="infographic-container">
+        <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/pildora1_1.png" alt="Cómo Piensa una Máquina: Recogida de Datos, Entrenamiento y Evaluación Crítica" onerror="this.src='pildora1_1.png'">
+        <figcaption>💡 Mapa Conceptual: Las 3 Etapas del Aprendizaje Automático en la IA</figcaption>
+      </figure>
+
+      <p>Abrid una nueva pestaña en el navegador e ingresad en la herramienta gratuita de Google: <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">teachablemachine.withgoogle.com</a>. Elegid <strong>Image Project &rarr; Standard image model</strong>.</p>
+      
+      <div class="stepper">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Recogida de Datos (Captura de Muestras)</h4>
+            <ul>
+              <li>Renombrad la <strong>Class 1</strong> como <code>Plástico</code> y la <strong>Class 2</strong> como <code>Papel</code>.</li>
+              <li>Buscad un objeto de plástico (botella, lapicero) y uno de papel (cartón, folio arrugado).</li>
+              <li>Mantened presionado <strong>Record</strong> frente a la cámara capturando al menos 100 imágenes por clase variando ángulos y distancias.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Entrenamiento del Modelo (Reconocimiento de Patrones)</h4>
+            <p>Pulsad en <strong>Train Model</strong>. <em>¡Atención! No cerréis ni cambiéis de pestaña mientras se entrena: el modelo se procesa de forma segura localmente en vuestro equipo.</em></p>
+            
+            <!-- IMAGEN 4: INTERFAZ DE ENTRENAMIENTO -->
+            <figure class="infographic-container" style="margin-top: 16px;">
+              <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/pildora1_4.png" alt="Fase 1 y 2: Captura de Muestras y Entrenamiento del Modelo" onerror="this.src='pildora1_4.png'">
+              <figcaption>🖥️ Paso 2: Interfaz de Entrenamiento y Reconocimiento de Patrones en Teachable Machine</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Evaluación y Detección de Sesgos (Debugging)</h4>
+            <p>Probad mostrar objetos frente a la cámara en el panel de <strong>Preview</strong> y comprobad el porcentaje de confianza del modelo.</p>
+            
+            <!-- IMAGEN 2: EVALUACIÓN Y DETECCIÓN DE SESGOS -->
+            <figure class="infographic-container" style="margin-top: 16px;">
+              <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/pildora1_2.png" alt="Auditoría de Sesgos: Corregir la clasificación errónea de la Mano Vacía" onerror="this.src='pildora1_2.png'">
+              <figcaption>🕵️‍♂️ Auditoría de Sesgos: Corregir la clasificación errónea de la Mano Vacía</figcaption>
+            </figure>
+
+            <div class="interactive-quiz">
+              <p><strong>🕵️‍♂️ El Experimento del Error:</strong> ¿Qué ocurre si mostráis la mano vacía sin ningún objeto?</p>
+              <details>
+                <summary>💡 Ver explicación sobre el Sesgo de Datos (Data Bias)</summary>
+                <p>Si la máquina clasifica la mano vacía como plástico, ¡habéis descubierto un <strong>sesgo</strong>! Esto sucede porque en todas las fotos de plástico aparecía vuestra mano sujetándolo. Para corregirlo, cread una 3ª clase llamada <code>Mano / Fondo</code> y entrenad de nuevo.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: EXPORTAR MODELO Y CONEXIÓN BYLINEDU -->
+    <section class="module-card">
+      <h2>3. ¿Y ahora qué? Exporta tu Modelo y Conéctalo con el Mundo Real</h2>
+      <p>¡Enhorabuena! Ya has entrenado y auditado tu primera Inteligencia Artificial.</p>
+      
+      <div style="margin-top: 16px;">
+        <h3>1. ¿Cómo guardar tu modelo?</h3>
+        <p>En Teachable Machine, haz clic en el botón superior <strong>Export Model</strong> y selecciona <strong>Upload (shareable link)</strong>. Obtendrás un enlace web único que representa la "mente" que habéis entrenado.</p>
+
+        <h3 style="margin-top: 24px;">2. ¿Qué puedes hacer en ByLinedu?</h3>
+        <p>Formando parte de <strong>ByLinedu</strong>, en nuestras formaciones y talleres enseñamos a conectar ese enlace con entornos de programación y proyectos del mundo real:</p>
+        
+        <div class="tech-stack-cards">
+          <div class="tech-card">
+            <h4>Programación Visual (Scratch / Cognimates)</h4>
+            <p>Hacer que personajes animados interactivos reaccionen al detectar objetos frente a la cámara.</p>
+          </div>
+          <div class="tech-card">
+            <h4>Robótica y Hardware Libre (Arduino, Micro:bit)</h4>
+            <p>Conectar sensores, servomotores y motores para construir clasificadores físicos automatizados.</p>
+          </div>
+          <div class="tech-card">
+            <h4>Programación con Python y Prototipado 3D</h4>
+            <p>Crear aplicaciones avanzadas y diseñar piezas físicas personalizadas para vuestras invenciones.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGEN 3: DE LA LÓGICA AL CÓDIGO -->
+      <figure class="infographic-container" style="margin-top: 24px;">
+        <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/pildora1_3.png" alt="El Camino del Creador: De Bloques Visuales a Python, Arduino, Micro:bit y Robótica Física" onerror="this.src='pildora1_3.png'">
+        <figcaption>🚀 El Camino del Creador: De Bloques Visuales a Python, Arduino, Micro:bit y Robótica Física</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 4: COMUNIDAD Y PADLET -->
+    <section class="module-card">
+      <h2>4. Muestra tu Proyecto en la Comunidad</h2>
+      <p>Exportad vuestro modelo en Teachable Machine (botón <em>Export Model &rarr; Upload my model</em>), copiad el enlace público generado y compartidlo en vuestro muro de familias creadoras.</p>
+      
+      <div class="forum-container" style="margin-top: 16px;">
+        <h3>💬 Muro #BeCool: Creadores de IA en Familia</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Pegad vuestro enlace y compartid vuestros hallazgos directamente en el tablón inferior:</p>
+        
+        <div class="padlet-embed-box">
+          <iframe src="https://padlet.com/inedu/iaenfamilia" title="Muro de Creadores IA ByLinedu"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: CALL TO ACTION -->
+    <section class="call-to-action-card">
+      <h2>🚀 Continúa el Viaje Tecnológico en el Club</h2>
+      <p>Este laboratorio autónomo es solo el primer paso. En las formaciones y talleres de ByLinedu acompañamos a jóvenes y familias a iniciarse en la programación, la robótica y el pensamiento crítico, participando en retos tecnológicos propios y proyectos comunitarios externos con impacto social.</p>
+      <a href="https://bylinedu.org" target="_blank" rel="noopener" class="btn-primary">Conoce las Formaciones y Actividades del Club</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CON AUTORÍA EXACTA -->
+  <footer>
+    <p>&copy; ByLinedu — Formación e Inclusión Digital (#BeCool). Contenidos creados por Bernat y Loli para ByLinedu bajo licencia abierta para familias y educadores.</p>
+  </footer>
+
+</body>
+</html>
