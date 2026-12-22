@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto Familiar: Alfabetización Mediática e IA — ByLinedu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <header class="brand-header">
+    <div class="logo-container">
+      <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/logo.svg" alt="ByLinedu Logo" class="logo" onerror="this.src='logo.svg'">
+    </div>
+    <div class="header-pill">PÍLDORA FORMATIVA: ALFABETIZACIÓN MEDIÁTICA E IA</div>
+  </header>
+  <style>
+    :root { --primary: #0284c7; --primary-dark: #0369a1; --primary-light: #e0f2fe; --accent: #f59e0b; --accent-light: #fef3c7; --success: #10b981; --success-light: #d1fae5; --danger: #ef4444; --danger-light: #fee2e2; --bg-body: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569; --border-color: #e2e8f0; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --shadow-sm: 0 1px 3px rgba(0,0,0,0.05); --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Roboto", system-ui, sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; padding-bottom: 60px; }
+    .brand-header { background-color: #ffffff; border-bottom: 3.5px solid var(--primary); padding: 14px 24px; display: flex; align-items: center; gap: 20px; box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; }
+    .brand-header img.logo { height: 44px; width: auto; display: block; }
+    .header-pill { background-color: #ffc478; color: #1e293b; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; padding: 6px 18px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; text-transform: uppercase; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+    .hero-section { background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%); border-bottom: 1px solid var(--border-color); padding: 40px 20px; text-align: center; }
+    .hero-container { max-width: 900px; margin: 0 auto; }
+    .badge-ods { display: inline-flex; align-items: center; gap: 6px; background-color: #dbeafe; color: #1e40af; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px; border: 1px solid #bfdbfe; }
+    .hero-section h1 { font-family: "Orbitron", sans-serif; font-size: 2.1rem; color: #0c4a6e; margin-bottom: 10px; font-weight: 800; }
+    .hero-section p.subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 780px; margin: 0 auto 24px; }
+    .golden-rule-card { background-color: #fffbee; border: 2px solid #fcd34d; border-radius: var(--radius-md); padding: 18px 22px; text-align: left; color: #78350f; box-shadow: var(--shadow-sm); max-width: 820px; margin: 0 auto; }
+    .golden-rule-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #92400e; }
+    .main-container { max-width: 920px; margin: 30px auto 0; padding: 0 16px; }
+    .module-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 30px; box-shadow: var(--shadow-sm); }
+    .module-card h2 { font-family: "Orbitron", sans-serif; font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 16px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; }
+    .module-card h3 { font-size: 1.15rem; color: var(--text-main); margin: 20px 0 10px; }
+    .dashboard-card { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid var(--primary); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 30px; box-shadow: var(--shadow-md); }
+    .dashboard-title { font-family: "Orbitron", sans-serif; font-size: 1.25rem; color: var(--primary-dark); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .metric-box { background: #ffffff; border-radius: var(--radius-md); padding: 14px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+    .metric-val { font-family: "Orbitron", sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+    .metric-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .badge-card { background: #ffffff; border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 12px; text-align: center; transition: all 0.3s ease; opacity: 0.6; }
+    .badge-card.unlocked { border: 2px solid var(--success); background: var(--success-light); opacity: 1; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .badge-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .badge-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+    .badge-status-text { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; margin-top: 4px; color: var(--text-muted); }
+    .badge-card.unlocked .badge-status-text { color: #065f46; }
+    .skills-list { margin-top: 16px; }
+    .skill-item { margin-bottom: 10px; }
+    .skill-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .progress-bar-bg { background: #e2e8f0; height: 10px; border-radius: 5px; overflow: hidden; }
+    .progress-bar-fill { background: var(--primary); height: 100%; width: 0%; transition: width 0.4s ease; }
+    .ejes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+    .eje-card { background: #ffffff; border: 1px solid var(--border-color); border-top: 4px solid var(--primary); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); }
+    .eje-card h4 { font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .infographic-container { margin: 20px 0; text-align: center; background: #f1f5f9; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; }
+    .infographic-container img { max-width: 100%; height: auto; border-radius: var(--radius-sm); display: block; margin: 0 auto; }
+    .infographic-container figcaption { margin-top: 10px; font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-light); padding: 6px 14px; border-radius: var(--radius-sm); display: inline-block; }
+    .interactive-block { background: #fafafa; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; margin: 18px 0; }
+    .scenario-card { background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 12px; }
+    .scenario-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: #1e293b; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-option { background: #ffffff; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .btn-option:hover { background: #f1f5f9; border-color: var(--primary); }
+    .btn-option.selected-correct { background: var(--success-light) !important; border-color: var(--success) !important; color: #065f46 !important; }
+    .btn-option.selected-wrong { background: var(--danger-light) !important; border-color: var(--danger) !important; color: #991b1b !important; }
+    .quiz-question { background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; }
+    .quiz-question p.q-text { font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--border-color); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; }
+    .quiz-opt-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+    .quiz-opt-btn.correct { background: var(--success-light) !important; border-color: var(--success) !important; color: #065f46 !important; font-weight: 700; }
+    .quiz-opt-btn.wrong { background: var(--danger-light) !important; border-color: var(--danger) !important; color: #991b1b !important; }
+    .feedback-box { margin-top: 8px; font-size: 0.85rem; font-weight: 600; padding: 8px 12px; border-radius: var(--radius-sm); display: none; }
+    .feedback-box.correct-fb { display: block; background: var(--success-light); color: #065f46; }
+    .feedback-box.wrong-fb { display: block; background: var(--danger-light); color: #991b1b; }
+    .debate-box { background: #fdf4ff; border-left: 4px solid #c084fc; border-radius: var(--radius-sm); padding: 14px 18px; margin: 16px 0; }
+    .debate-box h5 { color: #7e22ce; font-size: 0.95rem; margin-bottom: 6px; }
+    .manifesto-builder { background: #ffffff; border: 2px solid var(--primary); border-radius: var(--radius-lg); padding: 24px; margin-top: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.95rem; outline: none; }
+    .checkbox-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+    .checkbox-item { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+    .checkbox-item input[type="checkbox"] { margin-top: 3px; transform: scale(1.2); }
+    .btn-action-main { background: var(--primary); color: #ffffff; border: none; padding: 12px 24px; border-radius: var(--radius-md); font-weight: 700; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s ease; }
+    .btn-action-main:hover { background: var(--primary-dark); }
+    .manifesto-card-output { background: #fffbeb; border: 2px solid #f59e0b; border-radius: var(--radius-md); padding: 20px; margin-top: 20px; display: none; }
+    .padlet-embed-box { border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; width: 100%; height: 580px; margin-top: 16px; box-shadow: var(--shadow-sm); }
+    .padlet-embed-box iframe { width: 100%; height: 100%; border: none; }
+    .call-to-action-card { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #ffffff; border-radius: var(--radius-lg); padding: 36px 24px; text-align: center; margin: 40px 0; box-shadow: var(--shadow-md); }
+    .call-to-action-card h2 { font-family: "Orbitron", sans-serif; font-size: 1.6rem; margin-bottom: 12px; }
+    .call-to-action-card p { font-size: 1.05rem; max-width: 700px; margin: 0 auto 24px; opacity: 0.95; }
+    .btn-cta-primary { background-color: #ffc478; color: #1e293b; font-weight: 800; font-size: 1.05rem; padding: 12px 28px; border-radius: 9999px; text-decoration: none; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: transform 0.2s ease; }
+    .btn-cta-primary:hover { transform: translateY(-2px); }
+    footer { text-align: center; padding: 24px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--border-color); margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="badge-ods">🌍 UNESCO & ODS 4, 16: Educación de Calidad e Innovación Ética</div>
+      <h1>Reto Familiar: Alfabetización Mediática e IA</h1>
+      <p class="subtitle">Experiencia autónoma interactiva para explorar en casa cómo funcionan los algoritmos, detectar contenidos sintéticos y firmar vuestro pacto digital en familia.</p>
+      <div class="golden-rule-card">
+        <h3>🚨 La Regla de Oro del Acompañamiento</h3>
+        <p><strong>¡Manos fuera del teclado y del prompt!</strong> Si el reto lo realiza un/a menor en familia, las personas adultas acompañan únicamente guiando con preguntas y curiosidad; niñas, niños y jóvenes pulsan, prueban, se equivocan y deciden.<br><em>(Si realizas esta experiencia como adulto de forma autónoma, ¡explora y pon a prueba tu pensamiento crítico a tu propio ritmo!)</em></p>
+      </div>
+    </div>
+  </section>
+  <main class="main-container">
+    <section class="dashboard-card">
+      <div class="dashboard-title">
+        <span>🏆 Pasaporte de Progreso e Insignias Familiares</span>
+        <button onclick="resetProgress()" style="background:transparent; border:1px solid var(--primary); color:var(--primary-dark); padding:4px 10px; border-radius:12px; font-size:0.75rem; cursor:pointer; font-weight:700;">Reiniciar Progreso</button>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box"><div class="metric-val" id="valRetos">0 / 5</div><div class="metric-label">Retos Completados</div></div>
+        <div class="metric-box"><div class="metric-val" id="valAciertos">0 / 15</div><div class="metric-label">Aciertos Totales</div></div>
+        <div class="metric-box"><div class="metric-val" id="valInsignias">0 / 5</div><div class="metric-label">Insignias Desbloqueadas</div></div>
+      </div>
+      <div class="badges-grid">
+        <div class="badge-card" id="badge1"><div class="badge-icon">🕵️‍♂️</div><div class="badge-title">Rastreador/a</div><div class="badge-status-text" id="statusBadge1">Bloqueada</div></div>
+        <div class="badge-card" id="badge2"><div class="badge-icon">🔍</div><div class="badge-title">Verificador/a</div><div class="badge-status-text" id="statusBadge2">Bloqueada</div></div>
+        <div class="badge-card" id="badge3"><div class="badge-icon">🛡️</div><div class="badge-title">Guardián/a</div><div class="badge-status-text" id="statusBadge3">Bloqueada</div></div>
+        <div class="badge-card" id="badge4"><div class="badge-icon">⚖️</div><div class="badge-title">Auditor/a</div><div class="badge-status-text" id="statusBadge4">Bloqueada</div></div>
+        <div class="badge-card" id="badge5"><div class="badge-icon">🚀</div><div class="badge-title">Familia Creadora</div><div class="badge-status-text" id="statusBadge5">Bloqueada</div></div>
+      </div>
+      <div class="skills-list">
+        <div class="skill-item">
+          <div class="skill-header"><span>Mapa de Competencias Digitales del Hogar</span><span id="pctTotal">0%</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="barFill" style="width: 0%;"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="module-card">
+      <h2>1. El Desafío: De la Magia a la Mecánica</h2>
+      <p>La Inteligencia Artificial no es mágica ni piensa por sí misma: procesa enormes volúmenes de datos mediante cálculos estadísticos y patrones matemáticos. Para ser creadores conscientes en casa, la UNESCO y ByLinedu proponen 3 ejes fundamentales:</p>
+      <div class="ejes-grid">
+        <div class="eje-card"><h4>1. Aprender SOBRE la IA</h4><p>Comprender cómo se entrenan los modelos con datos y reconocer la mecánica detrás de los algoritmos cotidianos.</p></div>
+        <div class="eje-card"><h4>2. Aprender CON la IA</h4><p>Usarla como copiloto de estructura y creatividad sin ceder jamás el criterio ni la autoría humana.</p></div>
+        <div class="eje-card"><h4>3. Aprender PARA la IA</h4><p>Fomentar la privacidad, el pensamiento crítico, la accesibilidad universal y la convivencia ética #BeCool.</p></div>
+      </div>
+      <figure class="infographic-container">
+        <img src="https://bylinedu.github.io/formaciones/pildora2_0.jpeg" alt="Mapa Conceptual: Los 3 Ejes de la Alfabetización Mediática e IA" onerror="this.src='pildora2_0.jpeg'">
+        <figcaption>💡 Mapa Conceptual: Los 3 Ejes de Alfabetización Mediática e Inteligencia Artificial</figcaption>
+      </figure>
+    </section>
+    <section class="module-card" id="reto-1">
+      <h2>Reto 1: Caza de Algoritmos Domésticos</h2>
+      <p>Cada día convivimos con sistemas que deciden qué vídeo aparece después o qué notificación salta en la pantalla. Reconocer cómo optimizan nuestra atención es el primer paso para recuperar el control del tiempo en casa.</p>
+      <figure class="infographic-container">
+        <img src="https://bylinedu.github.io/formaciones/pildora2_1.jpeg" alt="Reto 1: Algoritmos Domésticos y Bienestar Digital" onerror="this.src='pildora2_1.jpeg'">
+        <figcaption>📱 Reto 1: Identificar Bucles de Retención y Recuperar el Tiempo Familiar</figcaption>
+      </figure>
+      <div class="interactive-block">
+        <h3>🕵️‍♂️ Clasificador en el Salón: Analizad estas Escenas</h3>
+        <p>Elegid en familia cómo catalogar cada situación antes de responder el test:</p>
+        <div class="scenario-card">
+          <div class="scenario-title">Escena A · Plataforma de vídeos</div>
+          <p>Termina un capítulo y en 5 segundos empieza otro automáticamente sin que nadie toque nada.</p>
+          <div class="btn-group">
+            <button class="btn-option" onclick="voteScenario(this, 'wrong')">🟢 Me ayuda</button>
+            <button class="btn-option" onclick="voteScenario(this, 'correct')">🟡 Me hace dudar</button>
+            <button class="btn-option" onclick="voteScenario(this, 'correct')">🔴 Lo compruebo</button>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <div class="scenario-title">Escena B · Altavoz Inteligente</div>
+          <p>Al pedir música de estudio por voz, el altavoz recuerda qué escuchasteis ayer y propone una lista similar.</p>
+          <div class="btn-group">
+            <button class="btn-option" onclick="voteScenario(this, 'correct')">🟢 Me ayuda</button>
+            <button class="btn-option" onclick="voteScenario(this, 'correct')">🟡 Me hace dudar</button>
+            <button class="btn-option" onclick="voteScenario(this, 'wrong')">🔴 Lo compruebo</button>
+          </div>
+        </div>
+      </div>
+      <h3>📝 Cuestionario autocorregible · Reto 1</h3>
+      <div class="quiz-question" id="q1_1">
+        <p class="q-text">1. ¿Qué datos utilizan los sistemas cotidianos para personalizar recomendaciones y anuncios?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 1, true, this)">A) Tus búsquedas, el tiempo que miras cada vídeo, los clics y el historial de uso.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 1, false, this)">B) Únicamente el modelo o color de la funda de tu teléfono.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 1, false, this)">C) Ningún dato de navegación; las recomendaciones son puramente al azar.</button>
+        </div>
+        <div class="feedback-box" id="fb1_1"></div>
+      </div>
+      <div class="quiz-question" id="q1_2">
+        <p class="q-text">2. ¿Por qué las plataformas activan por defecto la reproducción automática de vídeos?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 2, false, this)">A) Para ahorrar batería en el ordenador o teléfono.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 2, true, this)">B) Para mantener la atención enganchada el mayor tiempo posible acumulando minutos de reproducción.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 2, false, this)">C) Porque Internet se apaga si la pantalla se queda quieta.</button>
+        </div>
+        <div class="feedback-box" id="fb1_2"></div>
+      </div>
+      <div class="quiz-question" id="q1_3">
+        <p class="q-text">3. ¿Qué podemos hacer en casa si notamos que el algoritmo nos muestra siempre el mismo tipo de contenido?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 3, false, this)">A) Comprar un ordenador nuevo para engañar a la aplicación.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 3, true, this)">B) Desactivar el autoplay, buscar temas distintos intencionadamente y hacer pausas sin pantallas.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(1, 3, false, this)">C) Dejar la pantalla encendida toda la noche.</button>
+        </div>
+        <div class="feedback-box" id="fb1_3"></div>
+      </div>
+      <div class="debate-box">
+        <h5>💬 #BeCool · Debate sin pantalla</h5>
+        <p>Apagad las pantallas 10 minutos y conversad: <em>¿Qué aplicación de casa nos hace perder más la noción del tiempo? Si desactivamos el autoplay una tarde, ¿qué elegiríamos hacer o jugar por iniciativa propia?</em></p>
+      </div>
+    </section>
+    <section class="module-card" id="reto-2">
+      <h2>Reto 2: Detectores de Contenidos Sintéticos</h2>
+      <p>Los <em>deepfakes</em>, las voces clonadas y las alucinaciones de los modelos de IA producen mensajes hiperrealistas. El objetivo es pasar de espectadores engañados a verificadores responsables.</p>
+      <figure class="infographic-container">
+        <img src="https://bylinedu.github.io/formaciones/pildora2_2.jpeg" alt="Reto 2: Verificación y Deepfakes" onerror="this.src='pildora2_2.jpeg'">
+        <figcaption>🔍 Reto 2: La Regla del "Pregunta a 3" para Verificar lo Sintético</figcaption>
+      </figure>
+      <div class="interactive-block">
+        <h3>🔍 Mesa de Verificación: ¿Acepto, Reviso o Rechazo?</h3>
+        <p>Analizad este caso recibido en un chat del barrio:</p>
+        <div class="scenario-card">
+          <div class="scenario-title">Mensaje Viral: "¡URGENTE! Prohibido jugar en los parques desde mañana"</div>
+          <p>Un texto sin enlace oficial ni fecha asegura que cerrarás los parques de la ciudad inmediatamente.</p>
+          <div class="btn-group">
+            <button class="btn-option" onclick="voteScenario(this, 'wrong')">✅ Acepto</button>
+            <button class="btn-option" onclick="voteScenario(this, 'correct')">🔍 Reviso antes</button>
+            <button class="btn-option" onclick="voteScenario(this, 'correct')">❌ Rechazo y no reenvío</button>
+          </div>
+        </div>
+      </div>
+      <h3>📝 Cuestionario autocorregible · Reto 2</h3>
+      <div class="quiz-question" id="q2_1">
+        <p class="q-text">1. ¿Qué debemos hacer ante un vídeo o titular manipulado (deepfake) que busca provocar pánico o indignación?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 1, true, this)">A) Analizar quién se beneficia, detectar señales de manipulación y frenar su difusión.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 1, false, this)">B) Reenviarlo rápido a todos los contactos por si acaso.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 1, false, this)">C) Creerlo de inmediato si aparece la cara de alguien famoso.</button>
+        </div>
+        <div class="feedback-box" id="fb2_1"></div>
+      </div>
+      <div class="quiz-question" id="q2_2">
+        <p class="q-text">2. ¿En qué consiste la regla familiar del "Pregunta a 3" antes de compartir un dato en Internet?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 2, false, this)">A) Preguntarle 3 veces seguidas al mismo chatbot de IA.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 2, true, this)">B) Contrastar la información con tu propia lógica, una fuente oficial/fiable y otra persona de la familia.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 2, false, this)">C) Mandar 3 mensajes a amigos para ver quién responde antes.</button>
+        </div>
+        <div class="feedback-box" id="fb2_2"></div>
+      </div>
+      <div class="quiz-question" id="q2_3">
+        <p class="q-text">3. ¿Qué ocurre cuando reenviamos un bulo o vídeo engañoso "por si acaso"?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 3, false, this)">A) El algoritmo borra automáticamente el engaño.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 3, true, this)">B) Contribuimos a generar alarma injustificada y desinformar a nuestra comunidad.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(2, 3, false, this)">C) Ganamos puntos de ciberseguridad en el navegador.</button>
+        </div>
+        <div class="feedback-box" id="fb2_3"></div>
+      </div>
+      <div class="debate-box">
+        <h5>💬 #BeCool · Debate sin pantalla</h5>
+        <p>Conversación en la mesa: <em>¿Alguna vez llegó al chat familiar una noticia preocupante o falsa? ¿Qué emoción buscaba despertar (miedo, prisa, enfado) para que la reenviáramos sin pensar?</em></p>
+      </div>
+    </section>
+    <section class="module-card" id="reto-3">
+      <h2>Reto 3: El Interrogatorio a la Máquina</h2>
+      <p>Un asistente conversacional predice palabras probables a partir de patrones. Saber formular <em>prompts</em> claros, usar seudónimos y aplicar el <strong>Semáforo de la IA</strong> protege nuestra privacidad.</p>
+      <figure class="infographic-container">
+        <img src="https://bylinedu.github.io/formaciones/pildora2_3.jpeg" alt="Reto 3: Prompts y Semáforo de Privacidad" onerror="this.src='pildora2_3.jpeg'">
+        <figcaption>🛡️ Reto 3: El Semáforo de la IA y el Uso Estricto de Seudónimos</figcaption>
+      </figure>
+      <h3>📝 Cuestionario autocorregible · Reto 3</h3>
+      <div class="quiz-question" id="q3_1">
+        <p class="q-text">1. ¿Qué debemos hacer para proteger la privacidad familiar al usar chatbots de IA?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 1, false, this)">A) Compartir nombres completos, fotos e historias personales.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 1, true, this)">B) Utilizar un seudónimo y evitar exponer datos personales sensibles.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 1, false, this)">C) Subir documentos personales para que nos entienda mejor.</button>
+        </div>
+        <div class="feedback-box" id="fb3_1"></div>
+      </div>
+      <div class="quiz-question" id="q3_2">
+        <p class="q-text">2. ¿En qué consiste el nivel Verde del Semáforo de la IA?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 2, false, this)">A) Delegar todo el trabajo sin revisarlo.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 2, true, this)">B) Co-creación verificada con revisión y criterio humano.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 2, false, this)">C) Prohibir el uso de tecnología.</button>
+        </div>
+        <div class="feedback-box" id="fb3_2"></div>
+      </div>
+      <div class="quiz-question" id="q3_3">
+        <p class="q-text">3. En la regla "¡Manos fuera del teclado!", ¿qué papel tienen los adultos?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 3, true, this)">A) Guiar con preguntas para que los jóvenes exploren y decidan.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 3, false, this)">B) Teclear ellos mismos para acabar rápido.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(3, 3, false, this)">C) Prohibir que los menores toquen la pantalla.</button>
+        </div>
+        <div class="feedback-box" id="fb3_3"></div>
+      </div>
+      <div class="debate-box">
+        <h5>💬 #BeCool · Debate sin pantalla</h5>
+        <p>Reflexión en voz alta: <em>¿Qué diferencia hay entre pedir consejo a un familiar frente a un chatbot? ¿Por qué es tan importante proteger nuestros datos privados en Internet?</em></p>
+      </div>
+    </section>
+    <section class="module-card" id="reto-4">
+      <h2>Reto 4: El Test de Diversidad Algorítmica</h2>
+      <p>Los sistemas aprenden de datos históricos humanos: por ello pueden reproducir estereotipos culturales o de género. Auditar las respuestas nos convierte en creadores más justos e inclusivos.</p>
+      <figure class="infographic-container">
+        <img src="https://bylinedu.github.io/formaciones/pildora2_4.jpeg" alt="Reto 4: Auditoría de Sesgos y Accesibilidad" onerror="this.src='pildora2_4.jpeg'">
+        <figcaption>⚖️ Reto 4: Detectar Sesgos de Diversidad y Garantizar la Inclusión Digital</figcaption>
+      </figure>
+      <h3>📝 Cuestionario autocorregible · Reto 4</h3>
+      <div class="quiz-question" id="q4_1">
+        <p class="q-text">1. ¿Por qué una Inteligencia Artificial puede generar respuestas con estereotipos o sesgos?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 1, true, this)">A) Porque ha sido entrenada con datos históricos que contenían esos mismos sesgos.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 1, false, this)">B) Porque las máquinas tienen preferencias personales.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 1, false, this)">C) Es imposible que la IA tenga sesgos.</button>
+        </div>
+        <div class="feedback-box" id="fb4_1"></div>
+      </div>
+      <div class="quiz-question" id="q4_2">
+        <p class="q-text">2. ¿Cómo podemos utilizar la tecnología para fomentar la inclusión en la comunidad?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 2, true, this)">A) Adaptando textos a Lectura Fácil y agregando audiodescripciones o subtítulos.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 2, false, this)">B) Publicando sin revisar la accesibilidad.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 2, false, this)">C) Usando tecnicismos complejos.</button>
+        </div>
+        <div class="feedback-box" id="fb4_2"></div>
+      </div>
+      <div class="quiz-question" id="q4_3">
+        <p class="q-text">3. ¿Quién ostenta la responsabilidad editorial final de un proyecto hecho con IA?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 3, true, this)">A) Las personas creadoras, que deben auditar y firmar con criterio humano.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 3, false, this)">B) La empresa proveedora de la IA.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(4, 3, false, this)">C) El propio algoritmo.</button>
+        </div>
+        <div class="feedback-box" id="fb4_3"></div>
+      </div>
+      <div class="debate-box">
+        <h5>💬 #BeCool · Debate sin pantalla</h5>
+        <p>Mirada crítica: <em>En los libros o videojuegos que nos gustan, ¿aparecen representadas todas las personas de forma justa? ¿Qué haríamos para que nuestros proyectos sean accesibles para todo el mundo?</em></p>
+      </div>
+    </section>
+    <section class="module-card" id="reto-5">
+      <h2>Reto 5: Manifiesto Tecnológico Familiar</h2>
+      <p>Culminad el recorrido aplicando el sello de transparencia humana y sellando las normas de convivencia digital de vuestro hogar.</p>
+      <figure class="infographic-container">
+        <img src="https://bylinedu.github.io/formaciones/pildora2_5.jpeg" alt="Reto 5: Manifiesto Tecnológico Familiar" onerror="this.src='pildora2_5.jpeg'">
+        <figcaption>📜 Reto 5: Sellar el Manifiesto Familiar y Desbloquear la Insignia Final</figcaption>
+      </figure>
+      <h3>📝 Cuestionario autocorregible de síntesis · Reto 5</h3>
+      <div class="quiz-question" id="q5_1">
+        <p class="q-text">1. ¿Qué representa el sello de transparencia humana al presentar un proyecto hecho con IA?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 1, true, this)">A) Declarar abiertamente las herramientas usadas, garantizando revisión y criterio humano.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 1, false, this)">B) Ocultar el uso de ordenadores.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 1, false, this)">C) Dejar que el ordenador firme sólo.</button>
+        </div>
+        <div class="feedback-box" id="fb5_1"></div>
+      </div>
+      <div class="quiz-question" id="q5_2">
+        <p class="q-text">2. ¿Qué significa pasar de consumidores pasivos a creadores responsables?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 2, true, this)">A) Usar la tecnología con propósito para aprender, construir y cuidar la convivencia #BeCool.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 2, false, this)">B) Ver vídeos infinitos en redes sociales.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 2, false, this)">C) Descargar cualquier aplicación sin verificar.</button>
+        </div>
+        <div class="feedback-box" id="fb5_2"></div>
+      </div>
+      <div class="quiz-question" id="q5_3">
+        <p class="q-text">3. ¿Qué actitud resume la convivencia digital #BeCool?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 3, true, this)">A) Respetar a todas las personas, no difundir contenidos ajenos sin permiso y dialogar ante dudas.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 3, false, this)">B) Contestar con agresividad en juegos online.</button>
+          <button class="quiz-opt-btn" onclick="answerQuiz(5, 3, false, this)">C) Ocultar a la familia cualquier problema en Internet.</button>
+        </div>
+        <div class="feedback-box" id="fb5_3"></div>
+      </div>
+      <div class="manifesto-builder">
+        <h3>📜 Constructor del Manifiesto Tecnológico Familiar</h3>
+        <p>Elegid los acuerdos que os comprometéis a respetar en casa para sellar vuestro pacto:</p>
+        <div class="form-group" style="margin-top: 14px;">
+          <label for="familyName">Nombre o seudónimo de la familia creadora:</label>
+          <input type="text" id="familyName" class="form-control" placeholder="Ej. Equipo Creador Estrella">
+        </div>
+        <div class="checkbox-list">
+          <label class="checkbox-item"><input type="checkbox" class="chk-agreement" checked><span>Aplicar siempre la regla del <strong>"Pregunta a 3"</strong> antes de dar por buena una noticia o dato de Internet.</span></label>
+          <label class="checkbox-item"><input type="checkbox" class="chk-agreement" checked><span>Proteger la privacidad: utilizar seudónimos y <strong>nunca publicar datos personales ni fotos íntimas</strong>.</span></label>
+          <label class="checkbox-item"><input type="checkbox" class="chk-agreement" checked><span>Respetar el <strong>Semáforo de la IA</strong> (Rojo, Ámbar, Verde) y revisar siempre con criterio humano.</span></label>
+          <label class="checkbox-item"><input type="checkbox" class="chk-agreement"><span>Mantener la norma <strong>"¡Manos fuera del teclado y del prompt!"</strong> cuando acompañamos en los retos.</span></label>
+          <label class="checkbox-item"><input type="checkbox" class="chk-agreement"><span>Reservar franjas diarias sin pantallas y desactivar la reproducción automática de contenidos.</span></label>
+          <label class="checkbox-item"><input type="checkbox" class="chk-agreement"><span>Fomentar una convivencia <strong>#BeCool</strong>: cero difusión de imágenes sin permiso y respeto siempre.</span></label>
+        </div>
+        <div style="margin-top: 16px;"><button onclick="sealManifesto()" class="btn-action-main">🔏 Sellar y Generar Manifiesto Familiar</button></div>
+        <div class="manifesto-card-output" id="manifestoOutput">
+          <h4 style="color:#78350f; font-family:'Orbitron',sans-serif; margin-bottom:8px;">📜 MANIFIESTO TECNOLÓGICO FAMILIAR SELLADO</h4>
+          <p id="manifestoText" style="white-space: pre-line; color:#92400e; font-weight:600; font-size:0.95rem;"></p>
+        </div>
+      </div>
+    </section>
+    <section class="module-card">
+      <h2>3. ¿Y ahora qué? Tu Pacto y la Experiencia ByLinedu</h2>
+      <p>¡Enhorabuena por completar los 5 retos! Podéis guardar o imprimir vuestro Manifiesto Familiar para colocarlo en un lugar visible de casa.</p>
+      <p style="margin-top:12px;"><strong>¿Cómo profundizamos en ByLinedu?</strong><br>En nuestras formaciones y club acompañamos a jóvenes y familias a dar el salto desde estos fundamentos hacia proyectos prácticos con código y tecnología real:</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:16px;">
+        <div style="background:#f0f9ff; padding:12px; border-radius:8px; border:1px solid #bae6fd;"><strong>Visual Coding & Games</strong><br><span style="font-size:0.85rem; color:#0369a1;">Programar historias y juegos éticos en Scratch.</span></div>
+        <div style="background:#f0f9ff; padding:12px; border-radius:8px; border:1px solid #bae6fd;"><strong>Hardware & Robótica</strong><br><span style="font-size:0.85rem; color:#0369a1;">Conectar sensores con Arduino y Micro:bit.</span></div>
+        <div style="background:#f0f9ff; padding:12px; border-radius:8px; border:1px solid #bae6fd;"><strong>Modelado 3D & Inclusión</strong><br><span style="font-size:0.85rem; color:#0369a1;">Diseñar soluciones de accesibilidad reales.</span></div>
+      </div>
+    </section>
+    <section class="module-card">
+      <h2>4. Muestra tu Compromiso en la Comunidad</h2>
+      <p>Comparte una captura de vuestro Manifiesto o vuestra norma estrella en nuestro muro de familias creadoras:</p>
+      <div class="padlet-embed-box"><iframe src="https://padlet.com/inedu/iaenfamilia" title="Muro #BeCool ByLinedu"></iframe></div>
+    </section>
+    <section class="call-to-action-card">
+      <h2>🚀 Continúa el Viaje Tecnológico en el Club</h2>
+      <p>Este laboratorio autónomo es solo el primer paso. En las formaciones y talleres de ByLinedu acompañamos a jóvenes y familias a iniciarse en la programación, la robótica y el pensamiento crítico, participando en retos tecnológicos propios y proyectos comunitarios externos con impacto social.</p>
+      <a href="https://bylinedu.org" target="_blank" rel="noopener" class="btn-cta-primary">Conoce las Formaciones y Actividades del Club</a>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; ByLinedu — Formación e Inclusión Digital (#BeCool). Contenidos creados por Bernat y Loli para ByLinedu bajo licencia abierta para familias y educadores.</p>
+  </footer>
+  <script>
+    const userProgress = { 1: { score: 0, completed: false, answers: {} }, 2: { score: 0, completed: false, answers: {} }, 3: { score: 0, completed: false, answers: {} }, 4: { score: 0, completed: false, answers: {} }, 5: { score: 0, completed: false, answers: {} } };
+    function voteScenario(btn, type) { const parent = btn.parentElement; parent.querySelectorAll(".btn-option").forEach(b => { b.classList.remove("selected-correct", "selected-wrong"); }); if(type === "correct") { btn.classList.add("selected-correct"); } else { btn.classList.add("selected-wrong"); } }
+    function answerQuiz(retoNum, qNum, isCorrect, btnEl) { const parent = btnEl.parentElement; parent.querySelectorAll(".quiz-opt-btn").forEach(b => { b.classList.remove("correct", "wrong"); }); const fbBox = document.getElementById(`fb${retoNum}_${qNum}`); if(isCorrect) { btnEl.classList.add("correct"); fbBox.className = "feedback-box correct-fb"; fbBox.innerHTML = "✨ ¡Correcto! Excelente análisis de la respuesta."; userProgress[retoNum].answers[qNum] = true; } else { btnEl.classList.add("wrong"); fbBox.className = "feedback-box wrong-fb"; fbBox.innerHTML = "💡 Revisa la opción: en ByLinedu buscamos siempre el pensamiento crítico, la privacidad y la autonomía del menor."; userProgress[retoNum].answers[qNum] = false; } let count = 0; for(let key in userProgress[retoNum].answers) { if(userProgress[retoNum].answers[key] === true) count++; } userProgress[retoNum].score = count; if(count >= 2) { userProgress[retoNum].completed = true; } updateDashboard(); }
+    function updateDashboard() { let completedRetos = 0; let totalCorrect = 0; let badgesUnlocked = 0; for(let r = 1; r <= 5; r++) { let score = userProgress[r].score; totalCorrect += score; if(userProgress[r].completed) { completedRetos++; badgesUnlocked++; document.getElementById(`badge${r}`).classList.add("unlocked"); document.getElementById(`statusBadge${r}`).innerText = "¡Desbloqueada!"; } else { document.getElementById(`badge${r}`).classList.remove("unlocked"); document.getElementById(`statusBadge${r}`).innerText = "Bloqueada"; } } document.getElementById("valRetos").innerText = `${completedRetos} / 5`; document.getElementById("valAciertos").innerText = `${totalCorrect} / 15`; document.getElementById("valInsignias").innerText = `${badgesUnlocked} / 5`; let pct = Math.round((totalCorrect / 15) * 100); document.getElementById("pctTotal").innerText = `${pct}%`; document.getElementById("barFill").style.width = `${pct}%`; }
+    function sealManifesto() { const name = document.getElementById("familyName").value.trim() || "Familia Creadora #BeCool"; const checkboxes = document.querySelectorAll(".chk-agreement:checked"); let text = `✨ MANIFIESTO TECNOLÓGICO DE LA FAMILIA: ${name.toUpperCase()}
+Sello de Transparencia Humana y Convivencia Digital #BeCool
+
+Acuerdos comprometidos:
+`; checkboxes.forEach((chk, idx) => { const itemText = chk.parentElement.querySelector("span").innerText; text += `${idx+1}. ${itemText}
+`; }); text += `
+Firmado y sellado en casa con compromiso de revisión periódica.`; document.getElementById("manifestoText").innerText = text; document.getElementById("manifestoOutput").style.display = "block"; userProgress[5].completed = true; userProgress[5].score = 3; updateDashboard(); }
+    function resetProgress() { for(let r = 1; r <= 5; r++) { userProgress[r] = { score: 0, completed: false, answers: {} }; } document.querySelectorAll(".quiz-opt-btn").forEach(b => b.classList.remove("correct", "wrong")); document.querySelectorAll(".feedback-box").forEach(f => f.style.display = "none"); document.querySelectorAll(".btn-option").forEach(b => b.classList.remove("selected-correct", "selected-wrong")); document.getElementById("manifestoOutput").style.display = "none"; updateDashboard(); }
+  </script>
+</body>
+</html>
