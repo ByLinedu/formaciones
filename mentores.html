@@ -31,7 +31,7 @@
       color: var(--ink);
       line-height: 1.55;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
 
     /* Topbar */
     .topbar {
@@ -83,7 +83,28 @@
     .bar { height: 10px; background: #e6ecf2; border-radius: 999px; overflow: hidden; }
     .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand-deep), var(--brand)); transition: width 0.25s ease; }
 
-    /* Tarjetas de módulo */
+    /* Selector de módulos */
+    .mod-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .mod-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mod-chip.active { background: var(--brand-deep); color: #fff; border-color: var(--brand-deep); }
+    .mod-chip.done { border-color: #8bd3ab; background: var(--ok-bg); color: var(--ok); }
+    .mod-chip.active.done { background: var(--ok); color: #fff; }
+
+    /* Tarjetas */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -113,42 +134,70 @@
     }
     .card-body { padding: 1.35rem; }
     .card-body h1, .card-body h2 { margin: 0 0 0.6rem; }
-    .card-body ul { margin: 0.4rem 0 1rem; padding-left: 1.25rem; }
-    .card-body li { margin-bottom: 0.35rem; }
+
+    /* Cuadro de lectura / documento */
+    .doc-box {
+      border: 1px solid #c9d9e8;
+      background: #f8fbfe;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin: 0.75rem 0 1.15rem;
+    }
+    .doc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brand-deep);
+    }
+    .doc-box p { margin: 0 0 0.65rem; }
+    .doc-box ul { margin: 0.35rem 0 0.75rem; padding-left: 1.25rem; }
+    .doc-box li { margin-bottom: 0.3rem; }
+    .doc-box.collapsed .doc-content { display: none; }
 
     .media-slot {
       border: 1px dashed var(--brand-deep);
       background: #f5f9fc;
       border-radius: 12px;
-      padding: 0.85rem 1rem;
-      margin: 0.9rem 0 1.1rem;
-      font-size: 0.88rem;
+      padding: 0.8rem 1rem;
+      margin: 0.85rem 0 1.1rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
     .media-slot strong { color: var(--brand-deep); }
 
-    .quiz-box {
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-      margin-top: 1rem;
+    /* Preguntas tipo test */
+    .quiz-box { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+      background: #fff;
     }
+    .q-title { font-weight: 700; margin: 0 0 0.6rem; }
     .opt {
       display: flex;
       align-items: flex-start;
       gap: 0.55rem;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
-      margin-bottom: 0.5rem;
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.45rem;
       cursor: pointer;
-      background: #fff;
     }
     .opt:hover { border-color: var(--brand-deep); }
     .feedback {
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      margin-top: 0.75rem;
-      font-size: 0.92rem;
+      border-radius: 9px;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
       display: none;
     }
     .feedback.ok { display: block; background: var(--ok-bg); border: 1px solid #8bd3ab; color: var(--ok); }
@@ -166,11 +215,34 @@
       color: #fff;
     }
     .btn.secondary { background: #e6ecf2; color: var(--ink); }
+    .btn.small { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; font-size: 0.88rem; font-weight: 700; color: var(--muted); }
     .field input { padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; color: var(--ink); }
     .check-row { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.92rem; margin: 0.85rem 0 1rem; }
+
+    /* Modal de documento completo */
+    dialog.doc-modal {
+      width: min(860px, 94vw);
+      max-height: 86vh;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0;
+      box-shadow: 0 20px 50px rgba(27, 40, 56, 0.25);
+    }
+    dialog::backdrop { background: rgba(27, 40, 56, 0.55); }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+    }
+    .modal-body { padding: 1.25rem; overflow-y: auto; }
 
     /* Certificado */
     .cert {
@@ -194,7 +266,7 @@
     footer a { color: var(--brand-deep); font-weight: 700; text-decoration: none; }
 
     @media print {
-      .topbar, .progress-wrap, .no-print, footer { display: none !important; }
+      .topbar, .progress-wrap, .mod-nav, .no-print, footer, dialog { display: none !important; }
       body { background: #fff; }
       .cert { border-width: 3px; }
     }
@@ -222,6 +294,8 @@
       </div>
       <div class="bar"><div id="prog-bar"></div></div>
     </div>
+
+    <nav class="mod-nav no-print" id="mod-nav" aria-label="Módulos"></nav>
 
     <section id="module-container"></section>
 
@@ -257,259 +331,548 @@
     </section>
   </main>
 
+  <dialog class="doc-modal" id="doc-modal">
+    <div class="modal-head">
+      <strong id="modal-title">Documento de lectura</strong>
+      <button type="button" class="btn secondary small" id="modal-close">Cerrar</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
   <footer>
     <div class="wrap">
-      <a href="https://bylinedu.org" target="_blank" rel="noopener">bylinedu.org</a> ·
-      <a href="https://bylinedu.org/colabora/" target="_blank" rel="noopener">Colabora / Compromiso</a>
+      © <a href="https://bylinedu.org" target="_blank" rel="noopener">ByLinedu</a> — Formación e Inclusión Digital (#BeCool). Contenidos creados por Bernat y Loli para ByLinedu
     </div>
   </footer>
 
   <script>
-    const REPORT_ENDPOINT = "TU_APPS_SCRIPT_WEBAPP_URL"; // Sustituir por la URL de despliegue de Google Apps Script
+    const REPORT_ENDPOINT = "TU_APPS_SCRIPT_WEBAPP_URL";
 
     const MODULES = [
       {
         id: "m1",
-        tag: "Módulo 1 · 7 apartados",
+        short: "M1 · ADN",
+        tag: "Módulo 1 · Lectura comprensiva",
         title: "ADN, Programación y Cultura Sin Presiones",
-        points: [
-          "Ecosistema: CoderDojo (7–17 años), Fundación Raspberry Pi, CoderDojo València (ByLinedu) y roles (Ninja, Mentor/a, Champion, Pasarela Senior, Banco de Tiempo).",
-          "Bienvenida de Loli Iborra y Bernat Llopis: pasar de consumidor a prosumidor y romper brechas.",
-          "Mitos vs. realidad: el error y el debugging son parte del aprendizaje; no hace falta título ni ser genio.",
-          "Cero presiones y habilidades para el futuro: pensamiento crítico, resiliencia y creatividad."
+        docTitle: "Documento M1 · Glosario, bienvenida, mitos y cero presiones",
+        paragraphs: [
+          "CoderDojo es un movimiento global de clubes gratuitos (7–17 años) integrado en la Fundación Raspberry Pi. En València, CoderDojo València está impulsado por la asociación ByLinedu. En la tribu conviven Ninjas, Mentores/as, Champions, Pasarela Senior (puente para jóvenes veteranos y talento) y el Banco de Tiempo familiar.",
+          "Programar es diseñar instrucciones para resolver problemas y pasar de ser consumidor pasivo a prosumidor. En el Dojo rige cero presiones: no hace falta un título ni ser infalible; el error y el debugging forman parte del aprendizaje."
         ],
-        media: "Imagen (infografía de ecosistema) · Ubicación: cabecera del M1. Descripción: diagrama #BeCool con Ninja, Mentor/a, Champion, Pasarela Senior y Banco de Tiempo alrededor de un proyecto STEAM.",
-        question: "¿Qué mito conviene desarmar ante una persona que quiere ser mentor/a?",
-        options: [
-          { v: "a", text: "Que para mentorizar hay que sabérselo todo y no equivocarse nunca." },
-          { v: "b", text: "Que importa más la empatía y acompañar que tener un título o ser infalible." },
-          { v: "c", text: "Que solo pueden participar perfiles con carrera universitaria." }
+        bullets: [
+          "Bienvenida de Loli Iborra y Bernat Llopis: dominar la tecnología, no solo consumirla.",
+          "Mitos vs. realidad: equivocarse ante un Ninja humaniza el proceso y enseña a investigar.",
+          "Habilidades transversales: lógica, resiliencia, trabajo en equipo y autonomía."
         ],
-        correct: "b",
-        fix: "Autocorrección: en CoderDojo no se exige un título ni infalibilidad; equivocarse y buscar juntos humaniza el aprendizaje.",
-        strength: "Mentalidad abierta y enfoque prosumidor"
+        media: "Imagen (infografía de ecosistema) · Ubicación: cabecera del M1. Ver guía de imágenes aparte.",
+        strength: "Mentalidad abierta y enfoque prosumidor",
+        questions: [
+          {
+            id: "q1",
+            q: "1. ¿Qué mito conviene desarmar ante una persona que quiere ser mentor/a?",
+            options: [
+              { v: "a", t: "Que para mentorizar hay que sabérselo todo y no equivocarse nunca." },
+              { v: "b", t: "Que importa más la empatía y acompañar que tener un título o ser infalible." },
+              { v: "c", t: "Que solo pueden participar perfiles con carrera universitaria." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: en CoderDojo no se exige un título ni infalibilidad; equivocarse y buscar juntos humaniza el aprendizaje."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Qué define el rol de Pasarela Senior dentro del manual?",
+            options: [
+              { v: "a", t: "Un aula de refuerzo escolar obligatorio con exámenes." },
+              { v: "b", t: "El puente para Ninjas veteranos y jóvenes talentos hacia mentoría, universidad o empleo." },
+              { v: "c", t: "Un equipo exclusivo de mantenimiento de servidores." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: Pasarela Senior conecta a jóvenes veteranos y talento con la mentoría y el futuro profesional."
+          },
+          {
+            id: "q3",
+            q: "3. Si un Ninja descubre tras unas sesiones que programar no es lo suyo, ¿qué indica el enfoque de cero presiones?",
+            options: [
+              { v: "a", t: "Que es un fracaso del club y hay que insistirle." },
+              { v: "b", t: "Que es válido y respetable: abrir la puerta sin forzar también es cumplir el objetivo." },
+              { v: "c", t: "Que debe pasar a lista de espera penalizada." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: el Dojo abre puertas y respeta ritmos; no se fuerza a nadie."
+          }
+        ]
       },
       {
         id: "m2",
-        tag: "Módulo 2 · 7 apartados",
+        short: "M2 · Carta y Legal",
+        tag: "Módulo 2 · Lectura comprensiva",
         title: "Movimiento Global, Carta, Acuerdo Legal y Red",
-        points: [
-          "Un Dojo no es una clase tradicional; nació en 2011 (James Whelton y Bill Liao) bajo filosofía open source.",
-          "Carta CoderDojo: gratuidad, entorno seguro, inclusión, código abierto y colaboración.",
-          "Acuerdo Legal y Disclaimer: uso de marca sin fines comerciales; la responsabilidad legal local recae en ByLinedu, no en la Fundación Raspberry Pi.",
-          "CoderDojo España y ONG ByLinedu: red estatal y soporte asociativo."
+        docTitle: "Documento M2 · Historia, Carta CoderDojo, Acuerdo Legal, Disclaimer y Red",
+        paragraphs: [
+          "Un Dojo no es una clase tradicional. Nació en 2011 (James Whelton y Bill Liao) bajo filosofía open source y hoy cuenta con el respaldo de la Fundación Raspberry Pi.",
+          "La Carta CoderDojo fija gratuidad, entorno seguro, inclusión y código abierto. En el Acuerdo Legal y Disclaimer, la marca se usa sin fines comerciales y la responsabilidad legal y operativa local recae íntegramente en ByLinedu, no en la Fundación Raspberry Pi."
         ],
-        media: "Video corto (30–45 s) · Ubicación: entre Carta y Disclaimer. Descripción: animación de Cork (2011) a València (2013) destacando gratuidad, open source y responsabilidad local de ByLinedu.",
-        question: "Según el Acuerdo Legal y el Disclaimer, ¿quién asume la responsabilidad local de las sesiones?",
-        options: [
-          { v: "a", text: "La Fundación Raspberry Pi de forma directa." },
-          { v: "b", text: "La entidad organizadora local (Asociación ByLinedu)." },
-          { v: "c", text: "Cada familia mediante seguro privado individual." }
+        bullets: [
+          "CoderDojo España: red estatal para compartir recursos, mentoría a Champions y visibilidad.",
+          "Incumplimientos: violar la gratuidad o la seguridad puede acarrear la pérdida del uso de marca."
         ],
-        correct: "b",
-        fix: "Autocorrección: la Fundación Raspberry Pi aporta marco y comunidad, pero la responsabilidad legal y operativa local es de ByLinedu.",
-        strength: "Rigurosidad institucional y gobernanza"
+        media: "Video corto (30–45 s) · Ubicación: entre Carta y Disclaimer. Ver guía de imágenes aparte.",
+        strength: "Rigurosidad institucional y gobernanza",
+        questions: [
+          {
+            id: "q1",
+            q: "1. Según el Acuerdo Legal y el Disclaimer, ¿quién asume la responsabilidad local de las sesiones?",
+            options: [
+              { v: "a", t: "La Fundación Raspberry Pi de forma directa." },
+              { v: "b", t: "La entidad organizadora local (Asociación ByLinedu)." },
+              { v: "c", t: "Cada familia mediante seguro privado individual." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: la responsabilidad legal y operativa local es exclusiva de ByLinedu."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Qué principio es innegociable en la Carta CoderDojo?",
+            options: [
+              { v: "a", t: "Cobrar matrícula simbólica para cubrir salas." },
+              { v: "b", t: "Sesiones 100 % gratuitas, seguras, inclusivas y de código abierto." },
+              { v: "c", t: "Usar únicamente software propietario de pago." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: la Carta exige gratuidad para asistentes, seguridad y espíritu open source."
+          },
+          {
+            id: "q3",
+            q: "3. ¿Para qué sirve principalmente CoderDojo España?",
+            options: [
+              { v: "a", t: "Para centralizar los exámenes oficiales de los Ninjas." },
+              { v: "b", t: "Para conectar Dojos, compartir recursos, apoyar a Champions y dar visibilidad." },
+              { v: "c", t: "Para sustituir la entidad legal de cada club." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: CoderDojo España actúa como red de colaboración y apoyo entre clubes."
+          }
+        ]
       },
       {
         id: "m3",
-        tag: "Módulo 3 · 7 apartados",
+        short: "M3 · Mentoría y Legal",
+        tag: "Módulo 3 · Lectura comprensiva",
         title: "CoderDojo València, Compromiso y Certificado Obligatorio",
-        points: [
-          "Sede en ETSIADI (UPV); CoderDojo y Code Club Valencia trabajan de forma unificada.",
-          "Valores: Iniciativa, Generosidad, Positividad y Conectividad; participación activa (Conectar, Alcanzar, Crear, Celebrar, Registrarse).",
-          "Diferencia entre Mentor/a (técnico o motivacional) y Voluntario/a (organizativo); ~1,5 h de sesión (~2 h con montaje/recogida).",
-          "Escuela de Mentores y requisito legal: Certificado de Delitos de Naturaleza Sexual enviado a contacto@bylinedu.es."
+        docTitle: "Documento M3 · ETSIADI, valores, roles, tiempos y certificado obligatorio",
+        paragraphs: [
+          "CoderDojo València celebra sus sesiones en los laboratorios de la ETSIADI (UPV) y trabaja de forma unificada como Code Club Valencia. Sus valores son Iniciativa, Generosidad, Positividad y Conectividad.",
+          "La mentoría puede ser técnica o motivacional; el voluntariado organizativo sostiene logística y comunicación. Las sesiones duran ~1,5 h (pedimos ~2 h con montaje y cierre). Para trabajar con menores es obligatorio el Certificado de Delitos de Naturaleza Sexual remitido a contacto@bylinedu.es."
         ],
-        media: "Imagen (checklist de 4 pasos) · Ubicación: tras Seguridad y Protección Infantil. Descripción: pasos de registro, certificado sexual a contacto@bylinedu.es, Escuela de Mentores y aula.",
-        question: "¿Qué requisito es obligatorio antes de tener contacto directo con menores en el Dojo?",
-        options: [
-          { v: "a", text: "Presentar un portafolio de Python avanzado." },
-          { v: "b", text: "Enviar el Certificado de Delitos de Naturaleza Sexual a contacto@bylinedu.es." },
-          { v: "c", text: "Completar al menos tres talleres externos previos." }
+        bullets: [
+          "Cinco ejes de participación: Conectar, Alcanzar, Crear, Celebrar y Registrarse.",
+          "Escuela de Mentores y acceso a recursos globales tras la validación."
         ],
-        correct: "b",
-        fix: "Autocorrección: el Certificado de Delitos de Naturaleza Sexual (remitido a contacto@bylinedu.es) es innegociable para operar con menores.",
-        strength: "Cultura de prevención y compromiso"
+        media: "Imagen (checklist de 4 pasos) · Ubicación: tras Seguridad y Protección Infantil. Ver guía de imágenes aparte.",
+        strength: "Cultura de prevención y compromiso",
+        questions: [
+          {
+            id: "q1",
+            q: "1. ¿Qué trámite es obligatorio antes de tener contacto directo con menores en el Dojo?",
+            options: [
+              { v: "a", t: "Presentar un portafolio de Python avanzado." },
+              { v: "b", t: "Enviar el Certificado de Delitos de Naturaleza Sexual a contacto@bylinedu.es." },
+              { v: "c", t: "Completar tres talleres externos previos." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: el Certificado de Delitos de Naturaleza Sexual a contacto@bylinedu.es es obligatorio."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Qué dedicación aproximada se pide por sesión a un mentor/a?",
+            options: [
+              { v: "a", t: "Unas 2 horas sumando llegada previa, sesión de 1,5 h y recogida." },
+              { v: "b", t: "8 horas continuadas de clase magistral." },
+              { v: "c", t: "Solo conexión remota sin presencia." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: la sesión dura 1,5 h y se pide margen para montaje y cierre (~2 h)."
+          },
+          {
+            id: "q3",
+            q: "3. ¿Qué perfiles pueden ejercer como mentor/a?",
+            options: [
+              { v: "a", t: "Únicamente programadores senior." },
+              { v: "b", t: "Perfiles técnicos o motivacionales/no técnicos con empatía." },
+              { v: "c", t: "Solo profesorado universitario en activo." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: la mentoría motivacional y el acompañamiento son tan valiosos como el soporte técnico."
+          }
+        ]
       },
       {
         id: "m4",
-        tag: "Módulo 4 · 6 apartados",
+        short: "M4 · Ninjas y Girls",
+        tag: "Módulo 4 · Lectura comprensiva",
         title: "Universo Ninja, Ciberseguridad y CoderDojo Girls",
-        points: [
-          "Inscripción: menores de 14 años con tutor; desde 14 años con autonomía.",
-          "Ciberseguridad: cuentas seguras, contraseñas robustas/2FA, prudencia en redes, prevención de malware y buen vibe.",
-          "CoderDojo Girls: Alianza STEAM, Concha Monje como madrina, grupos mixtos, Aprendizaje y Servicio y ODS.",
-          "Guía para mentores: visibilizar referentes, bajar barreras y centrar los retos en procesos creativos."
+        docTitle: "Documento M4 · Inscripción, seguridad digital, Coeducación y CoderDojo Girls",
+        paragraphs: [
+          "Los menores de 14 años se inscriben mediante tutor/a; desde los 14 años tienen autonomía digital. En ciberseguridad se promueven contraseñas robustas, 2FA, prudencia en redes, prevención de malware y buen vibe.",
+          "CoderDojo Girls impulsa la igualdad real (Alianza STEAM, Concha Monje como madrina), evitando estereotipos y fomentando grupos mixtos, tutoría entre pares y proyectos con ODS."
         ],
-        media: "Imagen (escena de taller inclusivo) · Ubicación: entre Ciberseguridad y Guía para Mentores. Descripción: grupo mixto construyendo proyectos STEAM con acompañamiento cercano.",
-        question: "¿Cuál es la regla práctica ante una foto o dato que un Ninja quiere publicar en redes?",
-        options: [
-          { v: "a", text: "Publicarlo si el Ninja tiene cuenta propia." },
-          { v: "b", text: "No compartirlo si expone ubicación, privacidad o puede dañar/avergonzar; ante dudas, avisar a un adulto." },
-          { v: "c", text: "Subirlo primero al grupo de la sesión para probar." }
+        bullets: [
+          "Regla ante redes: si compromete ubicación, privacidad o dignidad, no se comparte.",
+          "Si un Ninja ve algo que le incomoda online, debe contarlo de inmediato a un adulto de confianza."
         ],
-        correct: "b",
-        fix: "Autocorrección: protege siempre ubicación, datos sensibles y dignidad digital; si hay duda, no se publica.",
-        strength: "Equidad, coeducación y salud digital"
+        media: "Imagen (escena de taller inclusivo) · Ubicación: entre Ciberseguridad y Guía para Mentores. Ver guía de imágenes aparte.",
+        strength: "Equidad, coeducación y salud digital",
+        questions: [
+          {
+            id: "q1",
+            q: "1. ¿Cuál es la regla práctica ante una foto o dato que un Ninja quiere subir a redes?",
+            options: [
+              { v: "a", t: "Publicarlo si el Ninja tiene cuenta propia." },
+              { v: "b", t: "No compartirlo si expone ubicación, privacidad o puede dañar/avergonzar." },
+              { v: "c", t: "Subirlo primero al grupo de la sesión para probar." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: ante cualquier riesgo de privacidad o daño, no se comparte."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Cómo se gestiona la inscripción según la edad?",
+            options: [
+              { v: "a", t: "Menores de 14 con tutor/a; desde 14 años con autonomía." },
+              { v: "b", t: "Todos los menores requieren firma notarial." },
+              { v: "c", t: "Solo pueden inscribirse mayores de 12 años." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: el umbral de autonomía digital del manual es los 14 años."
+          },
+          {
+            id: "q3",
+            q: "3. ¿Qué favorece la participación de las niñas en CoderDojo Girls?",
+            options: [
+              { v: "a", t: "Aislarlas de proyectos creativos y de impacto social." },
+              { v: "b", t: "Referentes reales, grupos mixtos, tutoría entre pares y retos con ODS." },
+              { v: "c", t: "Exigir mayor nivel previo que a los chicos." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: referentes, co-creación y proyectos con propósito multiplican la confianza."
+          }
+        ]
       },
       {
         id: "m5",
-        tag: "Módulo 5 · 5 apartados",
+        short: "M5 · Familias",
+        tag: "Módulo 5 · Lectura comprensiva",
         title: "Familias, Banco de Tiempo y Benefactores",
-        points: [
-          "Experiencia holística: rompehielos, co-aprendizaje y exhibición final.",
-          "Estancia: menores de 13 años acompañados obligatoriamente; mayores de 13 cerca y localizables; agua lejos de equipos.",
-          "Banco de Tiempo y Familiares Benefactores: apoyo logístico/técnico y financiación solidaria.",
-          "Guía de Oro para familias: fomentar curiosidad, normalizar errores y guiar sin dar la respuesta."
+        docTitle: "Documento M5 · Estancia, Banco de Tiempo, Benefactores y Guía de Oro",
+        paragraphs: [
+          "Las familias son parte activa de la comunidad: con menores de 13 años deben quedarse obligatoriamente durante toda la sesión; con mayores de 13 se recomienda permanecer cerca y localizables. El agua debe mantenerse lejos de los equipos.",
+          "El Banco de Tiempo aporta logística, recepción o apoyo; los Familiares Benefactores ayudan a sostener la inclusión de colectivos vulnerables."
         ],
-        media: "Video corto (20–30 s) · Ubicación: cierre del M5. Descripción: familias en check-in, apoyo en Banco de Tiempo y recordatorio visual de mantener agua lejos de los equipos.",
-        question: "¿Qué norma de estancia aplica a familias con Ninjas menores de 13 años?",
-        options: [
-          { v: "a", text: "Dejarles en la puerta y volver a la hora de cierre." },
-          { v: "b", text: "Permanecer obligatoriamente durante toda la sesión." },
-          { v: "c", text: "Esperar exclusivamente en la cafetería sin teléfono." }
+        bullets: [
+          "Guía de Oro: fomentar la imaginación, normalizar errores y guiar sin dar la respuesta."
         ],
-        correct: "b",
-        fix: "Autocorrección: con menores de 13 años la permanencia familiar durante la sesión es obligatoria.",
-        strength: "Acompañamiento familiar y sostenibilidad"
+        media: "Video corto (20–30 s) · Ubicación: cierre del M5. Ver guía de imágenes aparte.",
+        strength: "Acompañamiento familiar y sostenibilidad",
+        questions: [
+          {
+            id: "q1",
+            q: "1. ¿Qué norma de estancia aplica a familias con Ninjas menores de 13 años?",
+            options: [
+              { v: "a", t: "Dejarles en la puerta y volver al cierre." },
+              { v: "b", t: "Permanecer obligatoriamente durante toda la sesión." },
+              { v: "c", t: "Esperar sin teléfono en la calle." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: con menores de 13 años es obligatoria la estancia familiar durante la sesión."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Qué precaución básica se indica sobre bebidas en el aula?",
+            options: [
+              { v: "a", t: "Se puede traer agua, pero estrictamente alejada de los equipos." },
+              { v: "b", t: "Se permiten refrescos sobre las mesas de Scratch." },
+              { v: "c", t: "No se permite entrar con agua al edificio." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: el agua debe mantenerse apartada de ordenadores y electrónica."
+          },
+          {
+            id: "q3",
+            q: "3. ¿Qué diferencia al Familiar Benefactor del Banco de Tiempo?",
+            options: [
+              { v: "a", t: "El Benefactor aporta apoyo económico/recursos para sostener también la inclusión general." },
+              { v: "b", t: "El Benefactor sustituye al Champion en la puerta." },
+              { v: "c", t: "No existe diferencia alguna." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: el Banco de Tiempo es participación activa; Benefactores suman apoyo para sostener la red."
+          }
+        ]
       },
       {
         id: "m6",
-        tag: "Módulo 6 · 4 apartados",
+        short: "M6 · Operaciones",
+        tag: "Módulo 6 · Lectura comprensiva",
         title: "Operaciones, Timeline de 90 Minutos y Accesos",
-        points: [
-          "Tecnologías habituales: Scratch, micro:bit (MakeCode) y Arduino (Tinkercad / IDE).",
-          "Timeline: -30 espacio, -15 check-in, 00 bienvenida, +10 rompehielos, +20 programar, +75 exhibición, +90 cierre y briefing exprés.",
-          "Lista de espera con dos vías rápidas: familia activa en Banco de Tiempo o perfil de Pasarela Senior.",
-          "Badges y sostenibilidad: insignias en validación y financiación comunitaria/corporativa."
+        docTitle: "Documento M6 · Tecnologías, timeline de sesión, lista de espera y badges",
+        paragraphs: [
+          "Se trabaja habitualmente con Scratch, micro:bit (MakeCode) y Arduino (Tinkercad/IDE). Cada sesión sigue el timeline: -30 montaje, -15 check-in, 00 bienvenida, +10 rompehielos, +20 programar, +75 exhibición con aplauso y +90 cierre más briefing exprés.",
+          "La lista de espera tiene dos vías rápidas: familias activas en el Banco de Tiempo y perfiles de Pasarela Senior."
         ],
-        media: "Imagen (timeline de 90 min) · Ubicación: cabecera del M6. Descripción: línea horizontal de -30 a +90 min con check-in, programación, exhibición y briefing.",
-        question: "¿Qué dos perfiles cuentan con vía rápida en la lista de espera?",
-        options: [
-          { v: "a", text: "Quienes lleguen 30 minutos tarde y pidan plaza en puerta." },
-          { v: "b", text: "Familias activas en Banco de Tiempo y perfiles de Pasarela Senior." },
-          { v: "c", text: "Solo estudiantes de último curso de informática." }
+        bullets: [
+          "Insignias (badges) en validación por la Junta Ampliada.",
+          "Sostenibilidad mediante aportaciones opcionales, benefactores, patrocinios y ferias."
         ],
-        correct: "b",
-        fix: "Autocorrección: las vías rápidas son el compromiso familiar en el Banco de Tiempo y los perfiles de Pasarela Senior.",
-        strength: "Gestión de aula y ritmo de sesión"
+        media: "Imagen (timeline de 90 min) · Ubicación: cabecera del M6. Ver guía de imágenes aparte.",
+        strength: "Gestión de aula y ritmo de sesión",
+        questions: [
+          {
+            id: "q1",
+            q: "1. ¿Qué dos perfiles cuentan con vía rápida en la lista de espera?",
+            options: [
+              { v: "a", t: "Quienes lleguen tarde sin reserva." },
+              { v: "b", t: "Familias activas en Banco de Tiempo y perfiles de Pasarela Senior." },
+              { v: "c", t: "Solo alumnado universitario de máster." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: Banco de Tiempo y Pasarela Senior son las dos excepciones prioritarias."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Qué ocurre en los últimos minutos antes del cierre de la sesión?",
+            options: [
+              { v: "a", t: "Exhibición de proyectos con aplauso colectivo y cierre/briefing." },
+              { v: "b", t: "Examen escrito individual." },
+              { v: "c", t: "Apagado sin despedida." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: 'Muéstrame cómo lo has hecho' con aplauso cerrado consolida la confianza."
+          },
+          {
+            id: "q3",
+            q: "3. ¿Qué herramientas tecnológicas son habituales en el arranque?",
+            options: [
+              { v: "a", t: "Scratch, micro:bit (MakeCode) y Arduino." },
+              { v: "b", t: "Solo bases de datos SQL." },
+              { v: "c", t: "CAD industrial exclusivo." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: Scratch, micro:bit y Arduino son la base habitual del Dojo."
+          }
+        ]
       },
       {
         id: "m7",
-        tag: "Módulo 7 · 6 apartados",
+        short: "M7 · Ética y ECHO",
+        tag: "Módulo 7 · Lectura comprensiva",
         title: "Mentoría, Conducta, Accesibilidad, ECHO y Cierre",
-        points: [
-          "5 principios (Bandura, Rogers, Vygotsky, método inductivo y proyectos con sentido).",
-          "Regla Suprema: manos fuera del teclado y del ratón.",
-          "Código de Conducta: cero tiempo a solas, sin favoritismos, sin redes personales, sin transporte a solas ni sobreprotección.",
-          "Accesibilidad y ECHO: persona primero, Calm Zone, ajustes TEA/audición/visión/NEAE, perros de asistencia y Peanut.js (sin comida/alérgenos sin autorización)."
+        docTitle: "Documento M7 · 5 principios, Regla Suprema, Código de Conducta, accesibilidad y ECHO",
+        paragraphs: [
+          "Los 5 principios de mentoría (modelado, conexión humana, peer-to-peer, método inductivo y proyectos con sentido) culminan en la Regla Suprema: manos fuera del teclado y del ratón.",
+          "En el Código de Conducta: cero tiempo a solas con menores, sin favoritismos, sin redes personales ni transporte a solas. En accesibilidad: persona primero, Calm Zone, ajustes TEA/NEAE, perros de asistencia sin distraer y Peanut.js (sin comida/alérgenos sin autorización)."
         ],
-        media: "Imagen (cartel de cierre) · Ubicación: antes del envío final. Descripción: Manos fuera del teclado, lemas Be Cool / Pregunta a 3 / Si lo creaste puedes jugarlo y cierre de comunidad.",
-        question: "¿Cuál es una conducta prohibida en el Código de Conducta y la accesibilidad del Dojo?",
-        options: [
-          { v: "a", text: "Sentarse a la altura del Ninja para hacer preguntas guía." },
-          { v: "b", text: "Quedarse a solas con un menor o repartir comida/alérgenos sin autorización." },
-          { v: "c", text: "Animar a que dos Ninjas compartan equipo y se turnen." }
+        bullets: [
+          "Modelo ECHO y 3 lemas: Sé Guay (Be Cool), Pregunta a 3 luego a mí, y Si lo creaste puedes jugarlo."
         ],
-        correct: "b",
-        fix: "Autocorrección: nunca se queda a solas con un menor ni se reparte comida/alérgenos sin autorización expresa.",
-        strength: "Liderazgo ético, inclusivo y ECHO"
+        media: "Imagen (cartel de cierre) · Ubicación: antes del envío final. Ver guía de imágenes aparte.",
+        strength: "Liderazgo ético, inclusivo y ECHO",
+        questions: [
+          {
+            id: "q1",
+            q: "1. ¿Cuál es una conducta prohibida en el Código de Conducta y la accesibilidad?",
+            options: [
+              { v: "a", t: "Sentarse a la altura del Ninja para hacer preguntas guía." },
+              { v: "b", t: "Quedarse a solas con un menor o repartir comida/alérgenos sin autorización." },
+              { v: "c", t: "Animar a parejas de Ninjas a turnarse." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: nunca se queda a solas con un menor ni se reparte comida sin autorización."
+          },
+          {
+            id: "q2",
+            q: "2. ¿Qué significa 'Manos fuera del teclado'?",
+            options: [
+              { v: "a", t: "Que el mentor guía y pregunta, pero los dedos del Ninja escriben el código." },
+              { v: "b", t: "Que no se puede usar ordenador en el Dojo." },
+              { v: "c", t: "Que el mentor corrige todo en silencio." }
+            ],
+            ok: "a",
+            fix: "Autocorrección: acompañar sin quitar el ratón ni el teclado fija el aprendizaje."
+          },
+          {
+            id: "q3",
+            q: "3. Ante un perro de asistencia en el aula, ¿qué debes hacer?",
+            options: [
+              { v: "a", t: "Acariciarlo y darle premios para calmarlo." },
+              { v: "b", t: "No tocarlo ni distraerlo, y avisar al equipo adulto si alerta de algo." },
+              { v: "c", t: "Pedir que espere fuera de la planta." }
+            ],
+            ok: "b",
+            fix: "Autocorrección: el perro está trabajando; no se distrae y se atiende cualquier señal."
+          }
+        ]
       }
     ];
 
-    const state = { idx: 0, answers: {}, attempts: {}, passed: {} };
+    const state = { idx: 0, answers: {}, checked: {}, passed: {} };
     const container = document.getElementById("module-container");
+    const nav = document.getElementById("mod-nav");
+    const modal = document.getElementById("doc-modal");
+
+    function isModulePassed(m) {
+      return m.questions.every((q) => state.answers[`${m.id}_${q.id}`] === q.ok && state.checked[`${m.id}_${q.id}`]);
+    }
+
+    function renderNav() {
+      nav.innerHTML = MODULES.map((m, i) => {
+        const done = isModulePassed(m);
+        return `<button type="button" class="mod-chip ${i === state.idx ? "active" : ""} ${done ? "done" : ""}" data-i="${i}">${m.short}</button>`;
+      }).join("");
+      nav.querySelectorAll(".mod-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.idx = Number(btn.dataset.i);
+          renderAll();
+        });
+      });
+    }
 
     function updateProgress() {
-      const done = Object.keys(state.passed).length;
-      const pct = Math.round((done / MODULES.length) * 100);
-      document.getElementById("prog-label").textContent = `Módulo ${state.idx + 1} de ${MODULES.length}`;
+      const doneCount = MODULES.filter(isModulePassed).length;
+      const pct = Math.round((doneCount / MODULES.length) * 100);
+      document.getElementById("prog-label").textContent = `Módulo ${state.idx + 1} de ${MODULES.length} · ${doneCount}/${MODULES.length} superados`;
       document.getElementById("prog-pct").textContent = `${pct}% completado`;
       document.getElementById("prog-bar").style.width = `${pct}%`;
 
-      if (done === MODULES.length) {
-        const strengths = MODULES.map((m) => m.strength);
+      const finalSec = document.getElementById("final-section");
+      if (doneCount === MODULES.length) {
         document.getElementById("strengths-summary").innerHTML =
-          `<strong>Puntos fuertes validados:</strong> ${strengths.join(" · ")}`;
-        document.getElementById("final-section").style.display = "block";
+          `<strong>Puntos fuertes validados:</strong> ${MODULES.map((m) => m.strength).join(" · ")}`;
+        finalSec.style.display = "block";
+      } else {
+        finalSec.style.display = "none";
       }
     }
 
     function renderModule() {
       const m = MODULES[state.idx];
-      const chosen = state.answers[m.id];
-      const isOk = state.passed[m.id];
+      const okMod = isModulePassed(m);
 
       container.innerHTML = `
         <article class="card">
           <div class="card-hero">
             <span class="pill">${m.tag}</span>
-            <span>Lectura comprensiva + autocorrección</span>
+            <span>3 preguntas con autocorrección</span>
           </div>
           <div class="card-body">
             <h1>${m.title}</h1>
-            <ul>${m.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-            <div class="media-slot"><strong>Recurso sugerido:</strong> ${m.media}</div>
+
+            <div class="doc-box" id="doc-box">
+              <div class="doc-head">
+                <span>${m.docTitle}</span>
+                <div style="display:flex; gap:0.4rem;" class="no-print">
+                  <button type="button" class="btn secondary small" id="toggle-doc">Contraer / Abrir</button>
+                  <button type="button" class="btn small" id="open-modal">Leer en ventana</button>
+                </div>
+              </div>
+              <div class="doc-content">
+                ${m.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+                <ul>${m.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+              </div>
+            </div>
+
+            <div class="media-slot"><strong>Recurso audiovisual:</strong> ${m.media}</div>
 
             <div class="quiz-box">
-              <h2>Comprobación de lectura</h2>
-              <p><strong>${m.question}</strong></p>
-              ${m.options.map((o) => `
-                <label class="opt">
-                  <input type="radio" name="opt" value="${o.v}" ${chosen === o.v ? "checked" : ""} />
-                  <span>${o.text}</span>
-                </label>
-              `).join("")}
-              <div id="fb" class="feedback ${chosen ? (isOk ? "ok" : "err") : ""}">
-                ${chosen ? (isOk ? `¡Correcto! Punto fuerte: <strong>${m.strength}</strong>.` : m.fix) : ""}
-              </div>
+              <h2>Preguntas de comprensión del módulo</h2>
+              ${m.questions.map((q) => {
+                const key = `${m.id}_${q.id}`;
+                const val = state.answers[key];
+                const wasChecked = state.checked[key];
+                const isRight = wasChecked && val === q.ok;
+                return `
+                  <div class="q-item">
+                    <p class="q-title">${q.q}</p>
+                    ${q.options.map((o) => `
+                      <label class="opt">
+                        <input type="radio" name="${key}" value="${o.v}" ${val === o.v ? "checked" : ""} />
+                        <span>${o.t}</span>
+                      </label>
+                    `).join("")}
+                    <div class="feedback ${wasChecked ? (isRight ? "ok" : "err") : ""}" id="fb_${key}">
+                      ${wasChecked ? (isRight ? `Correcto · Punto fuerte: <strong>${m.strength}</strong>.` : q.fix) : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+
               <div class="actions no-print">
-                <button type="button" class="btn" id="check-btn">Comprobar respuesta</button>
-                <button type="button" class="btn secondary" id="prev-btn" ${state.idx === 0 ? "disabled" : ""}>Anterior</button>
-                <button type="button" class="btn secondary" id="next-btn" ${!isOk || state.idx === MODULES.length - 1 ? "disabled" : ""}>Siguiente módulo</button>
+                <button type="button" class="btn" id="check-mod">Comprobar y autocorregir módulo</button>
+                <button type="button" class="btn secondary" id="prev-mod" ${state.idx === 0 ? "disabled" : ""}>Anterior</button>
+                <button type="button" class="btn secondary" id="next-mod" ${!okMod || state.idx === MODULES.length - 1 ? "disabled" : ""}>Siguiente módulo</button>
               </div>
             </div>
           </div>
         </article>
       `;
 
-      document.getElementById("check-btn").addEventListener("click", () => {
-        const sel = container.querySelector('input[name="opt"]:checked');
-        const fb = document.getElementById("fb");
-        if (!sel) {
-          fb.className = "feedback err";
-          fb.textContent = "Selecciona una opción antes de comprobar.";
-          return;
-        }
-        state.answers[m.id] = sel.value;
-        state.attempts[m.id] = (state.attempts[m.id] || 0) + 1;
-        if (sel.value === m.correct) {
-          state.passed[m.id] = true;
-          fb.className = "feedback ok";
-          fb.innerHTML = `¡Correcto! Punto fuerte: <strong>${m.strength}</strong>.`;
-          document.getElementById("next-btn").disabled = state.idx === MODULES.length - 1;
-        } else {
-          state.passed[m.id] = false;
-          fb.className = "feedback err";
-          fb.textContent = m.fix;
-          document.getElementById("next-btn").disabled = true;
-        }
+      document.getElementById("toggle-doc").addEventListener("click", () => {
+        document.getElementById("doc-box").classList.toggle("collapsed");
+      });
+
+      document.getElementById("open-modal").addEventListener("click", () => {
+        document.getElementById("modal-title").textContent = m.docTitle;
+        document.getElementById("modal-body").innerHTML =
+          m.paragraphs.map((p) => `<p>${p}</p>`).join("") +
+          `<ul>${m.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+        modal.showModal();
+      });
+
+      document.getElementById("check-mod").addEventListener("click", () => {
+        let allOk = true;
+        m.questions.forEach((q) => {
+          const key = `${m.id}_${q.id}`;
+          const sel = container.querySelector(`input[name="${key}"]:checked`);
+          const fb = document.getElementById(`fb_${key}`);
+          if (!sel) {
+            allOk = false;
+            fb.className = "feedback err";
+            fb.textContent = "Selecciona una opción para autocorregir esta pregunta.";
+            return;
+          }
+          state.answers[key] = sel.value;
+          state.checked[key] = true;
+          if (sel.value === q.ok) {
+            fb.className = "feedback ok";
+            fb.innerHTML = `Correcto · Punto fuerte: <strong>${m.strength}</strong>.`;
+          } else {
+            allOk = false;
+            fb.className = "feedback err";
+            fb.textContent = q.fix;
+          }
+        });
+        document.getElementById("next-mod").disabled = !allOk || state.idx === MODULES.length - 1;
+        renderNav();
         updateProgress();
       });
 
-      document.getElementById("prev-btn").addEventListener("click", () => {
+      document.getElementById("prev-mod").addEventListener("click", () => {
         state.idx = Math.max(0, state.idx - 1);
-        renderModule();
-        updateProgress();
+        renderAll();
       });
 
-      document.getElementById("next-btn").addEventListener("click", () => {
+      document.getElementById("next-mod").addEventListener("click", () => {
         state.idx = Math.min(MODULES.length - 1, state.idx + 1);
-        renderModule();
-        updateProgress();
-        document.getElementById("final-section").scrollIntoView({ behavior: "smooth" });
+        renderAll();
       });
     }
+
+    function renderAll() {
+      renderNav();
+      renderModule();
+      updateProgress();
+    }
+
+    document.getElementById("modal-close").addEventListener("click", () => modal.close());
 
     document.getElementById("report-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -520,9 +883,8 @@
         nombre: fd.get("nombre").trim(),
         email: fd.get("email").trim(),
         compromiso_firmado: true,
-        modulos_superados: Object.values(state.passed).filter(Boolean).length,
+        modulos_superados: MODULES.filter(isModulePassed).length,
         total_modulos: MODULES.length,
-        intentos_por_modulo: state.attempts,
         puntos_fuertes: MODULES.map((m) => m.strength),
         codigo_certificado: code,
         fecha: new Date().toISOString()
@@ -544,7 +906,7 @@
           statusEl.textContent = "No se pudo confirmar el envío remoto; conserva tu certificado.";
         }
       } else {
-        statusEl.textContent = "Pendiente de configurar REPORT_ENDPOINT en el script.";
+        statusEl.textContent = "Pendiente de configurar REPORT_ENDPOINT.";
       }
 
       const cert = document.getElementById("cert-box");
@@ -562,8 +924,7 @@
       `;
     });
 
-    renderModule();
-    updateProgress();
+    renderAll();
   </script>
 </body>
 </html>
