@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "organizacion": "ByLinedu",
+    "dominio_canonico": "https://bylinedu.org/formaciones/",
+    "origen_repo": "https://bylinedu.github.io/formaciones/",
+    "actualizado": "2026-12-23",
+    "moneda": "EUR"
+  },
+  "catalogos_control": {
+    "audiencias": ["familias", "jovenes", "docentes_mentores"],
+    "requiere_coderdojo": ["no_requerido", "recomendado", "exclusivo_dojo"],
+    "estados": ["disponible", "en_desarrollo", "proximamente", "archivado"],
+    "modelos_acceso": ["gratuito", "pago", "benefactor", "hibrido"],
+    "formatos": ["pildora", "autonomo", "taller", "itinerario"]
+  },
+  "cursos": [
+    {
+      "id": "reto-familiar-ia-unesco",
+      "titulo": "Reto Familiar: Alfabetización Mediática e IA",
+      "subtitulo": "5 retos en casa para familias y ninjas",
+      "cuaderno_origen": "Formación Familias — Web GitHub",
+      "estado": "disponible",
+      "destacado": true,
+      "audiencias": ["familias", "jovenes"],
+      "coderdojo": "no_requerido",
+      "edades": { "min": 7, "max": 17, "etiqueta": "Familias & Ninjas" },
+      "formato": "itinerario",
+      "duracion": { "valor": 45, "unidad": "min", "etiqueta": "~45 min" },
+      "nivel": "iniciacion",
+      "tematicas": ["ia", "etica_digital", "unesco"],
+      "acceso": {
+        "modelo": "gratuito",
+        "precio_general_eur": 0,
+        "precio_benefactor_eur": 0,
+        "requiere_inscripcion": false,
+        "metodo_entrega": "web_abierta"
+      },
+      "enlaces": {
+        "principal": "https://bylinedu.github.io/guiaia.html",
+        "aula_classroom": null,
+        "inscripcion": null
+      },
+      "certificacion": {
+        "insignias": ["5 Insignias"],
+        "diploma_autocrat": false
+      },
+      "licencia": "CC BY-NC-SA 4.0",
+      "cta": { "texto": "Comenzar Reto Interactivo", "destino": "principal" }
+    },
+    {
+      "id": "pasaporte-digital-crea-programa",
+      "titulo": "Pasaporte Digital: Crea y Programa tu Futuro",
+      "subtitulo": "Scratch, Tinkercad, micro:bit (MakeCode) y CodeAI en 4 bloques",
+      "cuaderno_origen": "ByLinedu STEAM Lab FORMACIONES",
+      "estado": "proximamente",
+      "destacado": true,
+      "audiencias": ["jovenes"],
+      "coderdojo": "no_requerido",
+      "edades": { "min": 9, "max": 17, "etiqueta": "Jóvenes (Dojo y externos)" },
+      "formato": "autonomo",
+      "duracion": { "valor": 20, "unidad": "h", "etiqueta": "20h (4x5h)" },
+      "nivel": "intermedio",
+      "tematicas": ["scratch", "tinkercad", "microbit", "ia"],
+      "acceso": {
+        "modelo": "hibrido",
+        "precio_general_eur": 105,
+        "precio_benefactor_eur": 40,
+        "nota_precios": "Rango orientativo: 95-115 € general / 35-45 € benefactor",
+        "requiere_inscripcion": true,
+        "metodo_entrega": "classroom_con_clave",
+        "incluye_mentoria_grupal": true
+      },
+      "enlaces": {
+        "principal": null,
+        "aula_classroom": null,
+        "inscripcion": null
+      },
+      "certificacion": {
+        "insignias": ["Certificación de Fluidez Digital"],
+        "diploma_autocrat": true
+      },
+      "licencia": "Propia ByLinedu (materiales base libres)",
+      "cta": { "texto": "Solicitar plaza / info", "destino": "inscripcion" }
+    },
+    {
+      "id": "pasarela-senior-mentores",
+      "titulo": "Pasarela Senior: Mentores Alumni",
+      "subtitulo": "Capacitación y proyectos Pro para acompañar a nuevos ninjas",
+      "cuaderno_origen": "Formación Familias — Web GitHub",
+      "estado": "en_desarrollo",
+      "destacado": false,
+      "audiencias": ["jovenes", "docentes_mentores"],
+      "coderdojo": "recomendado",
+      "edades": { "min": 17, "max": null, "etiqueta": "17+ y Alumni" },
+      "formato": "taller",
+      "duracion": { "valor": null, "unidad": "continuo", "etiqueta": "Continuo" },
+      "nivel": "avanzado",
+      "enfoque_pedagogico": ["#BeCool", "Manos fuera del teclado", "Inclusión Radical"],
+      "acceso": {
+        "modelo": "benefactor",
+        "precio_general_eur": null,
+        "precio_benefactor_eur": 0,
+        "requiere_inscripcion": true,
+        "metodo_entrega": "google_sites_y_forms"
+      },
+      "enlaces": {
+        "principal": null,
+        "aula_classroom": null,
+        "inscripcion": null
+      },
+      "certificacion": {
+        "insignias": ["Inclusive Master"],
+        "diploma_autocrat": true
+      },
+      "licencia": "CC BY-NC-SA 4.0",
+      "cta": { "texto": "Ver requisitos", "destino": "principal" }
+    }
+  ]
+}
