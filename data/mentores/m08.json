@@ -1,0 +1,24 @@
+{
+  "id": "m08",
+  "version": "2026.1",
+  "titulo": "El pulso de los 90 minutos, acogida y cierre",
+  "recurso": {
+    "tipo": "Infografía reservada",
+    "src": "",
+    "descripcion": "IMG-04 · Línea de tiempo de -30 a +90 min con check-in, exhibición y briefing"
+  },
+  "secciones": [
+    {
+      "heading": "Ritmo emocional de la sesión",
+      "parrafos": [
+        "El esquema orientativo (-30 montaje, -15 check-in, 00 bienvenida, +10 rompehielos, +20 creación, +75 exhibición con aplauso, +90 cierre y briefing exprés) aporta previsibilidad y seguridad."
+      ]
+    },
+    {
+      "heading": "Cierre colectivo y lista de espera",
+      "parrafos": [
+        "La exhibición final celebra el proceso con aplauso sin rankings; el briefing breve ajusta la siguiente jornada. En lista de espera cuentan con vía rápida las familias activas en el Banco de Tiempo y los perfiles de Pasarela Senior."
+      ]
+    }
+  ]
+}
