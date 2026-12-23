@@ -1,0 +1,117 @@
+name: Validar catálogo de formaciones
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cursos.json"
+      - "cursos.schema.json"
+      - ".github/workflows/validar-cursos.yml"
+  pull_request:
+    paths:
+      - "cursos.json"
+      - "cursos.schema.json"
+      - ".github/workflows/validar-cursos.yml"
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validar cursos.json y cursos.schema.json
+        run: |
+          python - <<'EOF'
+          import json, re, sys
+
+          with open("cursos.schema.json", encoding="utf-8") as f:
+              schema = json.load(f)
+
+          with open("cursos.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          errors = []
+
+          if not isinstance(data, dict):
+              errors.append("La raíz de cursos.json debe ser un objeto.")
+          meta = data.get("meta") if isinstance(data, dict) else None
+          if not isinstance(meta, dict):
+              errors.append("Falta meta.")
+          else:
+              for k in ("organizacion", "dominio_canonico", "actualizado", "moneda"):
+                  if not meta.get(k):
+                      errors.append(f"Falta meta.{k}.")
+              if meta.get("actualizado") and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(meta["actualizado"])):
+                  errors.append("meta.actualizado debe tener formato YYYY-MM-DD.")
+
+          cursos = data.get("cursos") if isinstance(data, dict) else None
+          if not isinstance(cursos, list) or not cursos:
+              errors.append("cursos debe ser una lista no vacía.")
+              cursos = []
+
+          estados_validos = {"disponible", "en_desarrollo", "proximamente", "archivado"}
+          audiencias_validas = {"familias", "jovenes", "docentes_mentores"}
+          dojo_validos = {"no_requerido", "recomendado", "exclusivo_dojo"}
+          modelos_validos = {"gratuito", "pago", "benefactor", "hibrido"}
+
+          ids = set()
+          for i, c in enumerate(cursos):
+              cid = c.get("id")
+              if not cid or not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*$", str(cid)):
+                  errors.append(f"cursos[{i}]: id inválido ('{cid}').")
+              elif cid in ids:
+                  errors.append(f"ID duplicado: {cid}")
+              ids.add(cid)
+
+              for campo in ("titulo", "subtitulo", "cuaderno_origen", "estado", "coderdojo", "licencia"):
+                  if not c.get(campo):
+                      errors.append(f"{cid}: falta {campo}.")
+
+              estado = c.get("estado")
+              if estado and estado not in estados_validos:
+                  errors.append(f"{cid}: estado no válido ('{estado}').")
+
+              aud = c.get("audiencias")
+              if not isinstance(aud, list) or not aud or not set(aud).issubset(audiencias_validas):
+                  errors.append(f"{cid}: audiencias inválidas.")
+
+              if c.get("coderdojo") not in dojo_validos:
+                  errors.append(f"{cid}: coderdojo inválido.")
+
+              edades = c.get("edades") or {}
+              if not edades.get("etiqueta"):
+                  errors.append(f"{cid}: falta edades.etiqueta.")
+              if edades.get("min") is not None and edades.get("max") is not None:
+                  if edades["min"] > edades["max"]:
+                      errors.append(f"{cid}: edades.min > edades.max.")
+
+              acceso = c.get("acceso") or {}
+              modelo = acceso.get("modelo")
+              if modelo not in modelos_validos:
+                  errors.append(f"{cid}: acceso.modelo inválido.")
+              if modelo == "gratuito" and acceso.get("precio_general_eur") not in (0, None):
+                  errors.append(f"{cid}: curso gratuito con precio_general_eur != 0/null.")
+
+              enlaces = c.get("enlaces") or {}
+              cta = c.get("cta") or {}
+              destino = cta.get("destino")
+              if estado == "disponible":
+                  if modelo == "gratuito" and not enlaces.get("principal"):
+                      errors.append(f"{cid}: disponible y gratuito sin enlaces.principal.")
+                  if destino and not enlaces.get(destino):
+                      errors.append(f"{cid}: disponible sin enlace para cta.destino='{destino}'.")
+
+          if errors:
+              print("❌ Validación fallida:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+
+          print(f"✅ Catálogo válido ({len(cursos)} cursos, schema {schema.get('$id', 'ok')}).")
+          EOF
