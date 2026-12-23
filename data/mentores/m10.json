@@ -1,0 +1,25 @@
+{
+  "id": "m10",
+  "version": "2026.1",
+  "titulo": "Accesibilidad real, ajustes humanos y modelo ECHO",
+  "recurso": {
+    "tipo": "Infografía reservada",
+    "src": "",
+    "descripcion": "IMG-05-BIS · Síntesis del modelo ECHO y los tres lemas oficiales"
+  },
+  "secciones": [
+    {
+      "heading": "Persona primero, apoyos y Peanut.js",
+      "cita": "«La diversidad no es un reto, es nuestra identidad.»",
+      "parrafos": [
+        "Cuidamos el lenguaje centrado en la persona, la confidencialidad de datos sensibles, la Calm Zone y los ajustes para perfiles TEA/NEAE. Los perros de asistencia no se tocan ni se distraen, y bajo el criterio Peanut.js no se reparten alimentos ni alérgenos sin autorización previa."
+      ]
+    },
+    {
+      "heading": "Modelo ECHO y tres lemas de comunidad",
+      "parrafos": [
+        "El cierre integra el enfoque ECHO y los tres lemas del Dojo: Sé Guay (Be Cool), Pregunta a 3 luego a mí, y Si lo creaste puedes jugarlo."
+      ]
+    }
+  ]
+}
