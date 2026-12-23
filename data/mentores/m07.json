@@ -1,0 +1,24 @@
+{
+  "id": "m07",
+  "version": "2026.1",
+  "titulo": "Familias, estancia, Banco de Tiempo y benefactores",
+  "recurso": {
+    "tipo": "Vídeo corto reservado",
+    "src": "",
+    "descripcion": "VID-02 · Acogida familiar, Banco de Tiempo y precaución con el agua"
+  },
+  "secciones": [
+    {
+      "heading": "Normas de estancia y convivencia",
+      "parrafos": [
+        "Con Ninjas menores de 13 años las familias deben permanecer obligatoriamente durante toda la sesión; con mayores de 13 se recomienda estar cerca y localizables. El agua debe mantenerse siempre lejos de los equipos."
+      ]
+    },
+    {
+      "heading": "Benefactores y Guía de Oro para adultos",
+      "parrafos": [
+        "Además del Banco de Tiempo, los Familiares Benefactores ayudan a sostener la inclusión de colectivos vulnerables. La Guía de Oro recuerda a los adultos fomentar la imaginación, normalizar errores y guiar sin hacer el trabajo por el Ninja."
+      ]
+    }
+  ]
+}
