@@ -1,0 +1,25 @@
+{
+  "id": "m09",
+  "version": "2026.1",
+  "titulo": "5 principios, manos fuera del teclado y límites rojos",
+  "recurso": {
+    "tipo": "Infografía reservada",
+    "src": "",
+    "descripcion": "IMG-05 · Límites relacionales y lema Manos fuera del teclado"
+  },
+  "secciones": [
+    {
+      "heading": "Cinco principios y Regla Suprema",
+      "cita": "«¡Sé práctico, pero mantén las manos FUERA del teclado y del ratón!»",
+      "parrafos": [
+        "Modelado, conexión humana, aprendizaje entre pares, método inductivo y proyectos con sentido se resumen en no quitar el teclado ni el ratón: preguntar y orientar para que el Ninja mantenga la autoría."
+      ]
+    },
+    {
+      "heading": "Código de Conducta y líneas rojas",
+      "parrafos": [
+        "Queda prohibido quedarse a solas con menores en espacios cerrados, generar favoritismos, usar redes sociales personales para contactar con Ninjas o realizar desplazamientos a solas sin protocolo."
+      ]
+    }
+  ]
+}
