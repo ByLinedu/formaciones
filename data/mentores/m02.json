@@ -1,0 +1,26 @@
+{
+  "id": "m02",
+  "version": "2026.1",
+  "titulo": "La tribu del Dojo, Pasarela Senior y Banco de Tiempo",
+  "recurso": {
+    "tipo": "Infografía reservada",
+    "src": "",
+    "descripcion": "IMG-01-BIS · Mapa relacional de Ninjas, Mentores/as, Champions, Pasarela Senior y Banco de Tiempo"
+  },
+  "secciones": [
+    {
+      "heading": "Roles que sostienen el club",
+      "cita": "«CoderDojo es gratuito, pero requiere esfuerzo.» — Bill Liao",
+      "parrafos": [
+        "En CoderDojo València nadie trabaja en compartimentos estancos. Los Ninjas (7–17 años) son el centro del club; los Champions coordinan la logística y el buen funcionamiento sin necesidad de programar; los Mentores/as acompañan desde el soporte técnico o desde el impulso emocional.",
+        "La Pasarela Senior actúa como puente para jóvenes veteranos y talento hacia la mentoría, la universidad o el empleo, manteniendo vivo el relevo generacional."
+      ]
+    },
+    {
+      "heading": "Banco de Tiempo y participación compartida",
+      "parrafos": [
+        "El Banco de Tiempo permite que las familias y la comunidad aporten horas de apoyo en recepción, difusión, montaje o coordinación, haciendo sostenible un espacio gratuito y abierto."
+      ]
+    }
+  ]
+}
