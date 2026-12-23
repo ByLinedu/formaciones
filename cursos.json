@@ -83,6 +83,37 @@
       "licencia": "Propia ByLinedu (materiales base libres)",
       "cta": { "texto": "Solicitar plaza / info", "destino": "inscripcion" }
     },
+
+    {
+  "id": "labia-familias-ninjas",
+  "titulo": "LabIA: Laboratorio Familiar y Ninjas",
+  "subtitulo": "Exploración práctica de inteligencia artificial para hacer en familia y en el Dojo.",
+  "cuaderno_origen": "ByLinedu STEAM Lab FORMACIONES",
+  "estado": "proximamente",
+  "destacado": true,
+  "audiencias": ["familias", "jovenes"],
+  "coderdojo": "no_requerido",
+  "edades": { "min": 7, "max": 17, "etiqueta": "Familias & Ninjas" },
+  "formato": "taller",
+  "duracion": { "valor": null, "unidad": "continuo", "etiqueta": "Próximamente" },
+  "nivel": "iniciacion",
+  "tematicas": ["ia", "labia", "familias"],
+  "acceso": {
+    "modelo": "hibrido",
+    "precio_general_eur": null,
+    "precio_benefactor_eur": null,
+    "requiere_inscripcion": true,
+    "metodo_entrega": "web_abierta"
+  },
+  "enlaces": {
+    "principal": "https://bylinedu.github.io/formaciones/labia.html",
+    "aula_classroom": null,
+    "inscripcion": "https://bylinedu.org/colabora/"
+  },
+  "certificacion": { "insignias": [], "diploma_autocrat": false },
+  "licencia": "CC BY-NC-SA 4.0",
+  "cta": { "texto": "Próximamente", "destino": "principal" }
+}
     {
       "id": "pasarela-senior-mentores",
       "titulo": "Pasarela Senior: Mentores Alumni",
