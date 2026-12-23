@@ -105,7 +105,7 @@
         "metodo_entrega": "web_abierta"
       },
       "enlaces": {
-        "principal": "https://bylinedu.github.io/formaciones/labia.html",
+        "principal": "https://bylinedu.github.io/formaciones/labia",
         "aula_classroom": null,
         "inscripcion": "https://bylinedu.org/colabora/"
       },
@@ -114,19 +114,19 @@
       "cta": { "texto": "Próximamente", "destino": "principal" }
     },
     {
-      "id": "pasarela-senior-mentores",
-      "titulo": "Pasarela Senior: Mentores Alumni",
-      "subtitulo": "Capacitación y proyectos Pro para acompañar a nuevos ninjas",
+      "id": "capacitacion-mentores-pasarela-senior",
+      "titulo": "Capacitación de Mentores y Pasarela Senior",
+      "subtitulo": "Gratuito con compromiso de voluntariado firmado: ética, inclusión, seguridad y práctica en CoderDojo",
       "cuaderno_origen": "Formación Familias — Web GitHub",
       "estado": "en_desarrollo",
-      "destacado": false,
-      "audiencias": ["jovenes", "docentes_mentores"],
+      "destacado": true,
+      "audiencias": ["docentes_mentores", "jovenes"],
       "coderdojo": "recomendado",
-      "edades": { "min": 17, "max": null, "etiqueta": "17+ y Alumni" },
-      "formato": "taller",
-      "duracion": { "valor": null, "unidad": "continuo", "etiqueta": "Continuo" },
-      "nivel": "avanzado",
-      "enfoque_pedagogico": ["#BeCool", "Manos fuera del teclado", "Inclusión Radical"],
+      "edades": { "min": 17, "max": null, "etiqueta": "17+ · Mentores, Alumni y voluntarios" },
+      "formato": "itinerario",
+      "duracion": { "valor": null, "unidad": "continuo", "etiqueta": "Por módulos + práctica" },
+      "nivel": "intermedio",
+      "tematicas": ["voluntariado", "mentoria", "inclusion", "seguridad_digital", "ia"],
       "acceso": {
         "modelo": "benefactor",
         "precio_general_eur": null,
@@ -140,11 +140,11 @@
         "inscripcion": "https://bylinedu.org/colabora/"
       },
       "certificacion": {
-        "insignias": ["Inclusive Master"],
+        "insignias": ["Mentor Validado", "Inclusive Master"],
         "diploma_autocrat": true
       },
       "licencia": "CC BY-NC-SA 4.0",
-      "cta": { "texto": "Ver requisitos", "destino": "principal" }
+      "cta": { "texto": "Compromiso y acceso", "destino": "inscripcion" }
     }
   ]
 }
