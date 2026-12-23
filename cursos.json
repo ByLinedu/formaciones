@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "meta": {
     "organizacion": "ByLinedu",
-    "dominio_canonico": "https://bylinedu.org/formaciones/",
+    "dominio_canonico": "https://bylinedu.org/colabora/",
     "origen_repo": "https://bylinedu.github.io/formaciones/",
     "actualizado": "2026-12-23",
     "moneda": "EUR"
