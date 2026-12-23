@@ -1,0 +1,26 @@
+{
+  "id": "m05",
+  "version": "2026.1",
+  "titulo": "Universo Ninja, inscripción y cuidado digital",
+  "recurso": {
+    "tipo": "Infografía reservada",
+    "src": "",
+    "descripcion": "IMG-03 · Escena de escucha cercana y acompañamiento seguro en el Dojo"
+  },
+  "secciones": [
+    {
+      "heading": "Inscripción y autonomía por edad",
+      "cita": "«Si puedes crear tecnología, puedes cambiar el mundo.» — Susan Wojcicki",
+      "parrafos": [
+        "Los menores de 14 años se inscriben mediante madre, padre o tutor/a; a partir de los 14 años cuentan con autonomía digital conforme al marco de inscripción."
+      ]
+    },
+    {
+      "heading": "Privacidad, redes y escalado ante incidencias",
+      "parrafos": [
+        "En ciberseguridad cotidiana promovemos contraseñas robustas, 2FA y respeto mutuo. Si un Ninja plantea publicar una foto o dato que expone ubicación, privacidad o puede avergonzar a alguien, no se comparte.",
+        "Si un joven relata acoso o una situación incómoda en línea, se escucha con calma y se escala de inmediato al Champion o coordinación."
+      ]
+    }
+  ]
+}
