@@ -19,7 +19,6 @@
       --accent: #ffc887;
       --border: #dde5ee;
       --ok: #26995c;
-      --soon: #f3a638;
     }
     * { box-sizing: border-box; }
     body {
@@ -233,7 +232,7 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand-link" href="https://bylinedu.org/formaciones/">
+      <a class="brand-link" href="https://bylinedu.org/colabora/">
         <img src="https://bylinedu.github.io/formaciones/logo.svg" alt="Logo ByLinedu" />
         <div>
           <div class="brand-title">ByLinedu Formaciones</div>
@@ -254,7 +253,7 @@
     <section class="quick-entry" aria-label="Acceso rápido">
       <button type="button" class="quick-card" id="quick-familias">
         <h2 data-i18n="q_fam_title">Familias</h2>
-        <p data-i18n="q_fam_desc">Retos en casa, IA responsable y acompañamientos gratuitos o con aporte.</p>
+        <p data-i18n="q_fam_desc">Retos en casa, IA responsable y rutas gratuitas o con aporte.</p>
       </button>
       <button type="button" class="quick-card jovenes" id="quick-jovenes">
         <h2 data-i18n="q_jov_title">Jóvenes (CoderDojo y externos)</h2>
@@ -282,4 +281,236 @@
         <select id="f-acceso">
           <option value="" data-i18n="opt_all">Todos</option>
           <option value="gratuito" data-i18n="acc_free">Gratuito</option>
-          <option value="h
+          <option value="hibrido" data-i18n="acc_hyb">Híbrido</option>
+          <option value="pago" data-i18n="acc_paid">De pago</option>
+          <option value="benefactor" data-i18n="acc_ben">Benefactor</option>
+        </select>
+      </label>
+      <label>
+        CoderDojo
+        <select id="f-dojo">
+          <option value="" data-i18n="opt_any">Cualquiera</option>
+          <option value="no_requerido" data-i18n="dojo_open">Abierto (no requerido)</option>
+          <option value="recomendado" data-i18n="dojo_rec">Recomendado</option>
+          <option value="exclusivo_dojo" data-i18n="dojo_exc">Exclusivo Dojo</option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="f_search">Buscar</span>
+        <input id="f-q" type="search" placeholder="IA, Scratch, micro:bit..." />
+      </label>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="https://bylinedu.org" target="_blank" rel="noopener">bylinedu.org</a>
+    </div>
+  </footer>
+
+  <script>
+    const COLABORA_URL = "https://bylinedu.org/colabora/";
+    const I18N = {
+      es: {
+        tagline: "Innovación Educativa & Tecnología Inclusiva",
+        search_ph: "IA, Scratch, micro:bit...",
+        q_fam_title: "Familias",
+        q_fam_desc: "Retos en casa, IA responsable y rutas gratuitas o con aporte.",
+        q_jov_title: "Jóvenes (CoderDojo y externos)",
+        q_jov_desc: "Scratch, Tinkercad, micro:bit, IA y rutas abiertas a toda la juventud.",
+        catalog_title: "Catálogo de Itinerarios",
+        f_aud: "Audiencia", f_acc: "Acceso", f_search: "Buscar",
+        opt_all: "Todas", opt_any: "Cualquiera", opt_fam: "Familias", opt_jov: "Jóvenes", opt_doc: "Docentes / Mentores",
+        aud_familias: "Familias", aud_jovenes: "Jóvenes", aud_docentes_mentores: "Docentes / Mentores",
+        acc_free: "Gratuito", acc_hyb: "Híbrido", acc_paid: "De pago", acc_ben: "Benefactor",
+        dojo_open: "Abierto (no requerido)", dojo_rec: "Recomendado", dojo_exc: "Exclusivo Dojo",
+        st_disponible: "Disponible", st_proximamente: "Próximamente", st_en_desarrollo: "En desarrollo", st_archivado: "Archivado",
+        lvl_iniciacion: "Iniciación", lvl_intermedio: "Intermedio", lvl_avanzado: "Avanzado",
+        free: "Gratuito",
+        price_both: (g, b) => `${g} € general · ${b} € benefactor`,
+        price_one: (g) => `${g} €`,
+        price_collab: "Aporte / colaboración",
+        cta_soon: "Próximamente",
+        cta_collab: "Inscripción / Colabora →",
+        empty: "No hay itinerarios con estos filtros.",
+        count: (n, t) => `${n} de ${t} itinerarios`,
+        updated: (d) => `Actualizado: ${d}`
+      },
+      val: {
+        tagline: "Innovació Educativa i Tecnologia Inclusiva",
+        search_ph: "IA, Scratch, micro:bit...",
+        q_fam_title: "Famílies",
+        q_fam_desc: "Reptes a casa, IA responsable i rutes gratuïtes o amb aportació.",
+        q_jov_title: "Joves (CoderDojo i externs)",
+        q_jov_desc: "Scratch, Tinkercad, micro:bit, IA i rutes obertes a tota la joventut.",
+        catalog_title: "Catàleg d'Itineraris",
+        f_aud: "Audiència", f_acc: "Accés", f_search: "Buscar",
+        opt_all: "Totes", opt_any: "Qualsevol", opt_fam: "Famílies", opt_jov: "Joves", opt_doc: "Docents / Mentors",
+        aud_familias: "Famílies", aud_jovenes: "Joves", aud_docentes_mentores: "Docents / Mentors",
+        acc_free: "Gratuït", acc_hyb: "Híbrid", acc_paid: "De pagament", acc_ben: "Benefactor",
+        dojo_open: "Obert (no requerit)", dojo_rec: "Recomanat", dojo_exc: "Exclusiu Dojo",
+        st_disponible: "Disponible", st_proximamente: "Pròximament", st_en_desarrollo: "En desenvolupament", st_archivado: "Arxivat",
+        lvl_iniciacion: "Iniciació", lvl_intermedio: "Intermedi", lvl_avanzado: "Avançat",
+        free: "Gratuït",
+        price_both: (g, b) => `${g} € general · ${b} € benefactor`,
+        price_one: (g) => `${g} €`,
+        price_collab: "Aportació / col·laboració",
+        cta_soon: "Pròximament",
+        cta_collab: "Inscripció / Col·labora →",
+        empty: "No hi ha itineraris amb estos filtres.",
+        count: (n, t) => `${n} de ${t} itineraris`,
+        updated: (d) => `Actualitzat: ${d}`
+      }
+    };
+
+    const LABIA_FALLBACK = {
+      id: "labia-familias-ninjas",
+      titulo: "LabIA: Laboratorio Familiar y Ninjas",
+      subtitulo: "Exploración práctica de inteligencia artificial para hacer en familia y en el Dojo.",
+      estado: "proximamente",
+      audiencias: ["familias", "jovenes"],
+      coderdojo: "no_requerido",
+      edades: { etiqueta: "Familias & Ninjas" },
+      duracion: { etiqueta: "Próximamente" },
+      nivel: "iniciacion",
+      tematicas: ["ia", "labia", "familias"],
+      acceso: { modelo: "hibrido", precio_general_eur: null, precio_benefactor_eur: null },
+      enlaces: { principal: "https://bylinedu.github.io/formaciones/labia.html", inscripcion: COLABORA_URL },
+      cta: { texto: "Próximamente", destino: "principal" }
+    };
+
+    const state = { lang: "es", cursos: [], metaDate: "", audiencia: "", acceso: "", dojo: "", q: "" };
+    const $ = (id) => document.getElementById(id);
+
+    function applyI18n() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === "val" ? "ca" : "es";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (typeof t[key] === "string") el.textContent = t[key];
+      });
+      $("f-q").placeholder = t.search_ph;
+      if (state.metaDate) $("updated").textContent = t.updated(state.metaDate);
+    }
+
+    function formatPrecio(acceso = {}) {
+      const t = I18N[state.lang];
+      if (acceso.modelo === "gratuito") return t.free;
+      const g = acceso.precio_general_eur;
+      const b = acceso.precio_benefactor_eur;
+      if (g != null && b != null) return t.price_both(g, b);
+      if (g != null) return t.price_one(g);
+      return t.price_collab;
+    }
+
+    function resolveAction(curso) {
+      const t = I18N[state.lang];
+      const modelo = curso.acceso?.modelo || "gratuito";
+      if (curso.estado === "proximamente" || curso.estado === "en_desarrollo" || curso.estado === "archivado") {
+        return { url: null, label: t.cta_soon, disabled: true, cls: "disabled" };
+      }
+      if (modelo === "pago" || modelo === "benefactor" || modelo === "hibrido") {
+        return { url: curso.enlaces?.inscripcion || COLABORA_URL, label: t.cta_collab, disabled: false, cls: "secondary" };
+      }
+      const url = curso.enlaces?.principal || null;
+      return url
+        ? { url, label: `${curso.cta?.texto || "Comenzar"} →`, disabled: false, cls: "" }
+        : { url: null, label: t.cta_soon, disabled: true, cls: "disabled" };
+    }
+
+    function render() {
+      const t = I18N[state.lang];
+      const q = state.q.trim().toLowerCase();
+      const list = state.cursos.filter((c) => {
+        if (state.audiencia && !(c.audiencias || []).includes(state.audiencia)) return false;
+        if (state.acceso && c.acceso?.modelo !== state.acceso) return false;
+        if (state.dojo && c.coderdojo !== state.dojo) return false;
+        if (q) {
+          const hay = [c.titulo, c.subtitulo, ...(c.tematicas || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $("count").textContent = t.count(list.length, state.cursos.length);
+      const accMap = { gratuito: t.acc_free, hibrido: t.acc_hyb, pago: t.acc_paid, benefactor: t.acc_ben };
+
+      $("grid").innerHTML = list.length
+        ? list.map((c) => {
+            const st = c.estado || "disponible";
+            const stLabel = t[`st_${st}`] || st;
+            const modLabel = accMap[c.acceso?.modelo] || "";
+            const audLabel = (c.audiencias || []).map((a) => t[`aud_${a}`] || a).join(" · ");
+            const lvlLabel = t[`lvl_${c.nivel}`] || c.nivel || "";
+            const act = resolveAction(c);
+            return `
+              <article class="card">
+                <div class="card-hero">
+                  <span class="status-pill ${st}">● ${stLabel}</span>
+                  <span class="access-tag">${modLabel}</span>
+                </div>
+                <div class="card-body">
+                  <div class="kicker">${audLabel}</div>
+                  <h3>${c.titulo}</h3>
+                  <p class="sub">${c.subtitulo || ""}</p>
+                  <ul class="specs">
+                    <li>${c.edades?.etiqueta || ""}</li>
+                    <li>${c.duracion?.etiqueta || ""}</li>
+                    <li>${lvlLabel}</li>
+                  </ul>
+                  <div class="price-line">${formatPrecio(c.acceso)}</div>
+                  <a class="cta ${act.cls}" ${act.url ? `href="${act.url}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${act.label}</a>
+                </div>
+              </article>
+            `;
+          }).join("")
+        : `<p>${t.empty}</p>`;
+    }
+
+    async function init() {
+      applyI18n();
+      try {
+        const res = await fetch("./cursos.json", { cache: "no-store" });
+        const data = await res.json();
+        const cursos = Array.isArray(data.cursos) ? [...data.cursos] : [];
+        if (!cursos.some((c) => c.id === LABIA_FALLBACK.id || (c.enlaces?.principal || "").includes("labia.html"))) {
+          cursos.push(LABIA_FALLBACK);
+        }
+        state.cursos = cursos;
+        state.metaDate = data.meta?.actualizado || "";
+        applyI18n();
+      } catch {
+        state.cursos = [LABIA_FALLBACK];
+      }
+      render();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        applyI18n();
+        render();
+      });
+    });
+
+    const jumpToCatalog = (aud) => {
+      state.audiencia = aud;
+      $("f-audiencia").value = aud;
+      render();
+      document.querySelector(".section-head").scrollIntoView({ behavior: "smooth" });
+    };
+    $("quick-familias").addEventListener("click", () => jumpToCatalog("familias"));
+    $("quick-jovenes").addEventListener("click", () => jumpToCatalog("jovenes"));
+
+    $("f-audiencia").addEventListener("change", (e) => { state.audiencia = e.target.value; render(); });
+    $("f-acceso").addEventListener("change", (e) => { state.acceso = e.target.value; render(); });
+    $("f-dojo").addEventListener("change", (e) => { state.dojo = e.target.value; render(); });
+    $("f-q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+
+    init();
+  </script>
+</body>
+</html>
