@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formaciones · ByLinedu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --ink: #132238;
+      --muted: #52637a;
+      --brand: #7db4dc;
+      --brand-ink: #0c2b45;
+      --accent: #ffc887;
+      --border: #dce6f0;
+      --ok: #1f7a4c;
+      --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Roboto", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--brand) 0%, #5c99c7 100%);
+      color: var(--brand-ink);
+      padding: 2.25rem 1.25rem;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      letter-spacing: 0.03em;
+    }
+    .lead { margin: 0; max-width: 65ch; font-size: 1.02rem; }
+    main { padding: 1.75rem 1.25rem 3rem; }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+    select, input {
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e9f2f9;
+      color: var(--brand-ink);
+    }
+    .badge.gratuito { background: #e3f5ec; color: var(--ok); }
+    .badge.pago, .badge.hibrido { background: #fff1dc; color: var(--warn); }
+    .badge.benefactor { background: var(--accent); color: #2b1d07; }
+    .card h2 { margin: 0; font-size: 1.15rem; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .specs {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .price { font-weight: 700; font-size: 0.95rem; margin-top: auto; padding-top: 0.35rem; }
+    .cta {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 9px;
+      background: var(--brand-ink);
+      color: #fff;
+    }
+    .cta.disabled {
+      background: #cbd5e1;
+      color: #475569;
+      pointer-events: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>ByLinedu · Formaciones</h1>
+      <p class="lead">Itinerarios de alfabetización digital, IA y creación STEAM para familias y jóvenes (CoderDojo y externos).</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="filters" aria-label="Filtros del catálogo">
+      <label>
+        Audiencia
+        <select id="f-audiencia">
+          <option value="">Todas</option>
+          <option value="familias">Familias</option>
+          <option value="jovenes">Jóvenes</option>
+          <option value="docentes_mentores">Docentes / Mentores</option>
+        </select>
+      </label>
+      <label>
+        Acceso
+        <select id="f-acceso">
+          <option value="">Todos</option>
+          <option value="gratuito">Gratuito</option>
+          <option value="hibrido">Híbrido</option>
+          <option value="pago">De pago</option>
+          <option value="benefactor">Benefactor</option>
+        </select>
+      </label>
+      <label>
+        CoderDojo
+        <select id="f-dojo">
+          <option value="">Cualquiera</option>
+          <option value="no_requerido">Abierto (no requerido)</option>
+          <option value="recomendado">Recomendado</option>
+          <option value="exclusivo_dojo">Exclusivo Dojo</option>
+        </select>
+      </label>
+      <label>
+        Buscar
+        <input id="f-q" type="search" placeholder="Scratch, IA, micro:bit..." />
+      </label>
+    </section>
+
+    <div class="meta-bar">
+      <span id="count">Cargando catálogo…</span>
+      <span id="updated"></span>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="wrap">ByLinedu · Catálogo alimentado desde <code>cursos.json</code></div>
+  </footer>
+
+  <script>
+    const state = { cursos: [], audiencia: "", acceso: "", dojo: "", q: "" };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatPrecio(acceso = {}) {
+      if (acceso.modelo === "gratuito") return "Gratuito";
+      const g = acceso.precio_general_eur;
+      const b = acceso.precio_benefactor_eur;
+      if (g != null && b != null) return `${g} € general · ${b} € benefactor`;
+      if (g != null) return `${g} €`;
+      if (b === 0) return "Aporte benefactor / becado";
+      return "Consultar condiciones";
+    }
+
+    function resolverCta(curso) {
+      const destino = curso.cta?.destino || "principal";
+      const url = curso.enlaces?.[destino] || curso.enlaces?.principal || curso.enlaces?.inscripcion || null;
+      const texto = curso.cta?.texto || "Ver más";
+      return { url, texto };
+    }
+
+    function render() {
+      const q = state.q.trim().toLowerCase();
+      const filtrados = state.cursos.filter((c) => {
+        if (state.audiencia && !(c.audiencias || []).includes(state.audiencia)) return false;
+        if (state.acceso && c.acceso?.modelo !== state.acceso) return false;
+        if (state.dojo && c.coderdojo !== state.dojo) return false;
+        if (q) {
+          const hay = [c.titulo, c.subtitulo, ...(c.tematicas || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $("count").textContent = `${filtrados.length} de ${state.cursos.length} formaciones`;
+      const grid = $("grid");
+
+      if (!filtrados.length) {
+        grid.innerHTML = `<p>No hay formaciones con esos filtros.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map((c) => {
+        const modelo = c.acceso?.modelo || "gratuito";
+        const { url, texto } = resolverCta(c);
+        const disabled = !url || c.estado === "archivado";
+        return `
+          <article class="card">
+            <div class="badges">
+              <span class="badge ${modelo}">${modelo}</span>
+              <span class="badge">${c.estado || "borrador"}</span>
+              ${(c.audiencias || []).map(a => `<span class="badge">${a}</span>`).join("")}
+            </div>
+            <h2>${c.titulo}</h2>
+            <p class="sub">${c.subtitulo || ""}</p>
+            <ul class="specs">
+              <li>${c.edades?.etiqueta || ""}</li>
+              <li>${c.duracion?.etiqueta || ""}</li>
+              <li>Nivel: ${c.nivel || "-"}</li>
+            </ul>
+            <div class="price">${formatPrecio(c.acceso)}</div>
+            <a class="cta ${disabled ? "disabled" : ""}" href="${url || "#"}" ${url ? 'target="_blank" rel="noopener"' : 'aria-disabled="true"'}>
+              ${disabled && c.estado === "proximamente" ? "Próximamente" : texto}
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./cursos.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.cursos = Array.isArray(data.cursos) ? data.cursos : [];
+        if (data.meta?.actualizado) $("updated").textContent = `Actualizado: ${data.meta.actualizado}`;
+        render();
+      } catch (err) {
+        $("count").textContent = "Error al cargar cursos.json";
+        $("grid").innerHTML = `<p>No se pudo leer <code>cursos.json</code> (${err.message}).</p>`;
+      }
+    }
+
+    $("f-audiencia").addEventListener("change", (e) => { state.audiencia = e.target.value; render(); });
+    $("f-acceso").addEventListener("change", (e) => { state.acceso = e.target.value; render(); });
+    $("f-dojo").addEventListener("change", (e) => { state.dojo = e.target.value; render(); });
+    $("f-q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+
+    init();
+  </script>
+</body>
+</html>
