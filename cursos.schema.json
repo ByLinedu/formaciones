@@ -1,35 +1,100 @@
-import fs from "node:fs";
-import Ajv2020 from "ajv/dist/2020.js";
-import addFormats from "ajv-formats";
-
-const data = JSON.parse(fs.readFileSync("cursos.json", "utf8"));
-const schema = JSON.parse(fs.readFileSync("cursos.schema.json", "utf8"));
-
-const ajv = new Ajv2020({ allErrors: true });
-addFormats(ajv);
-const validate = ajv.compile(schema);
-
-const errors = [];
-if (!validate(data)) {
-  errors.push(...validate.errors.map(e => `${e.instancePath || "/"}: ${e.message}`));
-}
-
-const ids = new Set();
-for (const c of data.cursos ?? []) {
-  if (ids.has(c.id)) errors.push(`ID duplicado: ${c.id}`);
-  ids.add(c.id);
-
-  if (c.edades?.min != null && c.edades?.max != null && c.edades.min > c.edades.max) {
-    errors.push(`${c.id}: edades.min (${c.edades.min}) > edades.max (${c.edades.max})`);
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bylinedu.org/schemas/cursos.schema.json",
+  "type": "object",
+  "required": ["meta", "cursos"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["organizacion", "dominio_canonico", "actualizado", "moneda"],
+      "properties": {
+        "organizacion": { "type": "string", "minLength": 1 },
+        "dominio_canonico": { "type": "string", "format": "uri" },
+        "actualizado": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "moneda": { "const": "EUR" }
+      }
+    },
+    "cursos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "titulo", "subtitulo", "cuaderno_origen", "estado",
+          "audiencias", "coderdojo", "edades", "formato", "duracion",
+          "nivel", "acceso", "enlaces", "licencia", "cta"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "titulo": { "type": "string", "minLength": 3 },
+          "subtitulo": { "type": "string", "minLength": 3 },
+          "cuaderno_origen": {
+            "enum": [
+              "Formación Familias — Web GitHub",
+              "ByLinedu STEAM Lab FORMACIONES"
+            ]
+          },
+          "estado": { "enum": ["disponible", "en_desarrollo", "proximamente", "archivado"] },
+          "audiencias": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["familias", "jovenes", "docentes_mentores"] }
+          },
+          "coderdojo": { "enum": ["no_requerido", "recomendado", "exclusivo_dojo"] },
+          "edades": {
+            "type": "object",
+            "required": ["etiqueta"],
+            "properties": {
+              "min": { "type": ["integer", "null"], "minimum": 0 },
+              "max": { "type": ["integer", "null"], "minimum": 0 },
+              "etiqueta": { "type": "string", "minLength": 1 }
+            }
+          },
+          "formato": { "enum": ["pildora", "autonomo", "taller", "itinerario"] },
+          "duracion": {
+            "type": "object",
+            "required": ["etiqueta"],
+            "properties": {
+              "valor": { "type": ["number", "null"], "minimum": 0 },
+              "unidad": { "enum": ["min", "h", "continuo"] },
+              "etiqueta": { "type": "string", "minLength": 1 }
+            }
+          },
+          "nivel": { "enum": ["iniciacion", "intermedio", "avanzado"] },
+          "acceso": {
+            "type": "object",
+            "required": ["modelo", "requiere_inscripcion", "metodo_entrega"],
+            "properties": {
+              "modelo": { "enum": ["gratuito", "pago", "benefactor", "hibrido"] },
+              "precio_general_eur": { "type": ["number", "null"], "minimum": 0 },
+              "precio_benefactor_eur": { "type": ["number", "null"], "minimum": 0 },
+              "requiere_inscripcion": { "type": "boolean" },
+              "metodo_entrega": {
+                "enum": ["web_abierta", "classroom_con_clave", "google_sites_y_forms"]
+              }
+            }
+          },
+          "enlaces": {
+            "type": "object",
+            "required": ["principal", "inscripcion"],
+            "properties": {
+              "principal": { "type": ["string", "null"] },
+              "aula_classroom": { "type": ["string", "null"] },
+              "inscripcion": { "type": ["string", "null"] }
+            }
+          },
+          "licencia": { "type": "string", "minLength": 3 },
+          "cta": {
+            "type": "object",
+            "required": ["texto", "destino"],
+            "properties": {
+              "texto": { "type": "string", "minLength": 2 },
+              "destino": { "enum": ["principal", "inscripcion", "aula_classroom"] }
+            }
+          }
+        }
+      }
+    }
   }
-  const dest = c.cta?.destino;
-  if (c.estado === "disponible" && dest && !c.enlaces?.[dest]) {
-    errors.push(`${c.id}: estado "disponible" sin enlace para cta.destino="${dest}"`);
-  }
 }
-
-if (errors.length) {
-  console.error("❌ Validación fallida:\n- " + errors.join("\n- "));
-  process.exit(1);
-}
-console.log(`✅ cursos.json válido (${data.cursos.length} cursos).`);
