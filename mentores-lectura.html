@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lectura del bloque · Capacitación de Mentores · ByLinedu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --ink: #1b2838;
+      --muted: #5e6d80;
+      --brand: #7db4dc;
+      --brand-deep: #1e6fa8;
+      --brand-panel: #1f74b2;
+      --accent: #ffc887;
+      --border: #dde5ee;
+      --ok: #1f7a4c;
+      --ok-bg: #ecf9f1;
+      --warn: #8a4b00;
+      --warn-bg: #fff6ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Roboto", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+    }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link img { height: 42px; width: auto; display: block; }
+    .brand-title { font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 0.95rem; }
+    .becool {
+      background: #fff3e3;
+      color: var(--warn);
+      border: 1px solid var(--accent);
+      font-family: "Orbitron", sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .reader-bar {
+      position: sticky;
+      top: 68px;
+      z-index: 15;
+      background: #eef4f9;
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0;
+      font-size: 0.85rem;
+    }
+    .reader-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .r-progress { flex: 1; height: 8px; background: #d6e2ec; border-radius: 999px; overflow: hidden; }
+    .r-progress > div { height: 100%; width: 0%; background: var(--brand-deep); transition: width 0.2s ease; }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 1.5rem 0;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(27, 40, 56, 0.05);
+    }
+    .sheet-hero {
+      background: linear-gradient(135deg, var(--brand-panel) 0%, var(--brand) 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+    }
+    .sheet-hero .meta { font-size: 0.8rem; opacity: 0.92; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .sheet-hero h1 { margin: 0.35rem 0 0; font-size: 1.45rem; line-height: 1.25; }
+
+    .sheet-body { padding: 1.5rem; }
+    .media-box {
+      border: 1px dashed var(--brand-deep);
+      background: #f5f9fc;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.35rem;
+      text-align: center;
+    }
+    .media-box img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto 0.5rem; }
+    .media-caption { font-size: 0.86rem; color: var(--muted); }
+
+    .sec { margin-bottom: 1.5rem; }
+    .sec h2 { margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--brand-deep); }
+    .sec blockquote {
+      margin: 0.5rem 0 0.85rem;
+      padding: 0.7rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: #fffaf2;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    .sec p { margin: 0 0 0.75rem; }
+
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0 1.1rem;
+      font-size: 0.92rem;
+    }
+    table.cmp th, table.cmp td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.cmp th { background: #eef4f9; color: var(--ink); }
+
+    .gate {
+      border-top: 1px solid var(--border);
+      padding-top: 1.15rem;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.95rem; cursor: pointer; }
+    .btn {
+      align-self: flex-start;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.75rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: var(--brand-deep);
+      color: #fff;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .status { font-size: 0.9rem; color: var(--ok); font-weight: 700; min-height: 1.3em; }
+    .notice { background: var(--warn-bg); border: 1px solid var(--accent); color: var(--warn); padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.9rem; }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--brand-deep); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./mentores.html">
+        <img src="https://bylinedu.github.io/formaciones/logo.svg" alt="Logo ByLinedu" />
+        <span class="brand-title">ByLinedu · Lectura</span>
+      </a>
+      <span class="becool">#BeCool</span>
+    </div>
+  </header>
+
+  <div class="reader-bar">
+    <div class="wrap reader-bar-inner">
+      <span id="r-label">Lectura: 0%</span>
+      <div class="r-progress"><div id="r-bar"></div></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <article class="sheet">
+      <div class="sheet-hero">
+        <div class="meta" id="doc-meta">Cargando bloque…</div>
+        <h1 id="doc-title">Manual de capacitación · Lectura comprensiva</h1>
+      </div>
+      <div class="sheet-body">
+        <p class="notice">
+          El PDF íntegro del Manual de Capacitación se entrega en el correo de alta de mentor/voluntario. Esta ventana reúne la lectura humana y la infografía del bloque para desbloquear su test en <strong>mentores.html</strong>.
+        </p>
+
+        <div class="media-box" id="media-box" style="display:none;"></div>
+        <div id="doc-content"></div>
+
+        <div class="gate">
+          <label class="check">
+            <input type="checkbox" id="confirm-read" disabled />
+            <span>He leído el contenido íntegro de este bloque y su recurso visual (se habilita al recorrer la lectura).</span>
+          </label>
+          <button type="button" class="btn" id="unlock-btn" disabled>Registrar lectura y volver al test</button>
+          <div class="status" id="status-msg"></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <a href="https://bylinedu.org" target="_blank" rel="noopener">ByLinedu</a> — Formación e Inclusión Digital (#BeCool). Contenidos creados por Bernat y Loli para ByLinedu
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const bloqueId = (params.get("bloque") || "m01").replace(/[^a-zA-Z0-9_-]/g, "");
+    const versionParam = params.get("v") || "2026.1";
+    const MIN_MS = 12000; // Margen mínimo de lectura (12 s) + scroll
+    const startedAt = Date.now();
+    let maxScrollPct = 0;
+    let docVersion = versionParam;
+
+    function esc(s = "") {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function renderTabla(tabla) {
+      if (!tabla || !Array.isArray(tabla.filas)) return "";
+      const headers = (tabla.cabeceras || []).map((h) => `<th>${esc(h)}</th>`).join("");
+      const rows = tabla.filas.map((f) => `<tr>${f.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("");
+      return `<table class="cmp"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderData(data) {
+      docVersion = data.version || versionParam;
+      document.title = `${data.titulo || bloqueId} · Lectura · ByLinedu`;
+      document.getElementById("doc-meta").textContent = `${bloqueId.toUpperCase()} · Versión ${docVersion}`;
+      document.getElementById("doc-title").textContent = data.titulo || "Bloque de lectura";
+
+      const mediaBox = document.getElementById("media-box");
+      if (data.recurso && (data.recurso.src || data.recurso.descripcion)) {
+        mediaBox.style.display = "block";
+        const imgHtml = data.recurso.src
+          ? `<img src="${esc(data.recurso.src)}" alt="${esc(data.recurso.descripcion || data.titulo || "")}" />`
+          : "";
+        mediaBox.innerHTML = `${imgHtml}<div class="media-caption"><strong>${esc(data.recurso.tipo || "Recurso")}:</strong> ${esc(data.recurso.descripcion || "")}</div>`;
+      }
+
+      const secs = Array.isArray(data.secciones) ? data.secciones : [];
+      document.getElementById("doc-content").innerHTML = secs.map((sec) => {
+        const quote = sec.cita ? `<blockquote>${esc(sec.cita)}</blockquote>` : "";
+        const paras = (sec.parrafos || []).map((p) => `<p>${esc(p)}</p>`).join("");
+        const tbl = renderTabla(sec.tabla);
+        return `<section class="sec"><h2>${esc(sec.heading || "")}</h2>${quote}${paras}${tbl}</section>`;
+      }).join("");
+
+      evaluateGate();
+    }
+
+    function evaluateGate() {
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const currScroll = docHeight <= 10 ? 100 : Math.min(100, Math.round((window.scrollY / docHeight) * 100));
+      maxScrollPct = Math.max(maxScrollPct, currScroll);
+
+      const elapsed = Date.now() - startedAt;
+      const timePct = Math.min(100, Math.round((elapsed / MIN_MS) * 100));
+      const combined = Math.min(maxScrollPct, timePct);
+
+      document.getElementById("r-label").textContent = `Lectura: ${combined}%`;
+      document.getElementById("r-bar").style.width = `${combined}%`;
+
+      const ready = maxScrollPct >= 80 && elapsed >= MIN_MS;
+      const chk = document.getElementById("confirm-read");
+      chk.disabled = !ready;
+      document.getElementById("unlock-btn").disabled = !(ready && chk.checked);
+    }
+
+    document.getElementById("confirm-read").addEventListener("change", evaluateGate);
+
+    document.getElementById("unlock-btn").addEventListener("click", () => {
+      const key = `byl_lectura_${bloqueId}`;
+      localStorage.setItem(key, JSON.stringify({
+        bloque: bloqueId,
+        version: docVersion,
+        completadaEn: new Date().toISOString(),
+        scrollPct: maxScrollPct
+      }));
+      document.getElementById("status-msg").textContent = "Lectura registrada. Desbloqueando test…";
+      if (window.opener && !window.opener.closed) {
+        window.opener.postMessage({ type: "BYL_LECTURA_OK", bloque: bloqueId, version: docVersion }, location.origin);
+        window.close();
+      } else {
+        location.href = `./mentores.html?bloque=${encodeURIComponent(bloqueId)}`;
+      }
+    });
+
+    window.addEventListener("scroll", evaluateGate, { passive: true });
+    setInterval(evaluateGate, 500);
+
+    (async function init() {
+      try {
+        const res = await fetch(`./data/mentores/${bloqueId}.json`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        renderData(data);
+      } catch {
+        document.getElementById("doc-meta").textContent = `${bloqueId.toUpperCase()} · Pendiente de JSON`;
+        document.getElementById("doc-content").innerHTML =
+          `<p>No se encontró <code>./data/mentores/${esc(bloqueId)}.json</code>. Súbelo al repositorio para cargar el texto íntegro de este bloque.</p>`;
+        maxScrollPct = 100;
+        evaluateGate();
+      }
+    })();
+  </script>
+</body>
+</html>
