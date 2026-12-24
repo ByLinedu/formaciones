@@ -99,7 +99,21 @@
       margin-bottom: 1.35rem;
       text-align: center;
     }
-    .media-box img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto 0.5rem; }
+    .media-box img,
+    .media-box video {
+      max-width: 100%;
+      width: 100%;
+      max-height: 480px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 0.65rem;
+      background: #0f1722;
+    }
+    .media-box img {
+      width: auto;
+      background: transparent;
+    }
     .media-caption { font-size: 0.86rem; color: var(--muted); }
 
     .sec { margin-bottom: 1.5rem; }
@@ -113,6 +127,26 @@
       font-style: italic;
     }
     .sec p { margin: 0 0 0.75rem; }
+
+    .sec-media {
+      margin: 0.85rem 0 1rem;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      background: #f8fbfe;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .sec-media img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 0.5rem;
+    }
+    .sec-media figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
 
     table.cmp {
       width: 100%;
@@ -216,8 +250,8 @@
   <script>
     const params = new URLSearchParams(location.search);
     const bloqueId = (params.get("bloque") || "m01").replace(/[^a-zA-Z0-9_-]/g, "");
-    const versionParam = params.get("v") || "2026.1";
-    const MIN_MS = 12000; // Margen mínimo de lectura (12 s) + scroll
+    const versionParam = params.get("v") || "2026.2";
+    const MIN_MS = 12000;
     const startedAt = Date.now();
     let maxScrollPct = 0;
     let docVersion = versionParam;
@@ -228,11 +262,30 @@
       }[c]));
     }
 
+    function isVideoResource(recurso) {
+      if (!recurso) return false;
+      const tipo = String(recurso.tipo || "").toLowerCase();
+      const src = String(recurso.src || "").toLowerCase();
+      return tipo.includes("video") || /\.(mp4|webm|ogg|mov)(\?|#|$)/.test(src);
+    }
+
     function renderTabla(tabla) {
       if (!tabla || !Array.isArray(tabla.filas)) return "";
       const headers = (tabla.cabeceras || []).map((h) => `<th>${esc(h)}</th>`).join("");
       const rows = tabla.filas.map((f) => `<tr>${f.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("");
       return `<table class="cmp"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderSectionImage(imagen) {
+      if (!imagen || !imagen.src) return "";
+      const alt = esc(imagen.alt || imagen.descripcion || "Ilustración del bloque");
+      const cap = esc(imagen.descripcion || imagen.alt || "");
+      return `
+        <figure class="sec-media">
+          <img src="${esc(imagen.src)}" alt="${alt}" loading="lazy" onerror="this.closest('figure').style.display='none';" />
+          ${cap ? `<figcaption>${cap}</figcaption>` : ""}
+        </figure>
+      `;
     }
 
     function renderData(data) {
@@ -242,79 +295,34 @@
       document.getElementById("doc-title").textContent = data.titulo || "Bloque de lectura";
 
       const mediaBox = document.getElementById("media-box");
-      if (data.recurso && (data.recurso.src || data.recurso.descripcion)) {
+      const recurso = data.recurso;
+      if (recurso && (recurso.src || recurso.descripcion)) {
         mediaBox.style.display = "block";
-        const imgHtml = data.recurso.src
-          ? `<img src="${esc(data.recurso.src)}" alt="${esc(data.recurso.descripcion || data.titulo || "")}" />`
-          : "";
-        mediaBox.innerHTML = `${imgHtml}<div class="media-caption"><strong>${esc(data.recurso.tipo || "Recurso")}:</strong> ${esc(data.recurso.descripcion || "")}</div>`;
+        const disponible = recurso.estado !== "pendiente" && Boolean(recurso.src);
+        let mediaHtml = "";
+
+        if (disponible && isVideoResource(recurso)) {
+          mediaHtml = `
+            <video controls preload="metadata" playsinline src="${esc(recurso.src)}">
+              Tu navegador no soporta la reproducción de vídeo HTML5.
+            </video>
+          `;
+        } else if (disponible) {
+          mediaHtml = `
+            <img src="${esc(recurso.src)}" alt="${esc(recurso.descripcion || data.titulo || "")}" loading="lazy" onerror="this.style.display='none';" />
+          `;
+        }
+
+        const estadoTag = recurso.estado === "pendiente" ? " · Pendiente de publicación" : "";
+        mediaBox.innerHTML = `${mediaHtml}<div class="media-caption"><strong>${esc(recurso.tipo || "Recurso")}${esc(estadoTag)}:</strong> ${esc(recurso.descripcion || "")}</div>`;
+      } else {
+        mediaBox.style.display = "none";
+        mediaBox.innerHTML = "";
       }
 
       const secs = Array.isArray(data.secciones) ? data.secciones : [];
       document.getElementById("doc-content").innerHTML = secs.map((sec) => {
         const quote = sec.cita ? `<blockquote>${esc(sec.cita)}</blockquote>` : "";
+        const imgSec = renderSectionImage(sec.imagen);
         const paras = (sec.parrafos || []).map((p) => `<p>${esc(p)}</p>`).join("");
-        const tbl = renderTabla(sec.tabla);
-        return `<section class="sec"><h2>${esc(sec.heading || "")}</h2>${quote}${paras}${tbl}</section>`;
-      }).join("");
-
-      evaluateGate();
-    }
-
-    function evaluateGate() {
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const currScroll = docHeight <= 10 ? 100 : Math.min(100, Math.round((window.scrollY / docHeight) * 100));
-      maxScrollPct = Math.max(maxScrollPct, currScroll);
-
-      const elapsed = Date.now() - startedAt;
-      const timePct = Math.min(100, Math.round((elapsed / MIN_MS) * 100));
-      const combined = Math.min(maxScrollPct, timePct);
-
-      document.getElementById("r-label").textContent = `Lectura: ${combined}%`;
-      document.getElementById("r-bar").style.width = `${combined}%`;
-
-      const ready = maxScrollPct >= 80 && elapsed >= MIN_MS;
-      const chk = document.getElementById("confirm-read");
-      chk.disabled = !ready;
-      document.getElementById("unlock-btn").disabled = !(ready && chk.checked);
-    }
-
-    document.getElementById("confirm-read").addEventListener("change", evaluateGate);
-
-    document.getElementById("unlock-btn").addEventListener("click", () => {
-      const key = `byl_lectura_${bloqueId}`;
-      localStorage.setItem(key, JSON.stringify({
-        bloque: bloqueId,
-        version: docVersion,
-        completadaEn: new Date().toISOString(),
-        scrollPct: maxScrollPct
-      }));
-      document.getElementById("status-msg").textContent = "Lectura registrada. Desbloqueando test…";
-      if (window.opener && !window.opener.closed) {
-        window.opener.postMessage({ type: "BYL_LECTURA_OK", bloque: bloqueId, version: docVersion }, location.origin);
-        window.close();
-      } else {
-        location.href = `./mentores.html?bloque=${encodeURIComponent(bloqueId)}`;
-      }
-    });
-
-    window.addEventListener("scroll", evaluateGate, { passive: true });
-    setInterval(evaluateGate, 500);
-
-    (async function init() {
-      try {
-        const res = await fetch(`./data/mentores/${bloqueId}.json`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        renderData(data);
-      } catch {
-        document.getElementById("doc-meta").textContent = `${bloqueId.toUpperCase()} · Pendiente de JSON`;
-        document.getElementById("doc-content").innerHTML =
-          `<p>No se encontró <code>./data/mentores/${esc(bloqueId)}.json</code>. Súbelo al repositorio para cargar el texto íntegro de este bloque.</p>`;
-        maxScrollPct = 100;
-        evaluateGate();
-      }
-    })();
-  </script>
-</body>
-</html>
+        const tbl = renderTabla(sec.
