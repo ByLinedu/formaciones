@@ -13,818 +13,149 @@
     "actualizado": "2026-12-24",
     "umbral_aprobado_modulos": 1.0,
     "prefijo_certificado": "BYL-MNT",
-    "media_base": "https://bylinedu.github.io/formaciones/media/mentores/"
+    "media_base": "https://bylinedu.github.io/formaciones/media/mentores/",
+    "logo_institucional": "https://bylinedu.github.io/formaciones/media/mentores/logo_bylinedu_cdv.png"
   },
   "bloques": [
     {
       "id": "m01",
       "orden": 1,
       "version": "2026.2",
-      "short": "M1 · Bienvenida",
-      "tag": "Módulo 1 · Cultura y bienvenida",
-      "titulo": "Bienvenida, prosumidores y mitos desarmados",
       "archivo_lectura": "./data/mentores/m01.json",
       "url_lectura": "./mentores-lectura.html?bloque=m01&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-01",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Cabecera del M1",
-        "descripcion": "Infografía de ecosistema y tribu de CoderDojo València"
-      },
-      "punto_fuerte": "Mentalidad abierta y cercanía humana",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "Si un Ninja ve que no sabes resolver un fallo al instante, ¿qué aporta esa situación según el manual?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Pérdida de autoridad que hay que ocultar."
-            },
-            {
-              "v": "b",
-              "texto": "Humaniza el proceso y enseña a investigar juntos sin miedo al error."
-            },
-            {
-              "v": "c",
-              "texto": "Motivo para derivar al Ninja a otro turno."
-            }
-          ],
-          "correcta": "b",
-          "autocorreccion": "Equivocarse y buscar juntos muestra que nadie nace sabiéndolo todo y fomenta el debugging."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Qué significa el enfoque de «cero presiones» en la práctica?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Abrir la puerta y respetar el ritmo e interés de cada joven, sin forzar."
-            },
-            {
-              "v": "b",
-              "texto": "Exigir que todos terminen un proyecto completo cada sábado."
-            },
-            {
-              "v": "c",
-              "texto": "Sustituir las mesas de interés por exámenes."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "El Dojo ofrece un espacio libre y sin presión académica; no tener interés en programar también es válido."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué diferencia clave destaca el manual entre consumir y ser prosumidor?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Usar redes sociales durante más horas al día."
-            },
-            {
-              "v": "b",
-              "texto": "Pasar de usar pantallas de forma pasiva a crear, entender y transformar con tecnología."
-            },
-            {
-              "v": "c",
-              "texto": "Tener un título universitario en ingeniería."
-            }
-          ],
-          "correcta": "b",
-          "autocorreccion": "El objetivo es que los jóvenes dominen la tecnología y participen en su creación."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-01-tribu.png",
+        "descripcion": "IMG-01 · Ecosistema y tribu de CoderDojo València"
+      }
     },
     {
       "id": "m02",
       "orden": 2,
       "version": "2026.2",
-      "short": "M2 · Tribu y roles",
-      "tag": "Módulo 2 · Quién es quién",
-      "titulo": "La tribu del Dojo, Pasarela Senior y Banco de Tiempo",
       "archivo_lectura": "./data/mentores/m02.json",
       "url_lectura": "./mentores-lectura.html?bloque=m02&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-01-BIS",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Bloque de roles",
-        "descripcion": "Mapa relacional de Ninjas, Mentores/as, Champions, Pasarela Senior y Banco de Tiempo"
-      },
-      "punto_fuerte": "Lectura horizontal de comunidad",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿Qué aporta una persona mentora sin perfil técnico avanzado?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Acompañamiento motivacional, escucha activa y desbloqueo emocional."
-            },
-            {
-              "v": "b",
-              "texto": "Solo tareas de limpieza al final."
-            },
-            {
-              "v": "c",
-              "texto": "No puede participar como mentor/a."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "La empatía y la motivación son parte nuclear de la mentoría."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Qué función cumple el Champion en el día a día?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Coordinar la organización y que el club ruede con fluidez."
-            },
-            {
-              "v": "b",
-              "texto": "Evaluar numéricamente a los Ninjas."
-            },
-            {
-              "v": "c",
-              "texto": "Reemplazar la responsabilidad legal de la asociación."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "El Champion actúa como coordinación y logística del Dojo."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué define el rol de Pasarela Senior?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Un aula de refuerzo escolar obligatorio."
-            },
-            {
-              "v": "b",
-              "texto": "El puente para Ninjas veteranos y jóvenes talentos hacia mentoría, universidad o empleo."
-            },
-            {
-              "v": "c",
-              "texto": "Un turno exclusivo de soporte de hardware."
-            }
-          ],
-          "correcta": "b",
-          "autocorreccion": "Pasarela Senior conecta a jóvenes veteranos y talento con el futuro de la comunidad."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-01-bis-roles.png",
+        "descripcion": "IMG-01-BIS · Mapa relacional de Ninjas, Mentores/as, Champions, Pasarela Senior y Banco de Tiempo"
+      }
     },
     {
       "id": "m03",
       "orden": 3,
       "version": "2026.2",
-      "short": "M3 · Carta y Legal",
-      "tag": "Módulo 3 · Marco y ética",
-      "titulo": "Carta CoderDojo, Acuerdo Legal y responsabilidad local",
       "archivo_lectura": "./data/mentores/m03.json",
       "url_lectura": "./mentores-lectura.html?bloque=m03&v=2026.2",
       "recurso_sugerido": {
-        "tipo": "video_corto",
+        "tipo": "video",
         "codigo": "VID-01",
         "estado": "disponible",
         "src": "https://bylinedu.github.io/formaciones/media/mentores/VID-01.mp4",
-        "ubicacion": "Entre Carta y Disclaimer",
-        "descripcion": "Animación de 30–45 s sobre el origen open source (2011), la red global y la responsabilidad local"
-      },
-      "punto_fuerte": "Rigurosidad institucional",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "Ante cualquier incidencia o cobertura legal en València, ¿quién responde?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "La Fundación Raspberry Pi."
-            },
-            {
-              "v": "b",
-              "texto": "La Asociación ByLinedu como entidad organizadora local."
-            },
-            {
-              "v": "c",
-              "texto": "El proveedor de Wi-Fi del recinto."
-            }
-          ],
-          "correcta": "b",
-          "autocorreccion": "La responsabilidad legal y operativa local recae íntegramente en ByLinedu."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Qué red estatal apoya a los clubes en España?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "CoderDojo España, para compartir recursos y experiencia."
-            },
-            {
-              "v": "b",
-              "texto": "Un organismo estatal de calificación."
-            },
-            {
-              "v": "c",
-              "texto": "No existe red estatal."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "CoderDojo España articula la colaboración y el apoyo entre Dojos."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué condición rige el uso de la marca CoderDojo en el club?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Uso sin fines comerciales y respetando la gratuidad para asistentes."
-            },
-            {
-              "v": "b",
-              "texto": "Cobrar entrada para financiar la sala."
-            },
-            {
-              "v": "c",
-              "texto": "Restringir el acceso a software propietario."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "La Carta CoderDojo exige gratuidad, código abierto y uso no comercial de la marca."
-        }
-      ]
+        "descripcion": "VID-01 · Origen open source, red global y responsabilidad local"
+      }
     },
     {
       "id": "m04",
       "orden": 4,
       "version": "2026.2",
-      "short": "M4 · Compromiso",
-      "tag": "Módulo 4 · Compromiso y alta",
-      "titulo": "Dedicatoria, valores de ByLinedu y certificado obligatorio",
       "archivo_lectura": "./data/mentores/m04.json",
       "url_lectura": "./mentores-lectura.html?bloque=m04&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-02",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Tras Seguridad y Protección Infantil",
-        "descripcion": "Checklist de 4 pasos de incorporación y envío del certificado sexual"
-      },
-      "punto_fuerte": "Compromiso y blindaje legal",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿A qué correo se remite el Certificado de Delitos de Naturaleza Sexual?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "contacto@bylinedu.es"
-            },
-            {
-              "v": "b",
-              "texto": "A un grupo de mensajería de mentores."
-            },
-            {
-              "v": "c",
-              "texto": "Solo se muestra de palabra el primer día."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Debe enviarse formalmente a contacto@bylinedu.es antes de operar con menores."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Cómo encaja el voluntariado con estudios o trabajo?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Con margen claro (~2 h por sesión) y delegación de logística en Champions."
-            },
-            {
-              "v": "b",
-              "texto": "Exigiendo disponibilidad diaria."
-            },
-            {
-              "v": "c",
-              "texto": "Sin avisar ausencias."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "El ritmo está diseñado para ser compatible con la vida académica y laboral."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué espacio de apoyo acompaña a quienes se incorporan?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "La Escuela de Mentores y los recursos globales tras la validación."
-            },
-            {
-              "v": "b",
-              "texto": "Una prueba eliminatoria sin guía."
-            },
-            {
-              "v": "c",
-              "texto": "No existe acompañamiento previo."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "La Escuela de Mentores facilita compartir dinámicas y resolver dudas en comunidad."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-02-alta.png",
+        "descripcion": "IMG-02 · Checklist de 4 pasos de incorporación y envío del certificado"
+      }
     },
     {
       "id": "m05",
       "orden": 5,
       "version": "2026.2",
-      "short": "M5 · Vínculo Ninja",
-      "tag": "Módulo 5 · Trato con jóvenes",
-      "titulo": "Universo Ninja, inscripción y cuidado digital",
       "archivo_lectura": "./data/mentores/m05.json",
       "url_lectura": "./mentores-lectura.html?bloque=m05&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-03",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Entre Ciberseguridad y Guía",
-        "descripcion": "Escena de escucha cercana y acompañamiento seguro en el Dojo"
-      },
-      "punto_fuerte": "Escucha y salud digital",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿Qué debe hacer un mentor/a si un Ninja relata una situación incómoda en redes?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Minimizarlo para no alarmar."
-            },
-            {
-              "v": "b",
-              "texto": "Escuchar, proteger y comunicarlo de inmediato al Champion/coordinación."
-            },
-            {
-              "v": "c",
-              "texto": "Pedirle que lo resuelva solo en su casa."
-            }
-          ],
-          "correcta": "b",
-          "autocorreccion": "El escalado inmediato a coordinación protege al menor."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Cuál es el criterio de inscripción según edad?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Menores de 14 con tutor/a; desde 14 años con autonomía."
-            },
-            {
-              "v": "b",
-              "texto": "Igual para todas las edades sin distinción."
-            },
-            {
-              "v": "c",
-              "texto": "Solo mayores de 16."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Se respeta el tramo de 14 años por normativa de protección de datos."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué criterio guía decidir si una foto o dato se comparte en redes?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Si expone ubicación, privacidad o puede dañar/avergonzar, no se comparte."
-            },
-            {
-              "v": "b",
-              "texto": "Si el Ninja lo pide, se sube sin revisar."
-            },
-            {
-              "v": "c",
-              "texto": "Basta con borrarlo al día siguiente."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "La privacidad y la dignidad digital van por delante."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-03-vinculo.png",
+        "descripcion": "IMG-03 · Escucha cercana y acompañamiento seguro en el Dojo"
+      }
     },
     {
       "id": "m06",
       "orden": 6,
       "version": "2026.2",
-      "short": "M6 · Girls y equidad",
-      "tag": "Módulo 6 · Coeducación",
-      "titulo": "CoderDojo Girls, referentes y clima de pertenencia",
       "archivo_lectura": "./data/mentores/m06.json",
       "url_lectura": "./mentores-lectura.html?bloque=m06&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-03-BIS",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Bloque CoderDojo Girls",
-        "descripcion": "Equipos mixtos y referentes femeninos en proyectos STEAM"
-      },
-      "punto_fuerte": "Coeducación e inclusión activa",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿Qué ayuda más a sostener la participación de niñas y jóvenes?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Referentes visibles, grupos mixtos y retos con propósito."
-            },
-            {
-              "v": "b",
-              "texto": "Evaluaciones competitivas individuales."
-            },
-            {
-              "v": "c",
-              "texto": "Limitar su acceso a roles de mentoría."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Pertenencia, referentes y propósito multiplican la confianza."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Qué papel cumple la Pasarela Senior en equidad?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Impulsar jóvenes veteranas como referentes cercanos para principiantes."
-            },
-            {
-              "v": "b",
-              "texto": "Separar por sexo las mesas de trabajo."
-            },
-            {
-              "v": "c",
-              "texto": "Ninguno."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "La mentoría entre pares acelera referentes reales."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué enfoque de proyectos suele conectar mejor con la diversidad?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Retos creativos, narrativos o de Aprendizaje y Servicio vinculados a los ODS."
-            },
-            {
-              "v": "b",
-              "texto": "Ejercicios repetitivos sin contexto."
-            },
-            {
-              "v": "c",
-              "texto": "Dinámicas basadas en exclusión o burla."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Conectar la tecnología con impacto real aumenta la implicación."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-03-bis-girls.png",
+        "descripcion": "IMG-03-BIS · Equipos mixtos y referentes en proyectos STEAM"
+      }
     },
     {
       "id": "m07",
       "orden": 7,
       "version": "2026.2",
-      "short": "M7 · Familias",
-      "tag": "Módulo 7 · Cultura familiar",
-      "titulo": "Familias, estancia, Banco de Tiempo y benefactores",
       "archivo_lectura": "./data/mentores/m07.json",
       "url_lectura": "./mentores-lectura.html?bloque=m07&v=2026.2",
       "recurso_sugerido": {
-        "tipo": "video_corto",
+        "tipo": "video",
         "codigo": "VID-02",
         "estado": "disponible",
         "src": "https://bylinedu.github.io/formaciones/media/mentores/VID-02.mp4",
-        "ubicacion": "Cierre del M7",
-        "descripcion": "Cápsula de 20–30 s sobre acogida familiar, Banco de Tiempo y seguridad con agua"
-      },
-      "punto_fuerte": "Alianza con las familias",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿Cuál es la regla de estancia para menores de 13 años?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Permanencia obligatoria de madre, padre o tutor/a durante toda la sesión."
-            },
-            {
-              "v": "b",
-              "texto": "Dejarles y volver solo al final."
-            },
-            {
-              "v": "c",
-              "texto": "Esperar en otra ciudad."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Con menores de 13 años la estancia familiar durante la sesión es obligatoria."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Cómo conviene orientar a un adulto que quiere «arreglarle» el proyecto a su hijo/a?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Recordarle que haga preguntas guía y deje que el joven decida."
-            },
-            {
-              "v": "b",
-              "texto": "Decirle que escriba el código por él/ella para ir más rápido."
-            },
-            {
-              "v": "c",
-              "texto": "Pedirle que no hable durante la sesión."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Acompañar sin sustituir mantiene el aprendizaje."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué precaución básica se indica sobre bebidas en el aula?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Se puede traer agua, pero estrictamente alejada de los equipos."
-            },
-            {
-              "v": "b",
-              "texto": "Se permiten refrescos junto a los teclados."
-            },
-            {
-              "v": "c",
-              "texto": "Está prohibido entrar con agua al edificio."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "El agua debe mantenerse apartada de ordenadores y electrónica."
-        }
-      ]
+        "descripcion": "VID-02 · Mentoría #BeCool, acogida familiar y manos fuera del teclado"
+      }
     },
     {
       "id": "m08",
       "orden": 8,
       "version": "2026.2",
-      "short": "M8 · Ritmo del Dojo",
-      "tag": "Módulo 8 · Dinámica humana",
-      "titulo": "El pulso de los 90 minutos, acogida y cierre",
       "archivo_lectura": "./data/mentores/m08.json",
       "url_lectura": "./mentores-lectura.html?bloque=m08&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-04",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Cabecera del M8",
-        "descripcion": "Línea de tiempo horizontal de -30 a +90 min con check-in, exhibición y briefing"
-      },
-      "punto_fuerte": "Lectura del clima de aula",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿Por qué es tan importante la exhibición final con aplauso?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Refuerza autoestima, comunicación y sentido de comunidad."
-            },
-            {
-              "v": "b",
-              "texto": "Sirve para rankear al mejor programador."
-            },
-            {
-              "v": "c",
-              "texto": "Es un trámite prescindible."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Celebrar procesos construye confianza sin competir."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Para qué sirve el briefing exprés tras vaciarse el aula?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Detectar qué funcionó y qué ajustar en la próxima sesión."
-            },
-            {
-              "v": "b",
-              "texto": "Pasar lista de sanciones."
-            },
-            {
-              "v": "c",
-              "texto": "Planificar ventas comerciales."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Es una revisión breve de mejora continua entre equipo y Champions."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué dos perfiles tienen vía rápida en la lista de espera?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Familias activas en Banco de Tiempo y perfiles de Pasarela Senior."
-            },
-            {
-              "v": "b",
-              "texto": "Quienes lleguen sin reserva el día del evento."
-            },
-            {
-              "v": "c",
-              "texto": "Solo perfiles con certificación externa previa."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Banco de Tiempo y Pasarela Senior son las dos excepciones prioritarias."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-04-timeline.png",
+        "descripcion": "IMG-04 · Línea de tiempo de 90 minutos (-30 a +90 min)"
+      }
     },
     {
       "id": "m09",
       "orden": 9,
       "version": "2026.2",
-      "short": "M9 · Regla y límites",
-      "tag": "Módulo 9 · Ética en el trato",
-      "titulo": "5 principios, manos fuera del teclado y límites rojos",
       "archivo_lectura": "./data/mentores/m09.json",
       "url_lectura": "./mentores-lectura.html?bloque=m09&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-05",
-        "estado": "pendiente",
-        "src": null,
-        "ubicacion": "Bloque de Código de Conducta",
-        "descripcion": "Cartel de límites relacionales y lema Manos fuera del teclado"
-      },
-      "punto_fuerte": "Ética relacional y autocontrol",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "Si un Ninja está muy frustrado, ¿cómo aplicas «manos fuera del teclado»?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Orientar con preguntas o pasos verbales para que sus dedos resuelvan."
-            },
-            {
-              "v": "b",
-              "texto": "Tomar el ratón un segundo para corregirlo."
-            },
-            {
-              "v": "c",
-              "texto": "Pedirle que cambie de mesa sin explicar."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Acompañar sin quitar el ratón ni el teclado fija el aprendizaje."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Qué límite es innegociable en la relación con menores?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Evitar quedarse a solas en espacios cerrados y no usar redes personales."
-            },
-            {
-              "v": "b",
-              "texto": "Responder mensajes privados nocturnos."
-            },
-            {
-              "v": "c",
-              "texto": "Ofrecer traslados en coche sin protocolo."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Los límites protegen tanto a los Ninjas como al voluntariado."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Qué significa «la conexión humana supera a la experiencia técnica»?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Que la escucha, la paciencia y la constancia importan más que el nivel de código."
-            },
-            {
-              "v": "b",
-              "texto": "Que no hace falta conocer los nombres ni intereses del grupo."
-            },
-            {
-              "v": "c",
-              "texto": "Que se puede ignorar el protocolo de seguridad."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "El vínculo seguro es la base del aprendizaje autónomo."
-        }
-      ]
+        "estado": "disponible",
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-05-limites.png",
+        "descripcion": "IMG-05 · Regla Suprema y límites rojos del código de conducta"
+      }
     },
     {
       "id": "m10",
       "orden": 10,
       "version": "2026.2",
-      "short": "M10 · Inclusión y ECHO",
-      "tag": "Módulo 10 · Accesibilidad y cierre",
-      "titulo": "Accesibilidad real, ajustes humanos y modelo ECHO",
       "archivo_lectura": "./data/mentores/m10.json",
       "url_lectura": "./mentores-lectura.html?bloque=m10&v=2026.2",
       "recurso_sugerido": {
         "tipo": "imagen",
         "codigo": "IMG-05-BIS",
         "estado": "disponible",
-        "src": "https://bylinedu.github.io/formaciones/media/mentores/echo.png",
-        "ubicacion": "Cierre del curso",
-        "descripcion": "Síntesis del modelo ECHO y los tres lemas oficiales de comunidad"
-      },
-      "punto_fuerte": "Inclusión radical y espíritu ECHO",
-      "preguntas": [
-        {
-          "id": "q1",
-          "enunciado": "¿Qué indica la pauta de perros de asistencia en el aula?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "No tocarlos ni distraerlos; avisar a adultos si muestran una señal."
-            },
-            {
-              "v": "b",
-              "texto": "Darles premios para que se relajen."
-            },
-            {
-              "v": "c",
-              "texto": "Pedir que salgan del edificio."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Están trabajando y requieren respeto sin distracciones."
-        },
-        {
-          "id": "q2",
-          "enunciado": "¿Qué norma protege frente a alergias e intolerancias (Peanut.js)?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "No repartir alimentos ni snacks sin autorización previa y expresa."
-            },
-            {
-              "v": "b",
-              "texto": "Dejar caramelos en la entrada por si acaso."
-            },
-            {
-              "v": "c",
-              "texto": "Preguntar solo si alguien parece tener hambre."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "La prevención alimentaria evita emergencias en el aula."
-        },
-        {
-          "id": "q3",
-          "enunciado": "¿Cuáles son los tres lemas oficiales que debes dominar?",
-          "opciones": [
-            {
-              "v": "a",
-              "texto": "Sé Guay (Be Cool), Pregunta a 3 luego a mí, y Si lo creaste puedes jugarlo."
-            },
-            {
-              "v": "b",
-              "texto": "Competir primero, pedir ayuda cero y usar solo un lenguaje."
-            },
-            {
-              "v": "c",
-              "texto": "Silencio absoluto, examen semanal y nota media."
-            }
-          ],
-          "correcta": "a",
-          "autocorreccion": "Esos tres mantras sintetizan la convivencia y autonomía del Dojo."
-        }
-      ]
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/img-05-bis-echo.png",
+        "descripcion": "IMG-05-BIS · Accesibilidad y los tres lemas oficiales ECHO"
+      }
     }
   ]
 }

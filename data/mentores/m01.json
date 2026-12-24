@@ -2,13 +2,20 @@
   "id": "m01",
   "version": "2026.2",
   "titulo": "Bienvenida, prosumidores y mitos desarmados",
-  "recurso": null,
+  "recurso": {
+    "tipo": "imagen",
+    "id": "IMG-01",
+    "estado": "disponible",
+    "src": "https://bylinedu.github.io/formaciones/media/mentores/img-01-tribu.png",
+    "descripcion": "IMG-01 · Ecosistema y tribu de CoderDojo València"
+  },
   "secciones": [
     {
-      "heading": "Bienvenida al itinerario de mentoría",
+      "heading": "¡Te damos la bienvenida a CoderDojo Valencia!",
+      "cita": "«Impulsar a la próxima generación a dominar la tecnología, no solo a consumirla.» — Loli Iborra y Bernat Llopis, Fundadores de CoderDojo Valencia (ByLinedu)",
       "parrafos": [
-        "Este módulo introduce la cultura #BeCool, el enfoque comunitario de CoderDojo València y el marco de trabajo de la Asociación ByLinedu.",
-        "Pasar de consumir pantallas de forma pasiva a ser prosumidores implica crear, experimentar y aprender sin miedo al error."
+        "¡Qué bueno tenerte en el equipo! Al sumarte a esta comunidad, no solo te conviertes en voluntario/a, sino en parte de una tribu que cree firmemente en el poder de transformar el futuro.",
+        "Aprender a programar y trastear con tecnología les da a las niñas y niños las habilidades, el pensamiento crítico y la confianza que necesitan para comerse el mundo digital."
       ]
     }
   ]

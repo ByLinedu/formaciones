@@ -2,12 +2,18 @@
   "id": "m06",
   "version": "2026.2",
   "titulo": "CoderDojo Girls, referentes y clima de pertenencia",
-  "recurso": null,
+  "recurso": {
+    "tipo": "imagen",
+    "id": "IMG-03-BIS",
+    "estado": "disponible",
+    "src": "https://bylinedu.github.io/formaciones/media/mentores/img-03-bis-girls.png",
+    "descripcion": "IMG-03-BIS · Equipos mixtos y referentes en proyectos STEAM"
+  },
   "secciones": [
     {
       "heading": "Coeducación y mentoría entre pares",
       "parrafos": [
-        "Acompañar sin sustituir, fomentar la autonomía entre pares, impulsar referentes visibles y mantener el foco en la curiosidad."
+        "Acompañar sin sustituir, fomentar la autonomía entre pares e impulsar referentes visibles."
       ]
     }
   ]

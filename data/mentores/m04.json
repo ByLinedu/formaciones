@@ -2,12 +2,18 @@
   "id": "m04",
   "version": "2026.2",
   "titulo": "Dedicatoria, valores de ByLinedu y certificado obligatorio",
-  "recurso": null,
+  "recurso": {
+    "tipo": "imagen",
+    "id": "IMG-02",
+    "estado": "disponible",
+    "src": "https://bylinedu.github.io/formaciones/media/mentores/img-02-alta.png",
+    "descripcion": "IMG-02 · Checklist de 4 pasos de incorporación y envío del certificado"
+  },
   "secciones": [
     {
       "heading": "Incorporación y certificación",
       "parrafos": [
-        "Canal de voluntariado en bylinedu.org/colabora/, envío de certificados a contacto@bylinedu.es y verificación de certificado de delitos de naturaleza sexual conforme a la normativa vigente."
+        "Envío de certificados a contacto@bylinedu.es y verificación de certificado de delitos de naturaleza sexual conforme a la normativa vigente."
       ]
     }
   ]

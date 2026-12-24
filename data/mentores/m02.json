@@ -2,18 +2,18 @@
   "id": "m02",
   "version": "2026.2",
   "titulo": "La tribu del Dojo, Pasarela Senior y Banco de Tiempo",
-  "recurso": null,
+  "recurso": {
+    "tipo": "imagen",
+    "id": "IMG-01-BIS",
+    "estado": "disponible",
+    "src": "https://bylinedu.github.io/formaciones/media/mentores/img-01-bis-roles.png",
+    "descripcion": "IMG-01-BIS · Mapa relacional de Ninjas, Mentores/as, Champions, Pasarela Senior y Banco de Tiempo"
+  },
   "secciones": [
     {
       "heading": "CoderDojo València: historia local, sede y valores",
       "parrafos": [
         "Iniciativa comunitaria vinculada a la Asociación ByLinedu (con raíces locales en 2013 dentro del movimiento global CoderDojo)."
-      ]
-    },
-    {
-      "heading": "La tribu de CoderDojo València: ¿quién es quién?",
-      "parrafos": [
-        "Champions, mentores voluntarios, Jóvenes Mentores, Ninjas y familias colaboradoras sostienen el club de forma horizontal (revisar vigencia del dato de coordinación antes de cada ciclo)."
       ]
     }
   ]
