@@ -7,12 +7,13 @@
     "id": "VID-01",
     "estado": "disponible",
     "src": "https://bylinedu.github.io/formaciones/media/mentores/VID-01.mp4",
-    "descripcion": "VID-01 · Origen open source, red global y responsabilidad local"
+    "descripcion": "Animación de 30–45 s sobre el origen open source (2011), la red global y la responsabilidad local"
   },
   "secciones": [
     {
       "heading": "Asociación ByLinedu y marco institucional",
       "parrafos": [
+        "Entidad sin ánimo de lucro (bylinedu.org) que impulsa la educación STEAM, la inclusión digital y la sostenibilidad del Dojo.",
         "La responsabilidad legal y operativa local recae en la Asociación ByLinedu, respetando la gratuidad y el uso no comercial de la marca CoderDojo."
       ]
     }
