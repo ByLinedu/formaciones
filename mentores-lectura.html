@@ -248,81 +248,158 @@
   </footer>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const bloqueId = (params.get("bloque") || "m01").replace(/[^a-zA-Z0-9_-]/g, "");
-    const versionParam = params.get("v") || "2026.2";
-    const MIN_MS = 12000;
-    const startedAt = Date.now();
-    let maxScrollPct = 0;
-    let docVersion = versionParam;
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const bloqueId = (params.get("bloque") || "m01").replace(/[^a-zA-Z0-9_-]/g, "");
+      const versionParam = params.get("v") || "2026.2";
+      const MIN_MS = 12000;
+      const startedAt = Date.now();
+      let maxScrollPct = 0;
+      let docVersion = versionParam;
 
-    function esc(s = "") {
-      return String(s).replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function isVideoResource(recurso) {
-      if (!recurso) return false;
-      const tipo = String(recurso.tipo || "").toLowerCase();
-      const src = String(recurso.src || "").toLowerCase();
-      return tipo.includes("video") || /\.(mp4|webm|ogg|mov)(\?|#|$)/.test(src);
-    }
-
-    function renderTabla(tabla) {
-      if (!tabla || !Array.isArray(tabla.filas)) return "";
-      const headers = (tabla.cabeceras || []).map((h) => `<th>${esc(h)}</th>`).join("");
-      const rows = tabla.filas.map((f) => `<tr>${f.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("");
-      return `<table class="cmp"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
-    }
-
-    function renderSectionImage(imagen) {
-      if (!imagen || !imagen.src) return "";
-      const alt = esc(imagen.alt || imagen.descripcion || "Ilustración del bloque");
-      const cap = esc(imagen.descripcion || imagen.alt || "");
-      return `
-        <figure class="sec-media">
-          <img src="${esc(imagen.src)}" alt="${alt}" loading="lazy" onerror="this.closest('figure').style.display='none';" />
-          ${cap ? `<figcaption>${cap}</figcaption>` : ""}
-        </figure>
-      `;
-    }
-
-    function renderData(data) {
-      docVersion = data.version || versionParam;
-      document.title = `${data.titulo || bloqueId} · Lectura · ByLinedu`;
-      document.getElementById("doc-meta").textContent = `${bloqueId.toUpperCase()} · Versión ${docVersion}`;
-      document.getElementById("doc-title").textContent = data.titulo || "Bloque de lectura";
-
-      const mediaBox = document.getElementById("media-box");
-      const recurso = data.recurso;
-      if (recurso && (recurso.src || recurso.descripcion)) {
-        mediaBox.style.display = "block";
-        const disponible = recurso.estado !== "pendiente" && Boolean(recurso.src);
-        let mediaHtml = "";
-
-        if (disponible && isVideoResource(recurso)) {
-          mediaHtml = `
-            <video controls preload="metadata" playsinline src="${esc(recurso.src)}">
-              Tu navegador no soporta la reproducción de vídeo HTML5.
-            </video>
-          `;
-        } else if (disponible) {
-          mediaHtml = `
-            <img src="${esc(recurso.src)}" alt="${esc(recurso.descripcion || data.titulo || "")}" loading="lazy" onerror="this.style.display='none';" />
-          `;
-        }
-
-        const estadoTag = recurso.estado === "pendiente" ? " · Pendiente de publicación" : "";
-        mediaBox.innerHTML = `${mediaHtml}<div class="media-caption"><strong>${esc(recurso.tipo || "Recurso")}${esc(estadoTag)}:</strong> ${esc(recurso.descripcion || "")}</div>`;
-      } else {
-        mediaBox.style.display = "none";
-        mediaBox.innerHTML = "";
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
       }
 
-      const secs = Array.isArray(data.secciones) ? data.secciones : [];
-      document.getElementById("doc-content").innerHTML = secs.map((sec) => {
-        const quote = sec.cita ? `<blockquote>${esc(sec.cita)}</blockquote>` : "";
-        const imgSec = renderSectionImage(sec.imagen);
-        const paras = (sec.parrafos || []).map((p) => `<p>${esc(p)}</p>`).join("");
-        const tbl = renderTabla(sec.
+      function isVideoResource(recurso) {
+        if (!recurso) return false;
+        const tipo = String(recurso.tipo || "").toLowerCase();
+        const src = String(recurso.src || "").toLowerCase();
+        return tipo.indexOf("video") !== -1 || /\.(mp4|webm|ogg|mov)(\?|#|$)/.test(src);
+      }
+
+      function renderTabla(tabla) {
+        if (!tabla || !Array.isArray(tabla.filas)) return "";
+        const headers = (tabla.cabeceras || []).map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("");
+        const rows = tabla.filas.map(function (f) {
+          return "<tr>" + f.map(function (cell) { return "<td>" + esc(cell) + "</td>"; }).join("") + "</tr>";
+        }).join("");
+        return '<table class="cmp"><thead><tr>' + headers + "</tr></thead><tbody>" + rows + "</tbody></table>";
+      }
+
+      function renderSectionImage(imagen) {
+        if (!imagen || !imagen.src) return "";
+        const alt = esc(imagen.alt || imagen.descripcion || "Ilustración del bloque");
+        const cap = esc(imagen.descripcion || imagen.alt || "");
+        return (
+          '<figure class="sec-media">' +
+          '<img class="js-media-img" src="' + esc(imagen.src) + '" alt="' + alt + '" loading="lazy" />' +
+          (cap ? "<figcaption>" + cap + "</figcaption>" : "") +
+          "</figure>"
+        );
+      }
+
+      function bindMediaFallbacks() {
+        document.querySelectorAll("img.js-media-img").forEach(function (img) {
+          img.addEventListener("error", function () {
+            const fig = img.closest("figure");
+            if (fig) fig.style.display = "none";
+            else img.style.display = "none";
+          }, { once: true });
+        });
+      }
+
+      function renderData(data) {
+        docVersion = data.version || versionParam;
+        document.title = (data.titulo || bloqueId) + " · Lectura · ByLinedu";
+        document.getElementById("doc-meta").textContent = bloqueId.toUpperCase() + " · Versión " + docVersion;
+        document.getElementById("doc-title").textContent = data.titulo || "Bloque de lectura";
+
+        const mediaBox = document.getElementById("media-box");
+        const recurso = data.recurso;
+        if (recurso && (recurso.src || recurso.descripcion)) {
+          mediaBox.style.display = "block";
+          const disponible = recurso.estado !== "pendiente" && Boolean(recurso.src);
+          let mediaHtml = "";
+
+          if (disponible && isVideoResource(recurso)) {
+            mediaHtml =
+              '<video controls preload="metadata" playsinline src="' + esc(recurso.src) + '">' +
+              "Tu navegador no soporta la reproducción de vídeo HTML5.</video>";
+          } else if (disponible) {
+            mediaHtml =
+              '<img class="js-media-img" src="' + esc(recurso.src) + '" alt="' + esc(recurso.descripcion || data.titulo || "") + '" loading="lazy" />';
+          }
+
+          const estadoTag = recurso.estado === "pendiente" ? " · Pendiente de publicación" : "";
+          mediaBox.innerHTML =
+            mediaHtml +
+            '<div class="media-caption"><strong>' + esc(recurso.tipo || "Recurso") + esc(estadoTag) + ":</strong> " +
+            esc(recurso.descripcion || "") + "</div>";
+        } else {
+          mediaBox.style.display = "none";
+          mediaBox.innerHTML = "";
+        }
+
+        const secs = Array.isArray(data.secciones) ? data.secciones : [];
+        document.getElementById("doc-content").innerHTML = secs.map(function (sec) {
+          const quote = sec.cita ? "<blockquote>" + esc(sec.cita) + "</blockquote>" : "";
+          const imgSec = renderSectionImage(sec.imagen);
+          const paras = (sec.parrafos || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+          const tbl = renderTabla(sec.tabla);
+          return '<section class="sec"><h2>' + esc(sec.heading || "") + "</h2>" + quote + imgSec + paras + tbl + "</section>";
+        }).join("");
+
+        bindMediaFallbacks();
+        evaluateGate();
+      }
+
+      function evaluateGate() {
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const currScroll = docHeight <= 10 ? 100 : Math.min(100, Math.round((window.scrollY / docHeight) * 100));
+        maxScrollPct = Math.max(maxScrollPct, currScroll);
+
+        const elapsed = Date.now() - startedAt;
+        const timePct = Math.min(100, Math.round((elapsed / MIN_MS) * 100));
+        const combined = Math.min(maxScrollPct, timePct);
+
+        document.getElementById("r-label").textContent = "Lectura: " + combined + "%";
+        document.getElementById("r-bar").style.width = combined + "%";
+
+        const ready = maxScrollPct >= 80 && elapsed >= MIN_MS;
+        const chk = document.getElementById("confirm-read");
+        chk.disabled = !ready;
+        document.getElementById("unlock-btn").disabled = !(ready && chk.checked);
+      }
+
+      document.getElementById("confirm-read").addEventListener("change", evaluateGate);
+
+      document.getElementById("unlock-btn").addEventListener("click", function () {
+        const key = "byl_lectura_" + bloqueId;
+        localStorage.setItem(key, JSON.stringify({
+          bloque: bloqueId,
+          version: docVersion,
+          completadaEn: new Date().toISOString(),
+          scrollPct: maxScrollPct
+        }));
+        document.getElementById("status-msg").textContent = "Lectura registrada. Desbloqueando test…";
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage({ type: "BYL_LECTURA_OK", bloque: bloqueId, version: docVersion }, location.origin);
+          window.close();
+        } else {
+          location.href = "./mentores.html?bloque=" + encodeURIComponent(bloqueId);
+        }
+      });
+
+      window.addEventListener("scroll", evaluateGate, { passive: true });
+      setInterval(evaluateGate, 500);
+
+      fetch("./data/mentores/" + bloqueId + ".json", { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(renderData)
+        .catch(function (err) {
+          document.getElementById("doc-meta").textContent = bloqueId.toUpperCase() + " · Error de carga";
+          document.getElementById("doc-content").innerHTML =
+            "<p>No se pudo cargar <code>./data/mentores/" + esc(bloqueId) + ".json</code> (" + esc(err && err.message ? err.message : "error") + ").</p>";
+          maxScrollPct = 100;
+          evaluateGate();
+        });
+    })();
+  </script>
+</body>
+</html>
