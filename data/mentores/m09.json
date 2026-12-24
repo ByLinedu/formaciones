@@ -1,24 +1,18 @@
 {
   "id": "m09",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "5 principios, manos fuera del teclado y límites rojos",
-  "recurso": {
-    "tipo": "Infografía reservada",
-    "src": "",
-    "descripcion": "IMG-05 · Límites relacionales y lema Manos fuera del teclado"
-  },
+  "recurso": null,
   "secciones": [
     {
-      "heading": "Cinco principios y Regla Suprema",
-      "cita": "«¡Sé práctico, pero mantén las manos FUERA del teclado y del ratón!»",
+      "heading": "Distintivos (badges) y sostenibilidad económica",
       "parrafos": [
-        "Modelado, conexión humana, aprendizaje entre pares, método inductivo y proyectos con sentido se resumen en no quitar el teclado ni el ratón: preguntar y orientar para que el Ninja mantenga la autoría."
-      ]
-    },
-    {
-      "heading": "Código de Conducta y líneas rojas",
-      "parrafos": [
-        "Queda prohibido quedarse a solas con menores en espacios cerrados, generar favoritismos, usar redes sociales personales para contactar con Ninjas o realizar desplazamientos a solas sin protocolo."
+        "Sistema de recompensas y distintivos: CoderDojo Valencia valida a través de la Junta Ampliada el catálogo definitivo de insignias (como Hardware Hacker, Social Maker o Inclusive Master) para Ninjas y Pasarela Senior. Sus criterios y diseño se publicarán en un anexo específico; mientras tanto, se mantienen los distintivos actuales por consenso del equipo de mentores.",
+        "Sostenibilidad y recursos económicos: las sesiones son 100 % gratuitas para las familias, pero los materiales (placas, robótica, filamento 3D, distintivos) tienen un coste real que se cubre de forma transparente y sin exclusiones.",
+        "Donaciones del Banco de Tiempo (familias): aportaciones económicas opcionales para proyectos o materiales específicos, garantizando siempre que nadie quede excluido si no puede aportar.",
+        "Familiares Benefactores: financiación colectiva destinada a sostener el conjunto de la Asociación ByLinedu y ampliar el acceso a colectivos vulnerables.",
+        "Patrocinio corporativo en especie o fiscal: alianzas con empresas locales mediante cesión de hardware, licencias o donaciones directas.",
+        "Escaparate CoderDojo y lista de deseos: ferias de proyectos (como el cierre del Challenge STEAM) con hucha de donaciones y listas de deseos online para aportar componentes concretos sin manejar efectivo."
       ]
     }
   ]

@@ -1,25 +1,13 @@
 {
   "id": "m04",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "Dedicatoria, valores de ByLinedu y certificado obligatorio",
-  "recurso": {
-    "tipo": "Infografía reservada",
-    "src": "",
-    "descripcion": "IMG-02 · Checklist de 4 pasos de incorporación y envío del certificado sexual"
-  },
+  "recurso": null,
   "secciones": [
     {
-      "heading": "Valores en ETSIADI (UPV) y compromiso",
-      "cita": "«La seguridad de los Ninjas es sagrada.»",
+      "heading": "Incorporación y certificación",
       "parrafos": [
-        "Las sesiones de CoderDojo València (en coordinación como Code Club Valencia) se guían por Iniciativa, Generosidad, Positividad y Conectividad. La participación se articula conectando, alcanzando, creando, celebrando y registrando.",
-        "Cada sesión dura en torno a 1,5 horas (se recomienda reservar ~2 horas sumando montaje y cierre). La Escuela de Mentores acompaña el arranque sin exigir disponibilidad diaria."
-      ]
-    },
-    {
-      "heading": "Certificado de Delitos de Naturaleza Sexual",
-      "parrafos": [
-        "Para cualquier persona voluntaria con contacto directo con menores es obligatorio remitir el Certificado de Delitos de Naturaleza Sexual a contacto@bylinedu.es antes de incorporarse a mesa."
+        "Canal de voluntariado en bylinedu.org/colabora/, envío de certificados a contacto@bylinedu.es y verificación de certificado de delitos de naturaleza sexual conforme a la normativa vigente."
       ]
     }
   ]

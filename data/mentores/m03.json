@@ -1,24 +1,20 @@
 {
   "id": "m03",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "Carta CoderDojo, Acuerdo Legal y responsabilidad local",
   "recurso": {
-    "tipo": "Vídeo corto reservado",
-    "src": "",
-    "descripcion": "VID-01 · Origen open source (2011), red CoderDojo España y responsabilidad local de ByLinedu"
+    "tipo": "video",
+    "id": "VID-01",
+    "estado": "disponible",
+    "src": "https://bylinedu.github.io/formaciones/media/mentores/VID-01.mp4",
+    "descripcion": "VID-01 · Origen open source, red global y responsabilidad local"
   },
   "secciones": [
     {
-      "heading": "Movimiento global y Carta CoderDojo",
+      "heading": "Asociación ByLinedu y marco institucional",
       "parrafos": [
-        "CoderDojo nació en 2011 bajo filosofía open source y hoy forma parte de la Fundación Raspberry Pi. Su Carta exige gratuidad para asistentes, entornos seguros, inclusión y espíritu colaborativo."
-      ]
-    },
-    {
-      "heading": "Acuerdo Legal, Disclaimer y red estatal",
-      "parrafos": [
-        "El uso de la marca se rige por fines no comerciales y respeto a los principios del movimiento. El Disclaimer aclara que la Fundación Raspberry Pi no supervisa físicamente las sesiones: la responsabilidad legal y operativa local recae íntegramente en la Asociación ByLinedu.",
-        "CoderDojo España conecta clubes para compartir recursos, apoyar a Champions y dar visibilidad estatal."
+        "Entidad sin ánimo de lucro (bylinedu.org) que impulsa la educación STEAM, la inclusión digital y la sostenibilidad del Dojo.",
+        "La responsabilidad legal y operativa local recae en la Asociación ByLinedu, respetando la gratuidad y el uso no comercial de la marca CoderDojo."
       ]
     }
   ]

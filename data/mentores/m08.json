@@ -1,23 +1,20 @@
 {
   "id": "m08",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "El pulso de los 90 minutos, acogida y cierre",
-  "recurso": {
-    "tipo": "Infografía reservada",
-    "src": "",
-    "descripcion": "IMG-04 · Línea de tiempo de -30 a +90 min con check-in, exhibición y briefing"
-  },
+  "recurso": null,
   "secciones": [
     {
-      "heading": "Ritmo emocional de la sesión",
+      "heading": "Operaciones y gestión de una sesión (90 minutos)",
       "parrafos": [
-        "El esquema orientativo (-30 montaje, -15 check-in, 00 bienvenida, +10 rompehielos, +20 creación, +75 exhibición con aplauso, +90 cierre y briefing exprés) aporta previsibilidad y seguridad."
-      ]
-    },
-    {
-      "heading": "Cierre colectivo y lista de espera",
-      "parrafos": [
-        "La exhibición final celebra el proceso con aplauso sin rankings; el briefing breve ajusta la siguiente jornada. En lista de espera cuentan con vía rápida las familias activas en el Banco de Tiempo y los perfiles de Pasarela Senior."
+        "En CoderDojo Valencia se trabaja por afinidad con tecnologías variadas —como Scratch, BBC micro:bit o Arduino—, siempre manteniendo una estructura clara de 90 minutos: [-30 min] Organización del espacio → [-15 min] Check-in → [00 min] Bienvenida → [+10 min] Rompehielos → [+20 min] ¡A programar! → [+75 min] Exhibición → [+90 min] Cierre y feedback.",
+        "1. Organización del espacio (-30 min): Champions y voluntarios montan el set en zonas de afinidad evitando que parezca un aula tradicional.",
+        "2. Llegada y check-in (-15 min): acogida a familias, comprobación de reserva en la web de ByLinedu, entrega de tarjeta Ninja y apoyo inicial con equipos o Wi-Fi.",
+        "3. Bienvenida y «Sé Guay» (00 min): presentación del equipo, recordatorio de la norma de convivencia y orientación general sobre el día.",
+        "4. Rompehielos (+10 min): dinámicas rápidas para conectar a jóvenes de distintos centros y edades antes de sentarse a crear.",
+        "5. Tiempo de programación (+20 min, 50–60 min): mentoría activa y autodirección bajo la regla «Pregunta a tres (compañeros), y a mí después». Sin comida ni bebida junto a los equipos; libertad para salir cuando se necesite.",
+        "6. Exhibe tu trabajo (+75 min, 10 min): exposición de avances y aprendizajes con aplauso colectivo obligatorio para fortalecer autoestima y oratoria.",
+        "7. Cierre y feedback (+90 min, 5 min): agradecimiento a Ninjas, familias y voluntarios, seguido de un briefing exprés del equipo: «¿Qué ha salido de locos hoy?» y «¿Qué podemos mejorar en la próxima sesión?»."
       ]
     }
   ]

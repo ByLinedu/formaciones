@@ -1,54 +1,14 @@
 {
   "id": "m01",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "Bienvenida, prosumidores y mitos desarmados",
-  "recurso": {
-    "tipo": "Infografía reservada",
-    "src": "",
-    "descripcion": "IMG-01 · Ecosistema y tribu de CoderDojo València (pendiente de subir el SVG/PNG)"
-  },
+  "recurso": null,
   "secciones": [
     {
-      "heading": "¡Te damos la bienvenida a CoderDojo Valencia!",
-      "cita": "«Impulsar a la próxima generación a dominar la tecnología, no solo a consumirla.» — Loli Iborra y Bernat Llopis",
+      "heading": "Bienvenida al itinerario de mentoría",
       "parrafos": [
-        "Al sumarte a esta comunidad no solo te conviertes en voluntario/a, sino en parte de una tribu que cree en el poder de transformar el futuro. Aquí tu energía y tus ganas suman un montón, seas mentor, champion o parte de nuestra red de apoyo."
-      ]
-    },
-    {
-      "heading": "Mitos vs. Realidad en el Dojo",
-      "parrafos": [
-        "Antes de acompañar a un Ninja, conviene desmontar las ideas preconcebidas que suelen frenar a quienes empiezan:"
-      ],
-      "tabla": {
-        "cabeceras": [
-          "Mito Generalizado",
-          "Perspectiva Real (La Verdad)"
-        ],
-        "filas": [
-          [
-            "Para programar necesitas una inteligencia fuera de lo normal o ser un genio de las mates.",
-            "Programar es una habilidad práctica; cualquiera con curiosidad y ganas puede pillar las bases lógicas."
-          ],
-          [
-            "Si cometo un error o toco donde no debo, puedo romper el ordenador.",
-            "Los fallos de software se solucionan y son parte del proceso de depuración (debugging); hay que experimentar sin miedo."
-          ],
-          [
-            "Quien mentoriza tiene que sabérselo todo y jamás puede equivocarse ante los Ninjas.",
-            "Equivocarse y buscar juntos humaniza el proceso y enseña que nadie nace sabiéndolo todo."
-          ],
-          [
-            "Es obligatorio tener una carrera universitaria para programar o ser mentor.",
-            "En el Dojo importa lo que compartes y tus ganas de ayudar, no los títulos."
-          ]
-        ]
-      }
-    },
-    {
-      "heading": "¡Cero presiones! (No fuerces)",
-      "parrafos": [
-        "La programación y la tecnología no tienen por qué gustarle a todo el mundo. Nuestra misión no es obligar a nadie, sino abrir la puerta y respetar el ritmo y el interés de cada Ninja."
+        "Este módulo introduce la cultura #BeCool, el enfoque comunitario de CoderDojo València y el marco de trabajo de la Asociación ByLinedu.",
+        "Pasar de consumir pantallas de forma pasiva a ser prosumidores implica crear, experimentar y aprender sin miedo al error."
       ]
     }
   ]

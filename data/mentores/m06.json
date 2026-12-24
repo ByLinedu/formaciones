@@ -1,23 +1,13 @@
 {
   "id": "m06",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "CoderDojo Girls, referentes y clima de pertenencia",
-  "recurso": {
-    "tipo": "Infografía reservada",
-    "src": "",
-    "descripcion": "IMG-03-BIS · Equipos mixtos y referentes femeninos en proyectos STEAM"
-  },
+  "recurso": null,
   "secciones": [
     {
-      "heading": "Romper estereotipos con referentes reales",
+      "heading": "Coeducación y mentoría entre pares",
       "parrafos": [
-        "CoderDojo Girls impulsa la igualdad real con referentes cercanos (como nuestra madrina Concha Monje), grupos mixtos, tutoría entre pares y proyectos con propósito vinculables a los ODS y al Aprendizaje y Servicio."
-      ]
-    },
-    {
-      "heading": "El papel de la mentoría en la autoconfianza",
-      "parrafos": [
-        "Evitamos comentarios que refuercen el «esto no es para mí» y celebramos los pasos intermedios para que niñas y jóvenes sientan pertenencia plena."
+        "Acompañar sin sustituir, fomentar la autonomía entre pares, impulsar referentes visibles y mantener el foco en la curiosidad."
       ]
     }
   ]

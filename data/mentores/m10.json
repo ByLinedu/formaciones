@@ -1,24 +1,45 @@
 {
   "id": "m10",
-  "version": "2026.1",
+  "version": "2026.2",
   "titulo": "Accesibilidad real, ajustes humanos y modelo ECHO",
-  "recurso": {
-    "tipo": "Infografía reservada",
-    "src": "",
-    "descripcion": "IMG-05-BIS · Síntesis del modelo ECHO y los tres lemas oficiales"
-  },
+  "recurso": null,
   "secciones": [
     {
-      "heading": "Persona primero, apoyos y Peanut.js",
-      "cita": "«La diversidad no es un reto, es nuestra identidad.»",
+      "heading": "Guía del mentor: los 5 principios y código de conducta",
+      "cita": "«¡Sé práctico, pero mantén las manos FUERA del teclado y del ratón!» — Regla suprema de CoderDojo",
       "parrafos": [
-        "Cuidamos el lenguaje centrado en la persona, la confidencialidad de datos sensibles, la Calm Zone y los ajustes para perfiles TEA/NEAE. Los perros de asistencia no se tocan ni se distraen, y bajo el criterio Peanut.js no se reparten alimentos ni alérgenos sin autorización previa."
+        "1. Modelado (Albert Bandura): los Ninjas replican tu actitud. Hackea el error («no sé, vamos a investigarlo»), muestra errores a propósito para enseñar debugging y comparte tus propios proyectos personales.",
+        "2. Conexión humana (Carl Rogers): agáchate o siéntate a su lado para romper jerarquías, interésate por su mundo fuera de las pantallas y sé constante semana tras semana.",
+        "3. Interacción entre iguales (Lev Vygotsky): aplica el mapeo de talento entre compañeros y anima a participar en la exhibición final, incluyendo dudas y bugs.",
+        "4. Pregunta, no des la respuesta: usa el refuerzo positivo, el «pregunta a tres y luego a mí» y preguntas guía para fomentar la autonomía.",
+        "5. Hazlo real y significativo: conecta retos (Scratch, App Inventor o micro:bit) con intereses personales y con los ODS.",
+        "Regla suprema: nunca le quites el ratón ni el teclado a un Ninja; dicta pasos si hace falta, pero que tecleen ellos.",
+        "Código de conducta — Qué hacer: trato equitativo, co-creación, elogios con criterio, contacto físico regulado y consentido, y reporte inmediato al Champion ante dudas o incomodidad.",
+        "Código de conducta — Qué no hacer: cero tiempo a solas en espacios cerrados, sin favoritismos, cero tolerancia a lenguaje ofensivo o ciberbullying, sin redes sociales personales ni transporte en coche (salvo emergencia con autorización firmada y aviso al Champion), sin sobreproteger y registrando siempre el feedback o malestar."
       ]
     },
     {
-      "heading": "Modelo ECHO y tres lemas de comunidad",
+      "heading": "El modelo ECHO y los 3 lemas oficiales",
+      "imagen": {
+        "src": "https://bylinedu.github.io/formaciones/media/mentores/echo.png",
+        "alt": "Diagrama del modelo ECHO de CoderDojo (Ethos, Culture, Happiness and Outcomes)",
+        "descripcion": "ECHO · Modelo de cultura y valores de CoderDojo"
+      },
       "parrafos": [
-        "El cierre integra el enfoque ECHO y los tres lemas del Dojo: Sé Guay (Be Cool), Pregunta a 3 luego a mí, y Si lo creaste puedes jugarlo."
+        "El modelo ECHO (Ethos, Culture, Happiness and Outcomes / Valores, Cultura, Felicidad y Resultados) es la brújula práctica de la comunidad global de CoderDojo para enfocar el día a día sin rigidez.",
+        "1. Colaboración, diversidad y grupos mixtos: células de co-creación (navegante y conductor compartiendo equipo), grupos de edad y nivel mixtos para impulsar Jóvenes Mentores y diversidad sin etiquetas.",
+        "2. Ecosistema del voluntariado: mentores y Jóvenes Mentores como facilitadores horizontales; familias participando desde el Banco de Tiempo con cualquier Ninja y respetando «manos fuera del teclado» (recordando que «CoderDojo es gratis, pero no es un viaje gratis» — Bill Liao).",
+        "3. Ninjas como changemakers: voz en las decisiones del club y proyectos con impacto social vinculados a los ODS.",
+        "4. Aprendizaje autodirigido: rutas personalizadas, distintos «ganchos» creativos y aceptar que dejarlo tras probar también es un éxito.",
+        "Los 3 lemas: (1) «Sé Guay» (Be Cool), (2) «Pregunta a 3, luego a mí» (pensar/investigar, buscar en guías o web, preguntar en la mesa y luego al mentor) y (3) «Si lo creaste, puedes jugarlo».",
+        "5. Código abierto: acceso libre a guías y proyectos de la Fundación Raspberry Pi en projects.raspberrypi.org y prioridad por herramientas abiertas."
+      ]
+    },
+    {
+      "heading": "Mensaje final: ¡tú eres el motor del Dojo!",
+      "parrafos": [
+        "El éxito de CoderDojo Valencia no depende de las líneas de código, sino de una comunidad activa, unida y conectada: una red afectiva y efectiva sostenida por Mentores, Ninjas y Familias Benefactoras.",
+        "Conéctate, infórmate a través del boletín de ByLinedu, participa en sesiones y eventos (como el Challenge STEAM) y contagia el movimiento sumando personas al Banco de Tiempo o a la mentoría."
       ]
     }
   ]
