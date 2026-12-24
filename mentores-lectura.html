@@ -232,7 +232,7 @@
         <div class="gate">
           <label class="check">
             <input type="checkbox" id="confirm-read" disabled />
-            <span>He leído el contenido íntegro de este bloque y su recurso visual (se habilita al recorrer la lectura).</span>
+            <span>He leído el contenido íntegro de este bloque y he visto su vídeo completo (se habilita al recorrer la lectura y el vídeo).</span>
           </label>
           <button type="button" class="btn" id="unlock-btn" disabled>Registrar lectura y volver al test</button>
           <div class="status" id="status-msg"></div>
@@ -253,9 +253,14 @@
       const bloqueId = (params.get("bloque") || "m01").replace(/[^a-zA-Z0-9_-]/g, "");
       const versionParam = params.get("v") || "2026.2";
       const MIN_MS = 12000;
+      const SEEK_TOLERANCE_SEC = 1.2;
       const startedAt = Date.now();
       let maxScrollPct = 0;
       let docVersion = versionParam;
+
+      let hasVideoRequirement = false;
+      let videosWatchedCount = 0;
+      let totalVideosCount = 0;
 
       function esc(s) {
         return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -301,6 +306,80 @@
         });
       }
 
+      function setStatusWarn(msg) {
+        const statusEl = document.getElementById("status-msg");
+        statusEl.style.color = "var(--warn)";
+        statusEl.textContent = msg;
+      }
+
+      function clearStatusWarnIfMatches(prefix) {
+        const statusEl = document.getElementById("status-msg");
+        if (statusEl.textContent.indexOf(prefix) === 0) {
+          statusEl.textContent = "";
+          statusEl.style.color = "var(--ok)";
+        }
+      }
+
+      function bindVideoRequirements() {
+        const videos = Array.from(document.querySelectorAll("#media-box video, #doc-content video"));
+        totalVideosCount = videos.length;
+        videosWatchedCount = 0;
+        hasVideoRequirement = totalVideosCount > 0;
+
+        if (!hasVideoRequirement) {
+          evaluateGate();
+          return;
+        }
+
+        const completed = new Set();
+
+        function markCompleted(idx) {
+          if (completed.has(idx)) return;
+          completed.add(idx);
+          videosWatchedCount = completed.size;
+          clearStatusWarnIfMatches("Reproduce el vídeo");
+          evaluateGate();
+        }
+
+        videos.forEach(function (video, idx) {
+          let lastValidTime = 0;
+          let maxWatchedTime = 0;
+          let isCompleted = false;
+
+          video.addEventListener("timeupdate", function () {
+            if (video.seeking) return;
+            if (video.currentTime > lastValidTime + SEEK_TOLERANCE_SEC && !isCompleted) {
+              video.currentTime = lastValidTime;
+              return;
+            }
+            lastValidTime = Math.max(lastValidTime, video.currentTime);
+            maxWatchedTime = Math.max(maxWatchedTime, video.currentTime);
+
+            if (video.duration && maxWatchedTime >= video.duration * 0.92) {
+              isCompleted = true;
+              markCompleted(idx);
+            }
+          });
+
+          video.addEventListener("seeking", function () {
+            if (isCompleted) return;
+            if (video.readyState > 0 && video.currentTime > maxWatchedTime + SEEK_TOLERANCE_SEC) {
+              video.currentTime = lastValidTime;
+              setStatusWarn("No se permite adelantar el vídeo manualmente hasta completarlo.");
+            }
+          });
+
+          video.addEventListener("ended", function () {
+            isCompleted = true;
+            lastValidTime = video.duration || lastValidTime;
+            maxWatchedTime = video.duration || maxWatchedTime;
+            markCompleted(idx);
+          });
+        });
+
+        evaluateGate();
+      }
+
       function renderData(data) {
         docVersion = data.version || versionParam;
         document.title = (data.titulo || bloqueId) + " · Lectura · ByLinedu";
@@ -316,7 +395,7 @@
 
           if (disponible && isVideoResource(recurso)) {
             mediaHtml =
-              '<video controls preload="metadata" playsinline src="' + esc(recurso.src) + '">' +
+              '<video controls controlsList="nodownload" preload="metadata" playsinline src="' + esc(recurso.src) + '">' +
               "Tu navegador no soporta la reproducción de vídeo HTML5.</video>";
           } else if (disponible) {
             mediaHtml =
@@ -343,7 +422,7 @@
         }).join("");
 
         bindMediaFallbacks();
-        evaluateGate();
+        bindVideoRequirements();
       }
 
       function evaluateGate() {
@@ -358,10 +437,19 @@
         document.getElementById("r-label").textContent = "Lectura: " + combined + "%";
         document.getElementById("r-bar").style.width = combined + "%";
 
-        const ready = maxScrollPct >= 80 && elapsed >= MIN_MS;
+        const videosOk = !hasVideoRequirement || videosWatchedCount >= totalVideosCount;
+        const ready = maxScrollPct >= 80 && elapsed >= MIN_MS && videosOk;
         const chk = document.getElementById("confirm-read");
         chk.disabled = !ready;
         document.getElementById("unlock-btn").disabled = !(ready && chk.checked);
+
+        const statusEl = document.getElementById("status-msg");
+        if (hasVideoRequirement && !videosOk) {
+          setStatusWarn("Reproduce el vídeo (" + videosWatchedCount + "/" + totalVideosCount + " completados) para habilitar el cierre.");
+        } else if (statusEl.textContent.indexOf("Reproduce el vídeo") === 0) {
+          statusEl.textContent = "";
+          statusEl.style.color = "var(--ok)";
+        }
       }
 
       document.getElementById("confirm-read").addEventListener("change", evaluateGate);
@@ -372,9 +460,12 @@
           bloque: bloqueId,
           version: docVersion,
           completadaEn: new Date().toISOString(),
-          scrollPct: maxScrollPct
+          scrollPct: maxScrollPct,
+          videosCompletados: videosWatchedCount
         }));
-        document.getElementById("status-msg").textContent = "Lectura registrada. Desbloqueando test…";
+        const statusEl = document.getElementById("status-msg");
+        statusEl.style.color = "var(--ok)";
+        statusEl.textContent = "Lectura registrada. Desbloqueando test…";
         if (window.opener && !window.opener.closed) {
           window.opener.postMessage({ type: "BYL_LECTURA_OK", bloque: bloqueId, version: docVersion }, location.origin);
           window.close();
