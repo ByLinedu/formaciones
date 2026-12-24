@@ -105,7 +105,7 @@
         "metodo_entrega": "web_abierta"
       },
       "enlaces": {
-        "principal": "https://bylinedu.github.io/formaciones/labia",
+        "principal": "https://bylinedu.github.io/formaciones/labia.html",
         "aula_classroom": null,
         "inscripcion": "https://bylinedu.org/colabora/"
       },
@@ -135,7 +135,7 @@
         "metodo_entrega": "google_sites_y_forms"
       },
       "enlaces": {
-        "principal": null,
+        "principal": "https://bylinedu.github.io/formaciones/mentores.html",
         "aula_classroom": null,
         "inscripcion": "https://bylinedu.org/colabora/"
       },
