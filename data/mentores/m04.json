@@ -11,9 +11,17 @@
   },
   "secciones": [
     {
-      "heading": "Incorporación y certificación",
+      "heading": "Voluntariado, mentoría y compromiso de tiempo",
       "parrafos": [
-        "Canal de voluntariado en bylinedu.org/colabora/, envío de certificados a contacto@bylinedu.es y verificación de certificado de delitos de naturaleza sexual conforme a la normativa vigente."
+        "Diferencia entre Mentor/a (soporte técnico o motivacional) y Voluntario/a (organización, recepción, comunicación, fotografía).",
+        "Sesiones de 1,5 h; se recomiendan ~2 h por sesión con montaje y cierre. Champions asumen la planificación pesada; sede en ETSIADI (UPV) y talleres externos puntuales con liderazgo de Pasarela Senior."
+      ]
+    },
+    {
+      "heading": "Cómo aportar, Escuela de Mentores y Certificado Obligatorio",
+      "parrafos": [
+        "Registro en bylinedu.org/voluntariado; acompañamiento en la Escuela de Mentores y acceso a recursos globales de la Fundación Raspberry Pi tras validación.",
+        "Certificado de Delitos de Naturaleza Sexual obligatorio para contacto directo con menores (Sede del Ministerio de Justicia / equivalente extranjero), enviado a contacto@bylinedu.es."
       ]
     }
   ]

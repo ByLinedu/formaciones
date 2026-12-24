@@ -11,15 +11,24 @@
   },
   "secciones": [
     {
-      "heading": "CoderDojo València: historia local, sede y valores",
+      "heading": "CoderDojo Valencia: historia, sede y funcionamiento",
       "parrafos": [
-        "Iniciativa comunitaria vinculada a la Asociación ByLinedu (con raíces locales en 2013 dentro del movimiento global CoderDojo)."
+        "Impulsado por la Asociación ByLinedu desde 2013, con sesiones en los laboratorios de la ETSIADI (UPV). CoderDojo y Code Club Valencia trabajan de forma unificada.",
+        "Certificado por la red global integrándose en la Fundación Raspberry Pi; opera por grupos de interés y afinidad sin pizarras ni clases magistrales."
       ]
     },
     {
-      "heading": "La tribu de CoderDojo València: ¿quién es quién?",
+      "heading": "Misión, Visión, Propósito y Valores",
       "parrafos": [
-        "Champions, mentores voluntarios, Jóvenes Mentores, Ninjas y familias colaboradoras sostienen el club de forma horizontal (revisar vigencia del dato de coordinación antes de cada ciclo)."
+        "Misión: acercar programación y tecnología; Visión: expandir Dojos gratuitos y sociales; Propósito: democratizar STEAM y reducir brechas digital y de género.",
+        "Cuatro pilares: Iniciativa, Generosidad, Positividad y Conectividad. Participación activa: Conectar, Alcanzar, Crear, Celebrar y Registrarse."
+      ]
+    },
+    {
+      "heading": "La Tribu de CoderDojo Valencia: ¿Quién es Quién?",
+      "cita": "«CoderDojo es gratuito, pero requiere esfuerzo.» — Bill Liao",
+      "parrafos": [
+        "Ninjas (7–17 años), Champions (coordinación y logística), Mentores/as (guías técnicos o motivacionales), Pasarela Senior (16–17+ años hacia mentoría, universidad o empleo), Banco de Tiempo (familias), Jóvenes Mentores y Voluntarios de apoyo."
       ]
     }
   ]

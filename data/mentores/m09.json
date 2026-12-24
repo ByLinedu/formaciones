@@ -1,7 +1,7 @@
 {
   "id": "m09",
   "version": "2026.2",
-  "titulo": "5 principios, manos fuera del teclado y límites rojos",
+  "titulo": "Distintivos (Badges) y Sostenibilidad Económica",
   "recurso": {
     "tipo": "imagen",
     "id": "IMG-05",
@@ -11,14 +11,15 @@
   },
   "secciones": [
     {
-      "heading": "Distintivos (badges) y sostenibilidad económica",
+      "heading": "Sistema de Recompensas y Distintivos (Badges)",
       "parrafos": [
-        "Sistema de recompensas y distintivos: CoderDojo Valencia valida a través de la Junta Ampliada el catálogo definitivo de insignias (como Hardware Hacker, Social Maker o Inclusive Master) para Ninjas y Pasarela Senior. Sus criterios y diseño se publicarán en un anexo específico; mientras tanto, se mantienen los distintivos actuales por consenso del equipo de mentores.",
-        "Sostenibilidad y recursos económicos: las sesiones son 100 % gratuitas para las familias, pero los materiales (placas, robótica, filamento 3D, distintivos) tienen un coste real que se cubre de forma transparente y sin exclusiones.",
-        "Donaciones del Banco de Tiempo (familias): aportaciones económicas opcionales para proyectos o materiales específicos, garantizando siempre que nadie quede excluido si no puede aportar.",
-        "Familiares Benefactores: financiación colectiva destinada a sostener el conjunto de la Asociación ByLinedu y ampliar el acceso a colectivos vulnerables.",
-        "Patrocinio corporativo en especie o fiscal: alianzas con empresas locales mediante cesión de hardware, licencias o donaciones directas.",
-        "Escaparate CoderDojo y lista de deseos: ferias de proyectos (como el cierre del Challenge STEAM) con hucha de donaciones y listas de deseos online para aportar componentes concretos sin manejar efectivo."
+        "La Junta Ampliada valida el catálogo definitivo de insignias (Hardware Hacker, Social Maker, Inclusive Master) para Ninjas y Pasarela Senior; mientras tanto, se mantienen los distintivos consensuados por el equipo."
+      ]
+    },
+    {
+      "heading": "Sostenibilidad y Recursos Económicos",
+      "parrafos": [
+        "Sesiones 100 % gratuitas; financiación transparente mediante donaciones opcionales del Banco de Tiempo, Familiares Benefactores, patrocinio corporativo en especie o fiscal y Escaparate CoderDojo / lista de deseos."
       ]
     }
   ]

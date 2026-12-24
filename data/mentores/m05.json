@@ -11,9 +11,18 @@
   },
   "secciones": [
     {
-      "heading": "Alta de Ninjas y criterios de edad",
+      "heading": "El Universo Ninja e inscripción",
+      "cita": "«Si puedes crear tecnología, puedes cambiar el mundo.» — Susan Wojcicki",
       "parrafos": [
-        "La gestión de plazas y consentimientos distingue entre registro/RGPD (tutoría en menores de 14 años; autonomía a partir de 14) y normas de estancia presencial en sala (detalladas en M07 para evitar confusiones)."
+        "Espacio libre de exámenes y profesores con la norma «Sé Guay». Proyectos de código, hardware, wearables, IA, vídeo o música, más salto a Joven Mentor.",
+        "Inscripción: menores de 14 años mediante tutor/a; desde 14 años con autonomía digital."
+      ]
+    },
+    {
+      "heading": "Ciberseguridad y Salud Digital",
+      "parrafos": [
+        "Cuentas seguras @bylinedu.es o accesos protegidos cuando aplique.",
+        "Cuatro pilares: (1) contraseñas robustas (10+ caracteres, sin repetir, gestor y 2FA), (2) redes sociales (si expone ubicación, privacidad o avergüenza, no se comparte), (3) antivirus y descargas seguras, (4) buen vibe online sin ciberbullying y escalado inmediato ante incomodidad."
       ]
     }
   ]

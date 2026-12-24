@@ -7,20 +7,22 @@
     "id": "VID-02",
     "estado": "disponible",
     "src": "https://bylinedu.github.io/formaciones/media/mentores/VID-02.mp4",
-    "descripcion": "Cápsula de 20–30 s sobre acogida familiar, Banco de Tiempo y seguridad con agua"
+    "descripcion": "VID-02 · Mentoría #BeCool, acogida familiar y manos fuera del teclado"
   },
   "secciones": [
     {
-      "heading": "El rol de las familias: más allá de las pantallas",
+      "heading": "Experiencia holística, beneficios y estancia",
+      "parrafos": [
+        "Sesiones de ~1,5 h con rompehielos, co-aprendizaje y exposición final; beneficios compartidos en creatividad, lógica, inclusión y gratuidad.",
+        "Estancia: obligatoria para menores de 13 años; recomendable cercanía localizable en mayores de 13. Agua estrictamente alejada de equipos."
+      ]
+    },
+    {
+      "heading": "Ecosistema familiar y guía de oro",
       "cita": "«¡Sé práctico, pero mantén las manos FUERA del teclado!» — Lema oficial de CoderDojo para adultos",
       "parrafos": [
-        "En CoderDojo Valencia la tecnología es un lienzo para la imaginación: los Ninjas pasan de consumir a crear proyectos con código, placas, LED o materiales reciclados.",
-        "Experiencia holística (sesiones de ~1,5 horas): dinámicas de grupo y rompehielos, co-aprendizaje entre pares y exposición final de proyectos para celebrar lo construido.",
-        "Beneficios para toda la familia: diversión y proyectos propios, oportunidades STEAM, amistades, educación integral (lógica, lectoescritura, matemáticas, resiliencia y creatividad), autonomía sin exámenes e inclusión gratuita.",
-        "Normas de estancia y seguridad (estancia en sala, distinta del umbral RGPD de M05): en menores de 13 años la estancia de padre, madre o tutor es obligatoria durante toda la sesión (apoyo con contraseñas o correos); en mayores de 13 años se recomienda permanecer cerca y localizables. El agua debe mantenerse estrictamente alejada de los equipos informáticos y electrónicos.",
-        "Banco de Tiempo (familias): intercambio de habilidades y disponibilidad en mentoría (técnica o acompañando en Scratch), recepción y asistencia, logística, cartelería, redes, patrocinios o bienvenida a nuevas familias.",
-        "Familiares Benefactores: apoyo mediante microdonaciones, recursos o alianzas para sostener a la Asociación ByLinedu y ampliar el acceso gratuito a colectivos vulnerables.",
-        "Guía de oro para familias (consejos para mentores/as): fomentar sus intereses, mostrar que los adultos también aprenden, guiar con preguntas sin dar la respuesta y no tocar el teclado por ellos."
+        "Banco de Tiempo (mentoría o apoyo logístico/difusión) y Familiares Benefactores (sostenimiento de ByLinedu y acceso a colectivos vulnerables).",
+        "Guía para familias: fomentar intereses, mostrar aprendizaje adulto, guiar con preguntas y no tocar el teclado."
       ]
     }
   ]

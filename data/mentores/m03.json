@@ -7,14 +7,37 @@
     "id": "VID-01",
     "estado": "disponible",
     "src": "https://bylinedu.github.io/formaciones/media/mentores/VID-01.mp4",
-    "descripcion": "Animación de 30–45 s sobre el origen open source (2011), la red global y la responsabilidad local"
+    "descripcion": "VID-01 · Origen open source, red global y responsabilidad local"
   },
   "secciones": [
     {
-      "heading": "Asociación ByLinedu y marco institucional",
+      "heading": "¿Qué es CoderDojo? Historia y Fundación Raspberry Pi",
       "parrafos": [
-        "Entidad sin ánimo de lucro (bylinedu.org) que impulsa la educación STEAM, la inclusión digital y la sostenibilidad del Dojo.",
-        "La responsabilidad legal y operativa local recae en la Asociación ByLinedu, respetando la gratuidad y el uso no comercial de la marca CoderDojo."
+        "Nacido en Irlanda en 2011 (James Whelton y Bill Liao) bajo filosofía open source; hoy respaldado por la Fundación Raspberry Pi con miles de clubes en más de 100 países.",
+        "No es una clase tradicional, sino un club gratuito y social donde se aprende creando proyectos y compartiendo."
+      ]
+    },
+    {
+      "heading": "La Carta CoderDojo: compromiso mutuo",
+      "parrafos": [
+        "Compromiso local: inspirar, entorno seguro, 100 % gratis, comunidad conectada, open source, colaboración, inclusión real y cuidado de la marca.",
+        "Compromiso de la Fundación Raspberry Pi: actuar en interés de la comunidad, facilitar plataformas, mantener recursos abiertos y escuchar al voluntariado."
+      ]
+    },
+    {
+      "heading": "Acuerdo Legal y Descargo de Responsabilidad (Disclaimer)",
+      "parrafos": [
+        "Derechos: uso de marca sin fines comerciales y fundraising transparente destinado al desarrollo local o de ByLinedu.",
+        "Responsabilidades: cumplir leyes locales (RGPD, voluntariado, certificados de delitos sexuales) y separar opiniones personales de la Fundación.",
+        "Incumplimientos y marco jurídico: cláusula de rescisión (pérdida de marca si se vulnera la Carta) bajo supervisión legal de la Fundación Raspberry Pi (leyes de Inglaterra y Gales).",
+        "Disclaimer: cada Dojo opera de forma autónoma; la Fundación no supervisa físicamente las sesiones. La responsabilidad legal íntegra, seguridad y coberturas recaen exclusivamente en la Asociación ByLinedu."
+      ]
+    },
+    {
+      "heading": "CoderDojo España y Asociación ByLinedu",
+      "parrafos": [
+        "CoderDojo España (desde 2016) conecta clubes para compartir recursos, mentoría a Champions, creación de Dojos, trámites, financiación y visibilidad.",
+        "Asociación Bernat y Loli Iniciatives Educatives (ByLinedu, fundada en 2012, bylinedu.org): ONG 100 % voluntaria guiada por Altruismo, Participación, Inclusión e Innovación."
       ]
     }
   ]

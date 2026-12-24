@@ -1,7 +1,7 @@
 {
   "id": "m10",
   "version": "2026.2",
-  "titulo": "Accesibilidad real, ajustes humanos y modelo ECHO",
+  "titulo": "Guía del Mentor, Accesibilidad, Modelo ECHO y Cierre",
   "recurso": {
     "tipo": "imagen",
     "id": "IMG-05-BIS",
@@ -11,41 +11,46 @@
   },
   "secciones": [
     {
-      "heading": "Guía del mentor: los 5 principios y código de conducta",
-      "cita": "«¡Sé práctico, pero mantén las manos FUERA del teclado y del ratón!» — Regla suprema de CoderDojo",
+      "heading": "Los 5 Principios Clave de la Mentoría",
       "parrafos": [
-        "1. Modelado (Albert Bandura): los Ninjas replican tu actitud. Hackea el error («no sé, vamos a investigarlo»), muestra errores a propósito para enseñar debugging y comparte tus propios proyectos personales.",
-        "2. Conexión humana (Carl Rogers): agáchate o siéntate a su lado para romper jerarquías, interésate por su mundo fuera de las pantallas y sé constante semana tras semana.",
-        "3. Interacción entre iguales (Lev Vygotsky): aplica el mapeo de talento entre compañeros y anima a participar en la exhibición final, incluyendo dudas y bugs.",
-        "4. Pregunta, no des la respuesta: usa el refuerzo positivo, el «pregunta a tres y luego a mí» y preguntas guía para fomentar la autonomía.",
-        "5. Hazlo real y significativo: conecta retos (Scratch, App Inventor o micro:bit) con intereses personales y con los ODS.",
-        "Regla suprema: nunca le quites el ratón ni el teclado a un Ninja; dicta pasos si hace falta, pero que tecleen ellos.",
-        "Código de conducta — Qué hacer: trato equitativo, co-creación, elogios con criterio, contacto físico regulado y consentido, y reporte inmediato al Champion ante dudas o incomodidad.",
-        "Código de conducta — Qué no hacer: cero tiempo a solas en espacios cerrados, sin favoritismos, cero tolerancia a lenguaje ofensivo o ciberbullying, sin redes sociales personales ni transporte en coche (salvo emergencia con autorización firmada y aviso al Champion), sin sobreproteger y registrando siempre el feedback o malestar."
+        "1. Modelado (Albert Bandura): hackear el error, errores a propósito para debugging y side projects.",
+        "2. Conexión humana (Carl Rogers): sentarse a su lado, escuchar y ser constante.",
+        "3. Interacción entre iguales (Lev Vygotsky): mapeo de talento y exhibición compartida.",
+        "4. Pregunta, no des la respuesta: validación, «pregunta a 3 luego a mí» y preguntas guía.",
+        "5. Hazlo real y significativo: proyectos conectados con hobbies y ODS."
       ]
     },
     {
-      "heading": "El modelo ECHO y los 3 lemas oficiales",
+      "heading": "La Regla Suprema y Código de Conducta",
+      "cita": "«¡Sé práctico, pero mantén las manos FUERA del teclado y del ratón!» — Regla Suprema del Mentor",
+      "parrafos": [
+        "Qué hacer: trato equitativo, co-creación, elogios con criterio, contacto físico regulado/consentido y reporte inmediato al Champion.",
+        "Qué no hacer: cero tiempo a solas en salas cerradas, sin favoritismos, cero tolerancia a lenguaje ofensivo/ciberbullying, sin redes sociales personales, transporte prohibido (salvo emergencia autorizada y reportada), sin sobreproteger y registro de todo feedback."
+      ]
+    },
+    {
+      "heading": "CoderDojo Valencia Accesible e Inclusivo",
+      "parrafos": [
+        "Lenguaje centrado en la persona, confidencialidad médica y espacio adaptado (señalización, movilidad, Calm Zone, pausas).",
+        "Apoyo en TEA, diversidad auditiva, visual y dificultades de aprendizaje; perros de asistencia (no tocar/distraer, avisar ante señales) y Peanut.js (prohibido repartir alimentos sin autorización expresa)."
+      ]
+    },
+    {
+      "heading": "El Modelo ECHO y los 3 Lemas Oficiales",
       "imagen": {
         "src": "https://bylinedu.github.io/formaciones/media/mentores/echo.png",
-        "alt": "Diagrama del modelo ECHO de CoderDojo (Ethos, Culture, Happiness and Outcomes)",
+        "alt": "Diagrama del modelo ECHO de CoderDojo",
         "descripcion": "ECHO · Modelo de cultura y valores de CoderDojo"
       },
       "parrafos": [
-        "El modelo ECHO (Ethos, Culture, Happiness and Outcomes / Valores, Cultura, Felicidad y Resultados) es la brújula práctica de la comunidad global de CoderDojo para enfocar el día a día sin rigidez.",
-        "1. Colaboración, diversidad y grupos mixtos: células de co-creación (navegante y conductor compartiendo equipo), grupos de edad y nivel mixtos para impulsar Jóvenes Mentores y diversidad sin etiquetas.",
-        "2. Ecosistema del voluntariado: mentores y Jóvenes Mentores como facilitadores horizontales; familias participando desde el Banco de Tiempo con cualquier Ninja y respetando «manos fuera del teclado» (recordando que «CoderDojo es gratis, pero no es un viaje gratis» — Bill Liao).",
-        "3. Ninjas como changemakers: voz en las decisiones del club y proyectos con impacto social vinculados a los ODS.",
-        "4. Aprendizaje autodirigido: rutas personalizadas, distintos «ganchos» creativos y aceptar que dejarlo tras probar también es un éxito.",
-        "Los 3 lemas: (1) «Sé Guay» (Be Cool), (2) «Pregunta a 3, luego a mí» (pensar/investigar, buscar en guías o web, preguntar en la mesa y luego al mentor) y (3) «Si lo creaste, puedes jugarlo».",
-        "5. Código abierto: acceso libre a guías y proyectos de la Fundación Raspberry Pi en projects.raspberrypi.org y prioridad por herramientas abiertas."
+        "1. Colaboración y grupos mixtos; 2. Ecosistema del voluntariado y parents.js («gratis no significa viaje gratis» — Bill Liao); 3. Ninjas changemakers (ODS); 4. Aprendizaje autodirigido; 5. Open source (projects.raspberrypi.org).",
+        "Los 3 lemas: (1) «Sé Guay» (Be Cool), (2) «Pregunta a 3, luego a mí», (3) «Si lo creaste, puedes jugarlo»."
       ]
     },
     {
-      "heading": "Mensaje final: ¡tú eres el motor del Dojo!",
+      "heading": "Mensaje Final: ¡Tú eres el motor del Dojo!",
       "parrafos": [
-        "El éxito de CoderDojo Valencia no depende de las líneas de código, sino de una comunidad activa, unida y conectada: una red afectiva y efectiva sostenida por Mentores, Ninjas y Familias Benefactoras.",
-        "Conéctate, infórmate a través del boletín de ByLinedu, participa en sesiones y eventos (como el Challenge STEAM) y contagia el movimiento sumando personas al Banco de Tiempo o a la mentoría."
+        "El éxito de CoderDojo Valencia depende de una comunidad activa, conectada, afectiva y efectiva. Conéctate, infórmate en el boletín de ByLinedu, participa y contagia el movimiento."
       ]
     }
   ]

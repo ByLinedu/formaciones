@@ -11,27 +11,49 @@
   },
   "secciones": [
     {
-      "heading": "¡Te damos la bienvenida a CoderDojo Valencia!",
-      "cita": "«Impulsar a la próxima generación a dominar la tecnología, no solo a consumirla.» — Loli Iborra y Bernat Llopis, Fundadores de CoderDojo Valencia (ByLinedu)",
+      "heading": "Glosario y Conceptos Clave",
       "parrafos": [
-        "¡Qué bueno tenerte en el equipo! Al sumarte a esta comunidad, no solo te conviertes en voluntario/a, sino en parte de una tribu que cree firmemente en el poder de transformar el futuro. Nos une un objetivo claro: impulsar a la próxima generación a dominar la tecnología, no solo a consumirla.",
-        "Aprender a programar y trastear con tecnología les da a las niñas y niños las habilidades, el pensamiento crítico y la confianza que necesitan para comerse el mundo digital en el que vivimos. Y lo mejor de todo es que lo hacemos rompiendo brechas, jugando y creando comunidad de verdad.",
-        "Aquí tu energía y tus ganas suman un montón, seas mentor, champion o parte de nuestra red de apoyo. ¡Prepárate para aprender, compartir y ver cómo las ideas de los Ninjas cobran vida!",
-        "Gracias por tu tiempo y por sumarte a este viaje. ¡A programar el cambio!"
+        "CoderDojo: movimiento global, inclusivo y gratuito de clubes de programación (Dojos) gestionados por voluntarios para jóvenes de 7 a 17 años.",
+        "Fundación Raspberry Pi: organización madre global que integra hoy a la Fundación CoderDojo para unificar recursos, infraestructura y tecnología.",
+        "CoderDojo Valencia: comunidad local impulsada por la Asociación ByL Iniciatives Educatives (nacida en 2013), enfocada en cultura Maker y metodologías STEAM.",
+        "ByLinedu (bylinedu.org): ONG cívica sin ánimo de lucro formada 100 % por voluntarios para reducir brechas digital y de género.",
+        "ByLinedu Studio: escaparate digital de productos maker (no un local ni sede física) destinado a sostenibilidad económica bajo el lema «Diseñar también es sostener lo que importa».",
+        "Ninja: jóvenes de 7 a 17 años protagonistas del Dojo; Mentor/a: apoyo técnico o motivacional (no hace falta ser gurú); Champion: coordinación y logística (tampoco requiere código).",
+        "Pasarela Senior: puente generacional hacia mentoría, universidad o empleo; Banco de Tiempo: intercambio de tiempo y habilidades de familias; Dojo: «casa de aprendizaje» sin presión escolar."
       ]
     },
     {
-      "heading": "¿Qué es la programación y por qué importa en el Dojo?",
-      "cita": "«Hay que pasar de ser meros consumidores a ser prosumidores (productores + consumidores).» — Loli Iborra, cofundadora de CoderDojo Valencia",
+      "heading": "¡Te damos la bienvenida a CoderDojo Valencia!",
+      "cita": "«Impulsar a la próxima generación a dominar la tecnología, no solo a consumirla.» — Loli Iborra y Bernat Llopis (Fundadores de CoderDojo Valencia, ByLinedu)",
       "parrafos": [
-        "Básicamente, programar es el superpoder de identificar un problema y diseñar las instrucciones necesarias para que un ordenador lo resuelva. Estas instrucciones pueden ir desde una calculadora sencilla hasta videojuegos, redes sociales, inteligencias artificiales o aplicaciones cotidianas.",
-        "En resumen, programar es la forma en que dialogamos con las máquinas y la herramienta que permite escribir una historia propia usando la tecnología como lienzo.",
-        "En ByLinedu y CoderDojo Valencia no queremos solo preparar a la juventud para el futuro; queremos que diseñe ese futuro. Vivimos en un entorno digitalizado, pero hay una diferencia enorme entre usar la tecnología y entenderla.",
-        "De consumidores a «prosumidores»: no basta con saber desplazarse por una app; el verdadero cambio ocurre cuando se comprende cómo funciona y se puede crear desde cero.",
-        "Romper el «cuello de botella» digital: el mercado necesita perfiles creadores de código y pensamiento tecnológico, lo que abre un abanico amplio de oportunidades.",
-        "Habilidades para la vida: no todo el mundo en el Dojo será ingeniero/a de software, y está perfecto. Programar entrena la lógica, la resolución de problemas y la resiliencia ante el error (el debugging).",
-        "El desafío de CoderDojo Valencia: hackear la brecha digital y de género impulsando competencias STEAM con espacio, tiempo y herramientas para explorar y equivocarse sin presiones.",
-        "La máxima del Dojo: la programación permite convertirse en creador/a, no solo en consumidor/a de tecnología."
+        "Al sumarte a esta comunidad pasas a formar parte de una tribu que cree en transformar el futuro rompiendo brechas, jugando y creando comunidad.",
+        "Tu energía y ganas suman tanto si mentorizas como si coordinas o apoyas desde la red."
+      ]
+    },
+    {
+      "heading": "¿Qué es la programación y por qué importa hoy?",
+      "cita": "«Hay que pasar de ser meros consumidores a ser prosumidores (productores + consumidores).» — Loli Iborra",
+      "parrafos": [
+        "Programar es identificar un problema y diseñar instrucciones para que un ordenador lo resuelva: desde una calculadora hasta videojuegos, IA o apps cotidianas.",
+        "De consumidores a prosumidores, romper el cuello de botella digital y entrenar habilidades para la vida (lógica, resolución de problemas y debugging).",
+        "El desafío de CoderDojo Valencia: hackear la brecha digital y de género impulsando competencias STEAM sin presiones. Máxima: convertirte en creador, no solo en consumidor."
+      ]
+    },
+    {
+      "heading": "Mitos vs. Realidad en el Dojo",
+      "parrafos": [
+        "Mito: hace falta ser genio de las mates. Realidad: es una habilidad práctica que se entrena con curiosidad.",
+        "Mito: romper el código rompe el ordenador. Realidad: los fallos se resuelven con debugging sin dramas.",
+        "Mito: mentorizar exige sabérselo todo. Realidad: investigar juntos humaniza el proceso y enseña a aprender.",
+        "Mito: hace falta título universitario. Realidad: importan las comunidades, la práctica y las ganas de ayudar."
+      ]
+    },
+    {
+      "heading": "¡Cero presiones! y habilidades para un futuro impredecible",
+      "cita": "«Nuestros hijos e hijas están estudiando para trabajar en cosas que aún no existen, y es ahí donde debemos tener amplitud de miras...» — Bernat Llopis (Cofundador de CoderDojo Valencia)",
+      "parrafos": [
+        "No forzar: respetar el ritmo y el interés de cada Ninja es regla de oro; descubrir que algo no encaja también es válido.",
+        "La tecnología atraviesa todos los sectores y el Dojo entrena pensamiento crítico, gestión de la frustración, trabajo en equipo y autodidaxia."
       ]
     }
   ]
